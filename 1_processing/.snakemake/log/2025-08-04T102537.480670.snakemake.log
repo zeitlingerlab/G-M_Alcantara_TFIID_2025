@@ -1,0 +1,64 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 32
+Rules claiming more threads will be scaled down.
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+processed_fastq_to_sorted_bam       12
+raw_fastq_to_processed_fastq         2
+total                               15
+
+Select jobs to execute...
+
+[Mon Aug  4 10:26:05 2025]
+Job 9: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 5: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 17: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 19: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 21: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 7: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 13: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 2: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_rnaseq_published_1_processed_reads.txt
+
+[Mon Aug  4 10:26:05 2025]
+Job 4: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_rnaseq_published_2_processed_reads.txt
+
+[Mon Aug  4 10:26:05 2025]
+Job 11: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 23: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+[Mon Aug  4 10:26:05 2025]
+Job 15: Aligning FASTQ to BAM
+Reason: Code has changed since last execution
+
+Terminating processes on user request, this might take some time.
+Complete log: .snakemake/log/2025-08-04T102537.480670.snakemake.log

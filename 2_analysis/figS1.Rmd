@@ -1,0 +1,183 @@
+---
+title: "Figure S1"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+Figure S1.
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r setup, warning=FALSE, message=FALSE, include=FALSE}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figS1/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel", "showtext", "sysfonts")
+lapply(packages, library, character.only = TRUE)
+
+# Detect system sans font (Arial equivalent)
+possible_fonts <- c(
+  "/usr/share/fonts/urw-base35/NimbusSans-Regular.otf",
+  "/usr/share/fonts/google-droid/DroidSans.ttf"
+)
+font_path <- possible_fonts[file.exists(possible_fonts)][1]
+
+if (!is.na(font_path) && file.exists(font_path)) {
+  sysfonts::font_add("Arial", regular = font_path)
+  message(paste("Using font:", font_path))
+} else {
+  warning("No Arial-like font found. Using default sans font instead.")
+}
+
+# Enable smooth, high-DPI text rendering
+showtext_opts(dpi = 600)
+showtext_auto(enable = TRUE)
+
+# Load lab functions
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/sample_common.r")
+source("/n/projects/sga/analysis/shared_code/caching.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, message=FALSE, warning=FALSE, include=F}
+
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+```
+
+## Figure S1A
+
+```{r figS1a, fig.height=14, fig.width=14, warning=F, message=F}
+
+replicate_info <- list(
+  tbp  = c("tbp_k_nexus_1", "tbp_k_nexus_2"),
+  taf1 = c("taf1_p1_nexus_1", "taf1_p1_nexus_2"),
+  taf2 = c("taf2_nexus_1", "taf2_nexus_2"),
+  taf3 = c("taf3_nexus_3", "taf3_nexus_4"),
+  taf4 = c("taf4_nexus_2", "taf4_nexus_3"),
+  taf5 = c("taf5_ap_nexus_1", "taf5_ap_nexus_3"),
+  taf6 = c("taf6_nexus_1", "taf6_nexus_3"),
+  taf7 = c("taf7_nexus_2", "taf7_nexus_3"),
+  taf8 = c("taf8_nexus_2", "taf8_nexus_3"),
+  taf9 = c("taf9_nexus_2", "taf9_nexus_3"),
+  taf10 = c("taf10_nexus_1", "taf10_nexus_2"),
+  taf11 = c("taf11_nexus_2", "taf11_nexus_3"),
+  taf12 = c("taf12_nexus_1", "taf12_nexus_2"),
+  taf13 = c("taf13_nexus_1", "taf13_nexus_3")
+)
+
+base_path <- "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_"
+
+load_replicate_df <- function(protein, tags) {
+  rep1 <- list(
+    pos = paste0(base_path, tags[1], "_positive.bw"),
+    neg = paste0(base_path, tags[1], "_negative.bw")
+  )
+  rep2 <- list(
+    pos = paste0(base_path, tags[2], "_positive.bw"),
+    neg = paste0(base_path, tags[2], "_negative.bw")
+  )
+  data.frame(
+    fb_t_id = tss$fb_t_id,
+    rep1 = nexus_regionSums(resize(tss, 101, "center"), rep1),
+    rep2 = nexus_regionSums(resize(tss, 101, "center"), rep2)
+  )
+}
+
+df_list <- mclapply(names(replicate_info), function(protein) {
+  load_replicate_df(protein, replicate_info[[protein]])
+}, mc.cores = 20)
+
+names(df_list) <- names(replicate_info)
+
+plot_correlation <- function(df, name){
+  ggplot(df, aes(x = log2(rep1 + 1), y = log2(rep2 + 1))) + 
+    geom_point(size = 0.3) +
+    stat_smooth(method = lm, se = TRUE, color = "blue", size = 0.4, fill = "blue") +
+    ggpubr::stat_cor(method = "pearson", size = 5, aes(label = ..r.label..)) +  # FIXED
+    ggtitle(name) +
+    theme_cowplot() +
+    labs(
+      x = expression("Replicate 1 (log"[2]*"+1)"),
+      y = expression("Replicate 2 (log"[2]*"+1)")
+    ) +
+    theme(
+      text = element_text(family = "Arial", size = 12),
+      axis.text = element_text(size = 11),
+      axis.title.x = element_text(size = 12, vjust = -0.5),
+      axis.title.y = element_text(size = 12, vjust = 1.5),
+      strip.text = element_text(size = 12),
+      plot.title = element_text(size = 15, hjust = 0.5),
+      legend.position = "none"
+    )
+}
+
+cor_plots <- lapply(names(df_list), function(name) {
+  plot_correlation(df_list[[name]], name)
+})
+
+figS1 <- plot_grid(plotlist = cor_plots)
+
+ggsave(
+  filename = "figures/figS1/figS1.pdf",
+  plot = figS1,
+  width = 14,            
+  height = 14,        
+  dpi = 600,          
+  bg = "white",
+)
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

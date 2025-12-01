@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_drb_rpb3_nexus_4	51034836	83986852	3048602	39205004	NA	NA	87.2	NA

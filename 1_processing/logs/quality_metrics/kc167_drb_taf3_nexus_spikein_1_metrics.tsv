@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_drb_taf3_nexus_spikein_1	37151608	55151718	2300860	22738495	NA	NA	6.5	NA

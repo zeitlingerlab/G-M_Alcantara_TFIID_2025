@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_dmso_taf9_nexus_3	66744278	90379382	10737694	36167922	NA	NA	92.5	NA

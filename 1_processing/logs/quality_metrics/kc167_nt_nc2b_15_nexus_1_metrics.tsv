@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_nt_nc2b_15_nexus_1	51057552	35427470	1729532	7935265	NA	NA	58	NA

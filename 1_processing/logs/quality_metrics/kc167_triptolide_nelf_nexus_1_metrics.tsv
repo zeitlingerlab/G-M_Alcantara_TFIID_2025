@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_triptolide_nelf_nexus_1	55779413	88411578	5063856	38328946	NA	NA	93.2	NA

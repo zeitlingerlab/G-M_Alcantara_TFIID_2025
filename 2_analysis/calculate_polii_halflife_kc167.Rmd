@@ -1,0 +1,256 @@
+---
+title: "Reprocess Kc167 paused Pol II half-life using CAGE-seq TSSs"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment setup
+
+``` {r setup, message=FALSE, error=FALSE, warning = FALSE, include=FALSE}
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/half_life/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", 
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "zoo",
+              "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "S4Vectors")
+lapply(packages, library, character.only = TRUE)
+
+# Load lab functions
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/caching.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+
+```
+
+# Analysis
+
+## Reprocess half-life data
+
+```{r}
+
+# Parameters
+base_path <- "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/bw_was/"
+conditions <- c("dmso", "triptolide")
+types <- c("control", "5min", "10min", "20min", "30min")
+reps <- c("1", "2")
+factor <- "polii"
+strands <- c("positive", "negative")
+
+# Build list
+build_polii_bw_list <- function(conditions, types, reps, base_path) {
+  result <- list()
+
+  for (condition in conditions) {
+    for (type in types) {
+      for (rep in reps) {
+        key <- paste(condition, type, rep, sep = "_")
+        files <- lapply(strands, function(strand) {
+          fname <- paste0("kc167_", condition, "_", type, "_", factor,
+                          "_chipnexus_spikein_", rep, "_normalized_", strand, ".bw")
+          file.path(base_path, fname)
+        })
+        names(files) <- strands
+        result[[key]] <- files
+      }
+    }
+  }
+
+  return(result)
+}
+
+# Run
+polii_bw_list <- build_polii_bw_list(conditions, types, reps, base_path)
+
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- tss[tss$interquantile_width <= 11,]
+
+polii_dmso <- list(control1=polii_bw_list$dmso_control_1, control2=polii_bw_list$dmso_control_2)
+
+tss_sig_df <- 
+  mclapply(names(polii_dmso), function(x){
+    bw <- polii_dmso[[x]]
+    sig_df <- data.frame(sig = nexus_regionSums(resize(tss, 101, "start"), bw))
+    colnames(sig_df) <- x
+    sig_df
+    }, mc.cores = 20) %>% do.call(cbind, .)
+
+
+pol_dis_to_tss <- mclapply(names(polii_dmso), function(x){
+    bw <- polii_dmso[[x]]
+    tss_rr <- resize(tss, 201,"start")
+    
+    polii_pos <- regionWhichMaxs(tss_rr, bw$pos)
+    polii_neg <- regionWhichMins(tss_rr, bw$neg)
+    polii_mid <- (polii_pos + polii_neg)/2
+    
+    position_df <- data.frame(polii_pos = polii_pos,
+                              polii_neg = polii_neg,
+                              polii_mid = polii_mid,
+                              polii_width = polii_neg - polii_pos,
+                              dis = polii_mid - start(tss))
+    position_df$dis <- ifelse(strand(tss) == "+", position_df$dis, -1 * position_df$dis)
+    position_df
+    }, mc.cores = 20)
+
+
+pol_dis_info <- (pol_dis_to_tss[[1]] +pol_dis_to_tss[[2]] ) / 2
+sig_df_info <- data.frame(avg_sig = rowMeans(tss_sig_df))
+mcols(tss) <- cbind(mcols(tss), sig_df_info, pol_dis_info)
+
+threshold <- quantile(mcols(tss)$avg_sig, probs = 0.3, na.rm = TRUE)
+
+selected_tss <- tss[with(mcols(tss), avg_sig >= 30 & dis >= 20 & dis <= 100 & polii_width > 0 & polii_width <= 80)]
+
+polii_mid <- GRanges(ranges = IRanges(start = selected_tss$polii_mid, end = selected_tss$polii_mid),
+                     seqnames = seqnames(selected_tss), strand = strand(selected_tss), 
+                     fb_t_id = selected_tss$fb_t_id)
+```
+
+## Calculate paused Pol II half-life
+
+```{r half_life}
+
+polii_mid_r <- resize(polii_mid, 51, "center")
+
+calculate_polii_signal <- function(treatment, rep, gr) {
+  rep <- as.character(rep)
+
+  # Build the key depending on whether it's "dmso" or a timepoint
+  if (treatment == "dmso") {
+    key <- paste("dmso", "control", rep, sep = "_")
+  } else {
+    parts <- strsplit(treatment, "_")[[1]]
+    key <- paste(parts[1], parts[2], rep, sep = "_")
+  }
+
+  # Get list with $positive and $negative paths
+  bw_list <- polii_bw_list[[key]]
+
+  # Rename to $pos and $neg, as expected by nexus_regionSums
+  bw <- list(pos = bw_list$positive, neg = bw_list$negative)
+
+  # Run region sum calculation
+  sig <- nexus_regionSums(gr, bw)
+
+  # Return result as data frame
+  data.frame(fb_t_id = gr$fb_t_id, sig = sig, treatment = treatment, rep = rep)
+}
+
+# Define treatments
+treatment_list <- c("dmso_control", "triptolide_5min", "triptolide_10min", "triptolide_20min", "triptolide_30min")
+
+# Compute signals in parallel
+polii_sig_df <- mclapply(treatment_list, function(x) {
+  rep1_sig <- calculate_polii_signal(x, 1, polii_mid_r)
+  rep2_sig <- calculate_polii_signal(x, 2, polii_mid_r)
+  rbind(rep1_sig, rep2_sig)
+}, mc.cores = 20) %>% do.call(rbind, .)
+
+
+calc_half_life <- function(df){
+
+  rep1_df_dcast <- subset(df, rep == 1) %>% reshape2::dcast(.,fb_t_id ~ treatment, value.var = "sig")
+  rep2_df_dcast <- subset(df, rep == 2) %>% reshape2::dcast(.,fb_t_id ~ treatment, value.var = "sig")
+  
+  rep1_sig <- rep1_df_dcast[, -1] 
+  rep1_sig <- rep1_sig / rep1_sig[, 1]
+  
+  rep2_sig <- rep2_df_dcast[, -1] 
+  rep2_sig <- rep2_sig / rep2_sig[, 1]
+  
+  results <-data.frame()
+    for(i in 1:nrow(rep1_sig)){
+        message("dealing with #",i)
+        try_df <- data.frame(time = rep(c(0, 5, 10, 20, 30), times=2), 
+                            Rt_Rc = c(as.numeric(as.vector(rep1_sig[i,])),as.numeric(as.vector(rep2_sig[i,]))), 
+                            rep=rep(c("1","2"), each=5))
+        try_df <- try_df[is.finite(try_df$Rt_Rc),]
+        tryCatch({
+           model <- nls(Rt_Rc ~ exp(-b * time), data = try_df, start = list(b = 0))
+           slope <- coef(model)[[1]]
+           half_life <- log(2)/slope
+           rse <- summary(model)$sigma
+           result_df<- data.frame(fb_t_id = rep1_df_dcast[ i, "fb_t_id"], half_life=half_life, rse=rse)        
+           results <- rbind(results, result_df)
+        }, error=function(e){
+          result_df <- data.frame()
+        })
+
+    }
+    results
+}
+
+half_life_df <- calc_half_life(polii_sig_df)
+
+gene_info <- as.data.frame(selected_tss)
+half_life_df <- merge(gene_info, half_life_df)
+
+valid_half_life <-subset(half_life_df, half_life >0 & half_life < 60)
+valid_half_life$rank <- rank(valid_half_life$half_life)
+
+stably_paused <- subset(half_life_df, !fb_t_id %in% valid_half_life$fb_t_id)
+stably_paused.p <- subset(stably_paused, half_life > 0) %>% .[order(.$half_life),]
+stably_paused.n <- subset(stably_paused, half_life < 0) %>% .[order(.$half_life, decreasing=T),]
+stably_paused <- rbind(stably_paused.p, stably_paused.n)
+stably_paused$rank <- (max(valid_half_life$rank) +1) :(max(valid_half_life$rank) + nrow(stably_paused))
+
+hist(valid_half_life$half_life, breaks=100, xlab="half-life", main=paste("half-life n=", nrow(valid_half_life)))
+
+half_life_df <- rbind(valid_half_life, stably_paused)
+half_life_df <-data.frame(fb_t_id=tss$fb_t_id) %>% merge(., half_life_df) %>% .[order(.$rank), ]
+
+
+half_life_df$quantile <- ifelse(half_life_df$rank <= as.numeric(quantile(half_life_df$rank, 0.2)), "q1", "q2")
+half_life_df$quantile[half_life_df$rank > as.numeric(quantile(half_life_df$rank, 0.4)) & half_life_df$rank <= as.numeric(quantile(half_life_df$rank, 0.6))] <- "q3"
+half_life_df$quantile[half_life_df$rank > as.numeric(quantile(half_life_df$rank, 0.6)) & half_life_df$rank <= as.numeric(quantile(half_life_df$rank, 0.8))] <- "q4"
+half_life_df$quantile[half_life_df$rank > as.numeric(quantile(half_life_df$rank, 0.8))] <- "q5"
+
+half_life_df$half_life <- ifelse(half_life_df$half_life > 60 | half_life_df$half_life < 0, 60, half_life_df$half_life)
+save(half_life_df, file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")
+write.csv(
+  half_life_df[, c("gene_name", "fb_g_id", "fb_t_id", "half_life", "quantile", "dominant_ctss.pos")],
+  file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.csv",
+  row.names = FALSE
+)
+
+```
+
+## Session Info
+
+```{r}
+sessionInfo()
+```

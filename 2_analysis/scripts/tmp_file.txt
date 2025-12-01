@@ -1,0 +1,37 @@
+
+
+NOTE : FOR NOW THIS TEMP FILE IS JUST FOR STORING THE LSIT OF FILES THAT HAVE NOT BEEN TREATED YET
+IT"S MEANT TO BE DELETED
+
+
+kc167_drb_rpb3_nexus_1_negative.bw
+kc167_drb_rpb3_nexus_1_positive.bw
+kc167_drb_rpb3_nexus_2_negative.bw
+kc167_drb_rpb3_nexus_2_positive.bw
+kc167_drb_rpb3_nexus_3_negative.bw
+kc167_drb_rpb3_nexus_3_positive.bw
+kc167_drb_rpb3_nexus_4_negative.bw
+kc167_drb_rpb3_nexus_4_positive.bw
+kc167_drb_taf1_nexus_spikein_1_negative.bw
+kc167_drb_taf1_nexus_spikein_1_positive.bw
+kc167_drb_taf2_nexus_spikein_1_negative.bw
+kc167_drb_taf2_nexus_spikein_1_positive.bw
+kc167_drb_taf3_nexus_spikein_1_negative.bw
+kc167_drb_taf3_nexus_spikein_1_positive.bw
+kc167_drb_taf7_nexus_spikein_1_negative.bw
+kc167_drb_taf7_nexus_spikein_1_positive.bw
+kc167_drb_tbp_nexus_spikein_1_negative.bw
+kc167_drb_tbp_nexus_spikein_1_positive.bw
+kc167_drb_tbp_nexus_spikein_2_negative.bw
+kc167_drb_tbp_nexus_spikein_2_positive.bw
+kc167_triptolide_cdk9_nexus_1_negative.bw
+kc167_triptolide_cdk9_nexus_1_positive.bw
+
+kc167_triptolide_xpb_nexus_1_negative.bw
+kc167_triptolide_xpb_nexus_1_positive.bw
+kc167_triptolide_xpb_nexus_2_negative.bw
+kc167_triptolide_xpb_nexus_2_positive.bw
+kc167_triptolide_xpb_nexus_3_negative.bw
+kc167_triptolide_xpb_nexus_3_positive.bw
+kc167_triptolide_xpb_nexus_4_negative.bw
+kc167_triptolide_xpb_nexus_4_positive.bw

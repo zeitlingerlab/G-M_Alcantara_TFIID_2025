@@ -1,0 +1,256 @@
+---
+title: "Figure 2"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=F}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/fig2/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
+lapply(packages, library, character.only = TRUE)
+
+#Lab sources
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE, message=FALSE}
+
+## Load TFIID bigwig files
+
+bw_df <- read.csv("rdata/bigwig_file_paths_simon.csv")
+
+selected_factors <- c("tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+```
+
+## Figure 2A.
+
+```{r fig 2a, fig.height=6, fig.width=10, warning=F, message=F}
+
+exo_list <- mclapply(names(bigwig_list_tri), function(x) {
+  bw <- bigwig_list_tri[[x]]
+  new_df <- exo_metapeak(narrow_tss, bw, 200, 201, x, smooth = 5)
+  factor_name <- sub("^[^_]+_", "", x)
+  condition_name <- sub("_.*", "", x)
+
+  dplyr::mutate(new_df,
+                factor = factor_name,
+                condition = condition_name)
+}, mc.cores = 20)
+
+exo_df <- bind_rows(exo_list) %>%
+  dplyr::mutate(mod_name = paste0(sample_name, strand))
+
+localMaxima <- function(x) {
+  y <- diff(c(-.Machine$integer.max, x)) > 0L
+  y <- cumsum(rle(y)$lengths)[seq(1, length(rle(y)$lengths), 2)]
+  if (x[[1]] == x[[2]]) y <- y[-1]
+  y
+}
+
+plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
+  ymax <- max(abs(metapeak$reads))
+  peaks <- localMaxima(abs(metapeak$reads))
+  metapeak$position <- NA
+  metapeak$position[peaks] <- metapeak$reads[peaks]
+
+  metapeak.p <- subset(metapeak, strand == "+")
+  metapeak.n <- subset(metapeak, strand == "-")
+
+  metapeak.p$position <- ifelse(abs(metapeak.p$reads) < quantile(abs(metapeak.p$reads), 0.8), NA, metapeak.p$position)
+  metapeak.n$position <- ifelse(abs(metapeak.n$reads) < quantile(abs(metapeak.n$reads), 0.8), NA, metapeak.n$position)
+
+  metapeak <- rbind(metapeak.p, metapeak.n)
+
+  metapeak$label_position <- ifelse(metapeak$strand == "+",
+                                    metapeak$position + ymax / 20,
+                                    metapeak$position - ymax / 20)
+  metapeak$label <- NA
+  metapeak$label[peaks] <- metapeak$tss_distance[peaks]
+  metapeak$label <- ifelse(abs(metapeak$reads) < quantile(abs(metapeak$reads), 0.1), NA, metapeak$label)
+
+  ggplot(metapeak, aes(x = tss_distance, y = reads, fill = strand)) +
+    geom_area(position = "identity", show.legend = FALSE) +
+    scale_fill_manual(values = c(pos.col, neg.col)) +
+    ggtitle(name) +
+    xlab("Distance from TSS (bp)") + ylab("Reads per million") +
+    ylim(-1 * (ymax + ymax / 10), ymax + ymax / 10) +
+    geom_point(aes(x = tss_distance, y = position), size = 0.5) +
+    geom_text_repel(aes(x = tss_distance, y = label_position, label = label), size = 3) +
+    theme_minimal() +
+    theme(panel.grid = element_blank(),
+          axis.line = element_line(colour = "black"))
+}
+
+factors <- c("tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+
+colors <- c("tbp_k" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+            "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
+            "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
+            "taf12" = "#AA3F70", "taf13" = "#B65933")
+
+metapeak_plots <- lapply(factors, function(fac) {
+  df <- dplyr::filter(exo_df, factor == fac)
+  plot_exo_metapeak(df, colors[[fac]], colors[[fac]], fac)
+})
+metapeak_plots
+```
+
+```{r fig 2a1, fig.width=9, fig.height=12, dpi=300, out.width="100%", fig.align="center", warning=F, message=F}
+
+plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
+  metapeak$strand <- factor(metapeak$strand, levels = c("+", "-"))
+
+  p <- ggplot(metapeak, aes(x = tss_distance, y = reads, fill = strand)) +
+    geom_area(position = "identity", show.legend = FALSE) +
+    scale_fill_manual(values = c("+" = pos.col, "-" = neg.col)) +
+    geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+    facet_wrap(~factor, ncol = 1, scales = "free_y") +
+    ggtitle(name) +
+    xlab("Distance from TSS (bp)") +
+    ylab("Reads per million") +
+    theme_minimal(base_size = 8) +
+theme(
+  panel.grid = element_blank(),
+  axis.line = element_line(colour = "black", linewidth = 0.4),
+  axis.ticks = element_line(color = "black", linewidth = 0.3),
+  axis.ticks.length = unit(2, "pt"),
+  axis.title = element_text(size = 8),
+  axis.text.x = element_text(size = 8, color = "black", margin = margin(t = 2)),
+  axis.text.y = element_text(size = 8, color = "black", margin = margin(r = 2)),
+  strip.text = element_text(size = 8, face = "bold"),
+  plot.title = element_text(size = 8)
+)
+
+
+  return(p)
+}
+
+metapeak_plots <- lapply(factors, function(fac) {
+  df <- dplyr::filter(exo_df, factor == fac)
+  plot_exo_metapeak(df, colors[[fac]], colors[[fac]], fac)
+})
+
+combined_exo_plot <- cowplot::plot_grid(plotlist = metapeak_plots, ncol = 2)
+print(combined_exo_plot)
+
+```
+
+## Figure 2B.
+
+```{r fig 2b, fig.height=5, fig.width=7, warning=F, message=F}
+
+desired_order <- c(
+  "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7",
+  "taf8", "taf9", "taf10", "taf11", "taf12", "taf13"
+)
+
+reorder_bigwig_list <- function(lst, order_vec) {
+
+  # strip condition prefix in names
+  clean_names <- sub("^(dmso_|nt_|triptolide_|dmso_nt_)", "", names(lst))
+
+  # determine index according to desired order
+  idx <- match(order_vec, clean_names)
+
+  # keep only those that exist and reorder
+  lst[idx[!is.na(idx)]]
+}
+
+bigwig_list_tri <- reorder_bigwig_list(bigwig_list_tri, desired_order)
+
+exo_list_tri <- mclapply(bigwig_list_tri, function(x)exo_metapeak(narrow_tss, x, 50, 51, sample_name = "", NA), mc.cores = 20)
+
+exo_for_matrix <- function(exo_list){
+                        lapply(names(exo_list), function(x){ 
+                        df <- exo_list[[x]]
+                        reads <- df$reads
+                        reads
+                  })
+}
+
+reads_tri <- exo_for_matrix(exo_list_tri)
+
+matrix_tri <- matrix(unlist(reads_tri), ncol = 202, byrow = TRUE)
+matrix_tri <- t(apply(matrix_tri, 1, function(x)nor.min.max(x)))
+rownames(matrix_tri) <- names(bigwig_list_tri)
+colnames(matrix_tri) <- 1:202
+
+tfiid_pca_tri <- prcomp(matrix_tri, center = TRUE, scale = FALSE)
+
+groups <- c("Upstream (narrow)","Downstream","Downstream","Downstream","Upstream (broad)","Upstream (narrow)","Middle","Downstream","Middle","Upstream (narrow)","Upstream (broad)","Middle", "Upstream (broad)","Upstream (narrow)")
+
+fviz_pca_ind(tfiid_pca_tri,
+             col.ind = groups, # color by groups
+             palette = c("#00AFBB","goldenrod","purple", "red"),
+             addEllipses = TRUE, # Concentration ellipses
+             ellipse.type = "confidence",
+             legend.title = "Groups",
+             repel = TRUE
+             )
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

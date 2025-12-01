@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_triptolide_tfiia_nexus_1	27572472	37881414	1612814	13146244	NA	NA	79	NA

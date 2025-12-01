@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_triptolide_tbp_nexus_spikein_2	48506300	73497426	3439456	27215569	NA	NA	6.1	NA

@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_triptolide_taf13_nexus_3	53944605	70952802	9660440	24189568	NA	NA	85.3	NA

@@ -1,0 +1,43 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 32
+Rules claiming more threads will be scaled down.
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+processed_fastq_to_sorted_bam        1
+raw_fastq_to_processed_fastq         1
+total                                3
+
+Select jobs to execute...
+
+[Sun Aug  3 15:40:01 2025]
+Job 2: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_rnaseq_published_processed_reads.txt
+
+[Sun Aug  3 15:53:04 2025]
+Finished job 2.
+1 of 3 steps (33%) done
+Select jobs to execute...
+
+[Sun Aug  3 15:53:04 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_rnaseq_published.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_rnaseq_published_processed_reads.txt
+
+[Sun Aug  3 15:59:42 2025]
+Finished job 1.
+2 of 3 steps (67%) done
+Select jobs to execute...
+
+[Sun Aug  3 15:59:42 2025]
+localrule all:
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_rnaseq_published.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_c646_totalRNA_1_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_c646_totalRNA_2_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_totalRNA_1_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_totalRNA_2_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_flavopiridol_totalRNA_1_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_flavopiridol_totalRNA_2_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_jq1_totalRNA_1_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_jq1_totalRNA_2_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_totalRNA_1_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_totalRNA_2_1.bam
+    jobid: 0
+    reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_rnaseq_published.bam
+    resources: tmpdir=/tmp
+
+[Sun Aug  3 15:59:42 2025]
+Finished job 0.
+3 of 3 steps (100%) done
+Complete log: .snakemake/log/2025-08-03T153958.237963.snakemake.log

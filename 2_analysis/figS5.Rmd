@@ -1,0 +1,266 @@
+---
+title: "Figure S5"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=FALSE}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figS5/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 300,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel")
+lapply(packages, library, character.only = TRUE)
+
+# Load lab functions
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/caching.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE}
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+
+```
+
+## Figure S5A
+
+```{r s5a, fig.height=3.5, fig.width=8, warning=F, message=F}
+
+motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+
+get_heatmap <- function(tss, window, name) {
+  seq <- getSeq(Dmelanogaster, resize(tss, window, "center"))
+
+  seq_df <- as.character(seq) %>%
+    strsplit(split = "") %>%
+    do.call(rbind, .) %>%
+    as.data.frame(stringsAsFactors = FALSE)
+  
+  seq_df[] <- lapply(seq_df, as.character)
+  seq_df$id <- 1:nrow(seq_df)
+
+  seq_df_m <- reshape2::melt(seq_df, id.vars = "id")
+
+  seq_df_m$value <- factor(seq_df_m$value, levels = c("A", "T", "G", "C"))
+
+  ggplot(seq_df_m, aes(x = variable, y = id, fill = value)) +
+    geom_raster() +
+    scale_fill_manual(values = c("A" = "indianred3", "T" = "#FDCC4E", "G" = "black", "C" = "#2C699B")) +
+    xlab(paste0("±", window / 2, " bp around TSS")) +
+    ylab("Genes") +
+    ggtitle(name) +
+    theme_cowplot(font_size = 8) +
+    theme(
+      axis.ticks.y = element_blank(),
+      axis.text.y = element_blank(),
+      axis.text.x = element_blank(),
+      axis.title = element_text(size = 8),
+      plot.title = element_text(size = 8, face = "bold"),
+      legend.title = element_blank(),
+      legend.text = element_text(size = 8)
+    )
+}
+
+tata_hm <- get_heatmap(motif_tss_list$tata, 101, 
+                       paste("TATA genes","(n =",length(motif_tss_list$tata),")"))
+dpr_hm <- get_heatmap(motif_tss_list$dpr, 101, 
+                      paste("DPR genes","(n =",length(motif_tss_list$dpr),")"))
+tct_hm <- get_heatmap(motif_tss_list$tct, 101, 
+                      paste("TCT genes","(n =",length(motif_tss_list$tct),")"))
+hk_hm <- get_heatmap(motif_tss_list$hk, 101, 
+                     paste("HK genes","(n =",length(motif_tss_list$hk),")"))
+
+motif_plot <- plot_grid(tata_hm, dpr_hm, tct_hm, hk_hm, ncol=4)
+motif_plot
+
+```
+
+## Figure S5B.
+
+```{r fig s5b, fig.height=4, fig.width=7, warning=F, message=F}
+
+get_logo <- function(tss) {
+  cs2 <- make_col_scheme(chars = c("A", "T", "C", "G"),
+                         cols = c("indianred3", "#FDCC4E", "#2C699B", "black"))
+  
+  seq <- as.vector(getSeq(Dmelanogaster, resize(tss, 81, "center")))
+  
+  ggseqlogo(seq, col_scheme = cs2) +
+    theme_minimal(base_size = 8) +
+    theme(
+      axis.text.x = element_text(size = 8),
+      axis.text.y = element_text(size = 8),
+      axis.title = element_blank(),
+      plot.title = element_text(size = 8, face = "bold"),
+      panel.grid = element_blank()
+    )
+}
+
+
+tata_logo <- get_logo(motif_tss_list$tata)
+dpr_logo <- get_logo(motif_tss_list$dpr)
+tct_logo <- get_logo(motif_tss_list$tct)
+hk_logo <- get_logo(motif_tss_list$hk)
+
+logo_plot <- plot_grid(tata_logo, dpr_logo, tct_logo, hk_logo, ncol=1)
+logo_plot
+
+```
+
+## Figure S5C.
+
+```{r fig S5c, fig.height=3, fig.width=7, warning=F, message=F}
+
+motif_levels <- c("tata", "dpr", "tct", "hk")
+
+rna_df <- lapply(names(motif_tss_list), function(x){
+                      
+                      gr <- motif_tss_list[[x]]
+                      
+                      df <- data.frame(fb_t_id=gr$fb_t_id, 
+                                       RNA = gr$TPM,
+                                       cage_levels=gr$score,
+                                       type = x)          
+                      }) %>% bind_rows()
+
+rna_df$type <- factor(rna_df$type, levels = motif_levels)
+my_comparisons <- list(c("tata", "dpr"), c("dpr", "hk"), c("tata", "tct"))
+
+fill_colors <- c("indianred3", "#2C699B", "#EE962B", "darkgreen")
+
+rna_plot <- ggplot(rna_df, aes(type, log2(RNA + 1), fill = type)) + 
+  geom_boxplot(notch = TRUE, alpha = 1, show.legend = FALSE) +
+  stat_compare_means(comparisons = my_comparisons, method = "wilcox.test", paired = FALSE, label = "p.signif") +
+  scale_fill_manual(values = fill_colors) +
+  ggtitle("RNA levels") +
+  xlab("Promoters") + ylab("log2(RPKM + 1)") +
+  theme_cowplot(font_size = 8) +
+  theme(
+    plot.title = element_text(size = 8, face = "bold"),
+    axis.title = element_text(size = 8),
+    axis.text = element_text(size = 8)
+  ) +
+  scale_y_continuous(labels = scales::number_format(accuracy = 1, decimal.mark = '.'))
+
+cage_plot <- ggplot(rna_df, aes(type, log2(cage_levels + 1), fill = type)) + 
+  geom_boxplot(notch = TRUE, alpha = 1, show.legend = FALSE) +
+  stat_compare_means(comparisons = my_comparisons, method = "wilcox.test", paired = FALSE, label = "p.signif") +
+  scale_fill_manual(values = fill_colors) +
+  ggtitle("CAGE levels") +
+  xlab("Promoters") + ylab("log2(CAGE + 1)") +
+  theme_cowplot(font_size = 8) +
+  theme(
+    plot.title = element_text(size = 8, face = "bold"),
+    axis.title = element_text(size = 8),
+    axis.text = element_text(size = 8)
+  ) +
+  scale_y_continuous(labels = scales::number_format(accuracy = 1, decimal.mark = '.'))
+
+expression_plot <- plot_grid(rna_plot, cage_plot, ncol = 2)
+print(expression_plot)
+
+```
+
+## Figure S5D.
+
+```{r fig S5d, fig.height=3, fig.width=7, warning=F, message=F}
+
+cage_bw <- list(pos="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_positive.bw",
+                neg="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_negative.bw")
+
+r_tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData")) %>% resize(., 1, "center")
+
+new_list <- list(tata=r_tss[r_tss$fb_t_id %in% motif_tss_list$tata$fb_t_id],
+                 dpr=r_tss[r_tss$fb_t_id %in% motif_tss_list$dpr$fb_t_id],
+                 tct=r_tss[r_tss$fb_t_id %in% motif_tss_list$tct$fb_t_id],
+                 hk=r_tss[r_tss$fb_t_id %in% motif_tss_list$hk$fb_t_id])
+
+cage_motif <- mclapply(names(new_list), function(x){
+  motif <- new_list[[x]]
+  cage_df <- exo_metapeak(motif, cage_bw, 50, 51, x, NA)
+  cage_df <- dplyr::mutate(cage_df, motif=x)
+  return(cage_df)
+}, mc.cores = 10) %>% bind_rows()
+
+cage_motif$motif <- factor(cage_motif$motif, levels = motif_levels)
+
+plot_exo <- function(df) {
+  df$strand <- factor(df$strand, levels = c("+", "-"))
+
+  ggplot(df, aes(x = tss_distance, y = reads, color = strand)) +
+    geom_col(show.legend = FALSE, width = 0.5, position = "identity") + 
+    geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+    facet_wrap(~motif, scales = "fixed", ncol = 4) +
+    scale_color_manual(values = c("+" = "#4281C3", "-" = "#A81F24")) +
+    xlab("Distance from TSS (bp)") + 
+    ylab("Average RPM") +
+    theme_cowplot(font_size = 8) +
+    theme(
+      axis.text = element_text(size = 8),
+      axis.title = element_text(size = 8),
+      strip.text = element_text(size = 8, face = "bold"),
+      panel.grid = element_blank()
+    )
+}
+
+cage_plot <- plot_exo(cage_motif)
+cage_plot
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

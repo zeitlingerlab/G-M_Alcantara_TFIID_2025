@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_dmso_tbp_nexus_spikein_1	40492361	61281250	2870274	23006913	NA	NA	5.1	NA

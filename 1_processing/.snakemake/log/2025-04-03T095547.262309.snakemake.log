@@ -1,0 +1,11 @@
+Building DAG of jobs...
+InputFunctionException in rule processed_fastq_to_sorted_bam in file /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/Snakefile, line 164:
+Error:
+  KeyError: 'kc167_cage_1.bamAligned.sortedByCoord.out'
+Wildcards:
+  sample=kc167_cage_1.bamAligned.sortedByCoord.out
+Traceback:
+  File "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/Snakefile", line 175, in <lambda>
+  File "/home/mw2098/anaconda3/lib/python3.11/site-packages/pandas/core/indexing.py", line 1096, in __getitem__
+  File "/home/mw2098/anaconda3/lib/python3.11/site-packages/pandas/core/frame.py", line 3877, in _get_value
+  File "/home/mw2098/anaconda3/lib/python3.11/site-packages/pandas/core/indexes/base.py", line 3655, in get_loc

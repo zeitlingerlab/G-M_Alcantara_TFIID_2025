@@ -1,0 +1,64 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+processed_fastq_to_sorted_bam        2
+raw_fastq_to_processed_fastq         2
+total                                5
+
+Select jobs to execute...
+
+[Thu Apr  3 09:58:50 2025]
+Job 2: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+
+Submitted job 2 with external jobid 'Submitted batch job 2730481'.
+
+[Thu Apr  3 09:58:50 2025]
+Job 4: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_2_processed_reads.txt
+
+Submitted job 4 with external jobid 'Submitted batch job 2730482'.
+[Thu Apr  3 10:02:30 2025]
+Finished job 2.
+1 of 5 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:02:30 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+
+Submitted job 1 with external jobid 'Submitted batch job 2730483'.
+[Thu Apr  3 10:02:31 2025]
+Finished job 4.
+2 of 5 steps (40%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:02:31 2025]
+Job 3: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_2_processed_reads.txt
+
+Submitted job 3 with external jobid 'Submitted batch job 2730484'.
+[Thu Apr  3 10:05:11 2025]
+Finished job 3.
+3 of 5 steps (60%) done
+[Thu Apr  3 10:05:41 2025]
+Finished job 1.
+4 of 5 steps (80%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:05:41 2025]
+localrule all:
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam
+    jobid: 0
+    reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+    resources: mem_mb=500000, mem_mib=476838, disk_mb=500000, disk_mib=476838, tmpdir=/tmp, cpus_per_task=16, runtime=7000
+
+[Thu Apr  3 10:05:41 2025]
+Finished job 0.
+5 of 5 steps (100%) done
+Complete log: .snakemake/log/2025-04-03T095849.116441.snakemake.log

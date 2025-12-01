@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_nt_mot1_60_nexus_3	69360135	54956787	2196601	38355056	NA	NA	94.5	NA

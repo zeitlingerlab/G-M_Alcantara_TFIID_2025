@@ -1,0 +1,4767 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+bam_to_bw                          151
+bam_to_macs2                       151
+placeholder_transition             151
+processed_fastq_to_sorted_bam      151
+raw_fastq_to_processed_fastq         8
+summarize_quality_metrics          151
+total                              764
+
+Select jobs to execute...
+
+[Thu Apr  3 10:07:25 2025]
+Job 448: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2b_15_nexus_2_processed_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2b_15_nexus_2_raw_reads.txt
+
+Submitted job 448 with external jobid 'Submitted batch job 2730487'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 457: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_2_processed_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_2_raw_reads.txt
+
+Submitted job 457 with external jobid 'Submitted batch job 2730488'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 436: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_59_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_59_nexus_1_processed_reads.txt
+
+Submitted job 436 with external jobid 'Submitted batch job 2730489'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 454: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_1_processed_reads.txt
+
+Submitted job 454 with external jobid 'Submitted batch job 2730490'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 72: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 72 with external jobid 'Submitted batch job 2730491'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 15: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 15 with external jobid 'Submitted batch job 2730492'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 442: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_3_processed_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_3_raw_reads.txt
+
+Submitted job 442 with external jobid 'Submitted batch job 2730493'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 7: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_60_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_60_nexus_1_processed_reads.txt
+
+Submitted job 7 with external jobid 'Submitted batch job 2730494'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 13: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nc2b_15_nexus_1_processed_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nc2b_15_nexus_1_raw_reads.txt
+
+Submitted job 13 with external jobid 'Submitted batch job 2730495'.
+
+[Thu Apr  3 10:07:25 2025]
+Job 439: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_2_processed_reads.txt
+
+Submitted job 439 with external jobid 'Submitted batch job 2730496'.
+[Thu Apr  3 10:15:06 2025]
+Finished job 439.
+1 of 764 steps (0.1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:15:06 2025]
+Job 381: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 381 with external jobid 'Submitted batch job 2730504'.
+[Thu Apr  3 10:17:46 2025]
+Finished job 457.
+2 of 764 steps (0.3%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:17:46 2025]
+Job 276: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 276 with external jobid 'Submitted batch job 2730509'.
+[Thu Apr  3 10:21:26 2025]
+Finished job 7.
+3 of 764 steps (0.4%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:21:26 2025]
+Job 444: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 444 with external jobid 'Submitted batch job 2730512'.
+[Thu Apr  3 10:24:06 2025]
+Finished job 13.
+4 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:24:06 2025]
+Job 138: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 138 with external jobid 'Submitted batch job 2730519'.
+[Thu Apr  3 10:25:46 2025]
+Finished job 454.
+5 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:25:46 2025]
+Job 279: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 279 with external jobid 'Submitted batch job 2730520'.
+[Thu Apr  3 10:27:26 2025]
+Finished job 448.
+6 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:27:26 2025]
+Job 336: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 336 with external jobid 'Submitted batch job 2730525'.
+[Thu Apr  3 10:30:07 2025]
+Finished job 72.
+7 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:30:07 2025]
+Job 114: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 114 with external jobid 'Submitted batch job 2730530'.
+[Thu Apr  3 10:34:47 2025]
+Finished job 15.
+8 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:34:47 2025]
+Job 9: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 9 with external jobid 'Submitted batch job 2730532'.
+[Thu Apr  3 10:35:27 2025]
+Finished job 436.
+9 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:35:27 2025]
+Job 180: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 180 with external jobid 'Submitted batch job 2730534'.
+[Thu Apr  3 10:35:27 2025]
+Finished job 442.
+10 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:35:27 2025]
+Job 378: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 378 with external jobid 'Submitted batch job 2730535'.
+[Thu Apr  3 10:40:07 2025]
+Finished job 381.
+11 of 764 steps (1%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:40:08 2025]
+Job 351: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 351 with external jobid 'Submitted batch job 2730536'.
+[Thu Apr  3 10:43:48 2025]
+Finished job 276.
+12 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:43:48 2025]
+Job 435: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_59_nexus_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_59_nexus_1_processed_reads.txt
+
+Submitted job 435 with external jobid 'Submitted batch job 2730541'.
+[Thu Apr  3 10:47:28 2025]
+Finished job 138.
+13 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:47:28 2025]
+Job 99: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 99 with external jobid 'Submitted batch job 2730542'.
+[Thu Apr  3 10:49:08 2025]
+Finished job 444.
+14 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:49:08 2025]
+Job 267: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 267 with external jobid 'Submitted batch job 2730543'.
+[Thu Apr  3 10:51:48 2025]
+Finished job 279.
+15 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:51:48 2025]
+Job 408: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 408 with external jobid 'Submitted batch job 2730549'.
+[Thu Apr  3 10:55:29 2025]
+Finished job 336.
+16 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:55:29 2025]
+Job 240: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 240 with external jobid 'Submitted batch job 2730561'.
+[Thu Apr  3 10:58:09 2025]
+Finished job 435.
+17 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:58:09 2025]
+Job 156: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 156 with external jobid 'Submitted batch job 2730562'.
+[Thu Apr  3 10:59:49 2025]
+Finished job 267.
+18 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 10:59:49 2025]
+Job 324: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 324 with external jobid 'Submitted batch job 2730563'.
+[Thu Apr  3 11:00:09 2025]
+Finished job 99.
+19 of 764 steps (2%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:00:09 2025]
+Job 129: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 129 with external jobid 'Submitted batch job 2730568'.
+[Thu Apr  3 11:01:49 2025]
+Finished job 378.
+20 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:01:49 2025]
+Job 297: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 297 with external jobid 'Submitted batch job 2730577'.
+[Thu Apr  3 11:02:29 2025]
+Finished job 114.
+21 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:02:29 2025]
+Job 213: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 213 with external jobid 'Submitted batch job 2730578'.
+[Thu Apr  3 11:02:29 2025]
+Finished job 9.
+22 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:02:29 2025]
+Job 45: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 45 with external jobid 'Submitted batch job 2730579'.
+[Thu Apr  3 11:05:09 2025]
+Finished job 408.
+23 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:05:09 2025]
+Job 186: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 186 with external jobid 'Submitted batch job 2730581'.
+[Thu Apr  3 11:07:49 2025]
+Finished job 351.
+24 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:07:50 2025]
+Job 354: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 354 with external jobid 'Submitted batch job 2730584'.
+[Thu Apr  3 11:08:30 2025]
+Finished job 240.
+25 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:08:30 2025]
+Job 102: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 102 with external jobid 'Submitted batch job 2730585'.
+[Thu Apr  3 11:09:10 2025]
+Finished job 180.
+26 of 764 steps (3%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:09:10 2025]
+Job 270: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 270 with external jobid 'Submitted batch job 2730586'.
+[Thu Apr  3 11:09:10 2025]
+Finished job 324.
+27 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:09:10 2025]
+Job 75: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 75 with external jobid 'Submitted batch job 2730587'.
+[Thu Apr  3 11:13:50 2025]
+Finished job 297.
+28 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:13:50 2025]
+Job 243: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 243 with external jobid 'Submitted batch job 2730589'.
+[Thu Apr  3 11:15:30 2025]
+Finished job 354.
+29 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:15:30 2025]
+Job 411: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 411 with external jobid 'Submitted batch job 2730590'.
+[Thu Apr  3 11:19:10 2025]
+Finished job 156.
+30 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:19:10 2025]
+Job 159: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 159 with external jobid 'Submitted batch job 2730593'.
+[Thu Apr  3 11:19:10 2025]
+Finished job 75.
+31 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:19:10 2025]
+Job 327: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 327 with external jobid 'Submitted batch job 2730594'.
+[Thu Apr  3 11:20:51 2025]
+Finished job 129.
+32 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:20:51 2025]
+Job 300: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 300 with external jobid 'Submitted batch job 2730598'.
+[Thu Apr  3 11:20:51 2025]
+Finished job 213.
+33 of 764 steps (4%) done
+[Thu Apr  3 11:20:51 2025]
+Finished job 102.
+34 of 764 steps (4%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:20:51 2025]
+Job 132: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 132 with external jobid 'Submitted batch job 2730599'.
+
+[Thu Apr  3 11:20:51 2025]
+Job 18: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 18 with external jobid 'Submitted batch job 2730600'.
+Select jobs to execute...
+[Thu Apr  3 11:24:31 2025]
+Finished job 186.
+35 of 764 steps (5%) done
+
+[Thu Apr  3 11:24:31 2025]
+Job 384: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 384 with external jobid 'Submitted batch job 2730603'.
+[Thu Apr  3 11:24:51 2025]
+Finished job 45.
+36 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:24:51 2025]
+Job 216: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 216 with external jobid 'Submitted batch job 2730604'.
+[Thu Apr  3 11:25:31 2025]
+Finished job 270.
+37 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:25:31 2025]
+Job 48: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 48 with external jobid 'Submitted batch job 2730605'.
+[Thu Apr  3 11:27:11 2025]
+Finished job 243.
+38 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:27:11 2025]
+Job 21: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 21 with external jobid 'Submitted batch job 2730612'.
+[Thu Apr  3 11:27:11 2025]
+Finished job 411.
+39 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:27:11 2025]
+Job 189: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 189 with external jobid 'Submitted batch job 2730613'.
+[Thu Apr  3 11:30:51 2025]
+Finished job 327.
+40 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:30:51 2025]
+Job 357: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 357 with external jobid 'Submitted batch job 2730615'.
+[Thu Apr  3 11:30:51 2025]
+Finished job 132.
+41 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:30:51 2025]
+Job 273: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 273 with external jobid 'Submitted batch job 2730616'.
+[Thu Apr  3 11:31:11 2025]
+Finished job 300.
+42 of 764 steps (5%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:31:11 2025]
+Job 105: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 105 with external jobid 'Submitted batch job 2730617'.
+[Thu Apr  3 11:31:51 2025]
+Finished job 384.
+43 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:31:51 2025]
+Job 441: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_3.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_3_processed_reads.txt
+
+Submitted job 441 with external jobid 'Submitted batch job 2730620'.
+[Thu Apr  3 11:32:11 2025]
+Finished job 18.
+44 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:32:11 2025]
+Job 246: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 246 with external jobid 'Submitted batch job 2730621'.
+[Thu Apr  3 11:33:52 2025]
+Finished job 21.
+45 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:33:52 2025]
+Job 414: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 414 with external jobid 'Submitted batch job 2730623'.
+[Thu Apr  3 11:39:32 2025]
+Finished job 357.
+46 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:39:32 2025]
+Job 78: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 78 with external jobid 'Submitted batch job 2730625'.
+[Thu Apr  3 11:39:52 2025]
+Finished job 414.
+47 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:39:52 2025]
+Job 162: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 162 with external jobid 'Submitted batch job 2730626'.
+[Thu Apr  3 11:40:32 2025]
+Finished job 105.
+48 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:40:32 2025]
+Job 330: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 330 with external jobid 'Submitted batch job 2730627'.
+[Thu Apr  3 11:41:12 2025]
+Finished job 159.
+49 of 764 steps (6%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:41:12 2025]
+Job 303: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 303 with external jobid 'Submitted batch job 2730628'.
+[Thu Apr  3 11:41:52 2025]
+Finished job 189.
+50 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:41:52 2025]
+Job 135: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 135 with external jobid 'Submitted batch job 2730629'.
+[Thu Apr  3 11:43:32 2025]
+Finished job 246.
+51 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:43:32 2025]
+Job 51: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 51 with external jobid 'Submitted batch job 2730634'.
+[Thu Apr  3 11:45:12 2025]
+Finished job 273.
+52 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:45:12 2025]
+Job 219: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 219 with external jobid 'Submitted batch job 2730635'.
+[Thu Apr  3 11:45:32 2025]
+Finished job 48.
+53 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:45:32 2025]
+Job 387: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 387 with external jobid 'Submitted batch job 2730636'.
+[Thu Apr  3 11:45:32 2025]
+Finished job 441.
+54 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:45:32 2025]
+Job 192: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 192 with external jobid 'Submitted batch job 2730637'.
+[Thu Apr  3 11:45:42 2025]
+Finished job 216.
+55 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:45:42 2025]
+Job 360: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 360 with external jobid 'Submitted batch job 2730640'.
+[Thu Apr  3 11:48:23 2025]
+Finished job 51.
+56 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:48:23 2025]
+Job 108: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 108 with external jobid 'Submitted batch job 2730641'.
+[Thu Apr  3 11:51:03 2025]
+Finished job 162.
+57 of 764 steps (7%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:51:03 2025]
+Job 24: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 24 with external jobid 'Submitted batch job 2730642'.
+[Thu Apr  3 11:52:43 2025]
+Finished job 219.
+58 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:52:43 2025]
+Job 81: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 81 with external jobid 'Submitted batch job 2730644'.
+[Thu Apr  3 11:52:43 2025]
+Finished job 192.
+59 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:52:43 2025]
+Job 249: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 249 with external jobid 'Submitted batch job 2730645'.
+[Thu Apr  3 11:56:23 2025]
+Finished job 135.
+60 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:56:23 2025]
+Job 417: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 417 with external jobid 'Submitted batch job 2730647'.
+[Thu Apr  3 11:57:03 2025]
+Finished job 303.
+61 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:57:03 2025]
+Job 165: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 165 with external jobid 'Submitted batch job 2730648'.
+[Thu Apr  3 11:58:43 2025]
+Finished job 78.
+62 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:58:43 2025]
+Job 333: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 333 with external jobid 'Submitted batch job 2730649'.
+[Thu Apr  3 11:59:03 2025]
+Finished job 387.
+63 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 11:59:03 2025]
+Job 306: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 306 with external jobid 'Submitted batch job 2730650'.
+[Thu Apr  3 12:02:44 2025]
+Finished job 81.
+64 of 764 steps (8%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:02:44 2025]
+Job 54: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 54 with external jobid 'Submitted batch job 2730652'.
+[Thu Apr  3 12:03:24 2025]
+Finished job 330.
+65 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:03:24 2025]
+Job 222: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 222 with external jobid 'Submitted batch job 2730654'.
+[Thu Apr  3 12:05:04 2025]
+Finished job 360.
+66 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:05:04 2025]
+Job 390: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 390 with external jobid 'Submitted batch job 2730656'.
+[Thu Apr  3 12:05:04 2025]
+Finished job 417.
+67 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:05:04 2025]
+Job 195: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 195 with external jobid 'Submitted batch job 2730657'.
+[Thu Apr  3 12:06:44 2025]
+Finished job 108.
+68 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:06:44 2025]
+Job 363: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 363 with external jobid 'Submitted batch job 2730658'.
+[Thu Apr  3 12:06:44 2025]
+Finished job 24.
+69 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:06:44 2025]
+Job 447: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2b_15_nexus_2.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2b_15_nexus_2_processed_reads.txt
+
+Submitted job 447 with external jobid 'Submitted batch job 2730659'.
+[Thu Apr  3 12:07:04 2025]
+Finished job 306.
+70 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:07:04 2025]
+Job 111: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 111 with external jobid 'Submitted batch job 2730660'.
+[Thu Apr  3 12:08:44 2025]
+Finished job 333.
+71 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:08:44 2025]
+Job 27: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 27 with external jobid 'Submitted batch job 2730662'.
+[Thu Apr  3 12:13:24 2025]
+Finished job 54.
+72 of 764 steps (9%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:13:24 2025]
+Job 84: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 84 with external jobid 'Submitted batch job 2730664'.
+[Thu Apr  3 12:14:04 2025]
+Finished job 195.
+73 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:14:04 2025]
+Job 252: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 252 with external jobid 'Submitted batch job 2730665'.
+[Thu Apr  3 12:14:44 2025]
+Finished job 222.
+74 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:14:44 2025]
+Job 420: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 420 with external jobid 'Submitted batch job 2730666'.
+[Thu Apr  3 12:14:45 2025]
+Finished job 27.
+75 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:14:45 2025]
+Job 168: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 168 with external jobid 'Submitted batch job 2730667'.
+[Thu Apr  3 12:15:25 2025]
+Finished job 249.
+76 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:15:25 2025]
+Job 141: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 141 with external jobid 'Submitted batch job 2730668'.
+[Thu Apr  3 12:15:25 2025]
+Finished job 447.
+77 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:15:25 2025]
+Job 309: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 309 with external jobid 'Submitted batch job 2730669'.
+[Thu Apr  3 12:17:05 2025]
+Finished job 363.
+78 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:17:05 2025]
+Job 57: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 57 with external jobid 'Submitted batch job 2730670'.
+[Thu Apr  3 12:17:45 2025]
+Finished job 390.
+79 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:17:45 2025]
+Job 225: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 225 with external jobid 'Submitted batch job 2730671'.
+[Thu Apr  3 12:18:25 2025]
+Finished job 111.
+80 of 764 steps (10%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:18:25 2025]
+Job 393: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 393 with external jobid 'Submitted batch job 2730672'.
+[Thu Apr  3 12:20:05 2025]
+Finished job 165.
+81 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:20:05 2025]
+Job 198: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 198 with external jobid 'Submitted batch job 2730686'.
+[Thu Apr  3 12:22:45 2025]
+Finished job 420.
+82 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:22:45 2025]
+Job 366: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 366 with external jobid 'Submitted batch job 2730687'.
+[Thu Apr  3 12:23:05 2025]
+Finished job 84.
+83 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:23:05 2025]
+Job 282: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_1.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf11_nexus_1_processed_reads.txt
+
+Submitted job 282 with external jobid 'Submitted batch job 2730688'.
+[Thu Apr  3 12:23:45 2025]
+Finished job 309.
+84 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:23:45 2025]
+Job 450: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2a_40_nexus_1_processed_reads.txt
+
+Submitted job 450 with external jobid 'Submitted batch job 2730689'.
+[Thu Apr  3 12:28:25 2025]
+Finished job 141.
+85 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:28:25 2025]
+Job 30: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_nexus_2_processed_reads.txt
+
+Submitted job 30 with external jobid 'Submitted batch job 2730691'.
+[Thu Apr  3 12:30:06 2025]
+Finished job 168.
+86 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:30:06 2025]
+Job 87: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf3_nexus_1_processed_reads.txt
+
+Submitted job 87 with external jobid 'Submitted batch job 2730693'.
+[Thu Apr  3 12:30:06 2025]
+Finished job 282.
+87 of 764 steps (11%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:30:06 2025]
+Job 255: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nelf_nexus_3_processed_reads.txt
+
+Submitted job 255 with external jobid 'Submitted batch job 2730694'.
+[Thu Apr  3 12:31:46 2025]
+Finished job 225.
+88 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:31:46 2025]
+Job 423: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_xpb_nexus_1_processed_reads.txt
+
+Submitted job 423 with external jobid 'Submitted batch job 2730695'.
+[Thu Apr  3 12:33:26 2025]
+Finished job 198.
+89 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:33:26 2025]
+Job 171: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_k_nexus_2_processed_reads.txt
+
+Submitted job 171 with external jobid 'Submitted batch job 2730696'.
+[Thu Apr  3 12:35:06 2025]
+Finished job 252.
+90 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:35:06 2025]
+Job 339: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf5_ap_nexus_3_processed_reads.txt
+
+Submitted job 339 with external jobid 'Submitted batch job 2730697'.
+[Thu Apr  3 12:35:06 2025]
+Finished job 393.
+91 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:35:06 2025]
+Job 312: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf2_nexus_3_processed_reads.txt
+
+Submitted job 312 with external jobid 'Submitted batch job 2730698'.
+[Thu Apr  3 12:38:46 2025]
+Finished job 450.
+92 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:38:46 2025]
+Job 33: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_p1_nexus_1_processed_reads.txt
+
+Submitted job 33 with external jobid 'Submitted batch job 2730700'.
+[Thu Apr  3 12:39:26 2025]
+Finished job 57.
+93 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:39:26 2025]
+Job 144: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf8_nexus_1_processed_reads.txt
+
+Submitted job 144 with external jobid 'Submitted batch job 2730701'.
+[Thu Apr  3 12:40:06 2025]
+Finished job 366.
+94 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:40:06 2025]
+Job 60: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf12_nexus_1_processed_reads.txt
+
+Submitted job 60 with external jobid 'Submitted batch job 2730702'.
+[Thu Apr  3 12:42:47 2025]
+Finished job 423.
+95 of 764 steps (12%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:42:47 2025]
+Job 228: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_taf7_nexus_spikein_1_processed_reads.txt
+
+Submitted job 228 with external jobid 'Submitted batch job 2730703'.
+[Thu Apr  3 12:43:27 2025]
+Finished job 30.
+96 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:43:27 2025]
+Job 396: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiia_nexus_1_processed_reads.txt
+
+Submitted job 396 with external jobid 'Submitted batch job 2730704'.
+[Thu Apr  3 12:44:07 2025]
+Finished job 87.
+97 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:44:07 2025]
+Job 201: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_trf2_nexus_1_processed_reads.txt
+
+Submitted job 201 with external jobid 'Submitted batch job 2730705'.
+[Thu Apr  3 12:45:47 2025]
+Finished job 255.
+98 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:45:47 2025]
+Job 369: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf8_nexus_3_processed_reads.txt
+
+Submitted job 369 with external jobid 'Submitted batch job 2730706'.
+[Thu Apr  3 12:48:27 2025]
+Finished job 339.
+99 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:48:27 2025]
+Job 285: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf11_nexus_2_processed_reads.txt
+
+Submitted job 285 with external jobid 'Submitted batch job 2730732'.
+[Thu Apr  3 12:48:47 2025]
+Finished job 171.
+100 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:48:47 2025]
+Job 117: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf5_ap_nexus_3_processed_reads.txt
+
+Submitted job 117 with external jobid 'Submitted batch job 2730753'.
+[Thu Apr  3 12:48:47 2025]
+Finished job 312.
+101 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:48:47 2025]
+Job 453: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_1_processed_reads.txt
+
+Submitted job 453 with external jobid 'Submitted batch job 2730754'.
+[Thu Apr  3 12:51:27 2025]
+Finished job 144.
+102 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:51:27 2025]
+Job 90: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf3_nexus_2_processed_reads.txt
+
+Submitted job 90 with external jobid 'Submitted batch job 2730783'.
+[Thu Apr  3 12:52:07 2025]
+Finished job 396.
+103 of 764 steps (13%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:52:07 2025]
+Job 258: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_rpb3_nexus_1_processed_reads.txt
+
+Submitted job 258 with external jobid 'Submitted batch job 2730784'.
+[Thu Apr  3 12:54:47 2025]
+Finished job 33.
+104 of 764 steps (14%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:54:47 2025]
+Job 426: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_xpb_nexus_2_processed_reads.txt
+
+Submitted job 426 with external jobid 'Submitted batch job 2730857'.
+[Thu Apr  3 12:56:27 2025]
+Finished job 258.
+105 of 764 steps (14%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:56:28 2025]
+Job 174: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_nexus_spikein_1_processed_reads.txt
+
+Submitted job 174 with external jobid 'Submitted batch job 2730859'.
+[Thu Apr  3 12:58:08 2025]
+Finished job 60.
+106 of 764 steps (14%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:58:08 2025]
+Job 342: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf5_nexus_4_processed_reads.txt
+
+Submitted job 342 with external jobid 'Submitted batch job 2730860'.
+[Thu Apr  3 12:58:08 2025]
+Finished job 228.
+107 of 764 steps (14%) done
+[Thu Apr  3 12:58:08 2025]
+Finished job 453.
+108 of 764 steps (14%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:58:08 2025]
+Job 12: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nc2b_15_nexus_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nc2b_15_nexus_1_processed_reads.txt; Code has changed since last execution; Params have changed since last execution
+
+Submitted job 12 with external jobid 'Submitted batch job 2730861'.
+
+[Thu Apr  3 12:58:08 2025]
+Job 183: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 183 with external jobid 'Submitted batch job 2730862'.
+Select jobs to execute...
+[Thu Apr  3 12:58:48 2025]
+Finished job 285.
+109 of 764 steps (14%) done
+
+[Thu Apr  3 12:58:48 2025]
+Job 315: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf3_nexus_1_processed_reads.txt
+
+Submitted job 315 with external jobid 'Submitted batch job 2730863'.
+[Thu Apr  3 12:59:28 2025]
+Finished job 201.
+110 of 764 steps (14%) done
+Select jobs to execute...
+
+[Thu Apr  3 12:59:28 2025]
+Job 147: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf8_nexus_2_processed_reads.txt
+
+Submitted job 147 with external jobid 'Submitted batch job 2730865'.
+[Thu Apr  3 13:02:08 2025]
+Finished job 342.
+111 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:02:08 2025]
+Job 63: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf12_nexus_2_processed_reads.txt
+
+Submitted job 63 with external jobid 'Submitted batch job 2730866'.
+[Thu Apr  3 13:05:48 2025]
+Finished job 12.
+112 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:05:48 2025]
+Job 231: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_tbp_nexus_spikein_1_processed_reads.txt
+
+Submitted job 231 with external jobid 'Submitted batch job 2730867'.
+[Thu Apr  3 13:06:28 2025]
+Finished job 369.
+113 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:06:28 2025]
+Job 399: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiia_nexus_2_processed_reads.txt
+
+Submitted job 399 with external jobid 'Submitted batch job 2730868'.
+[Thu Apr  3 13:08:08 2025]
+Finished job 90.
+114 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:08:08 2025]
+Job 36: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_p1_nexus_2_processed_reads.txt
+
+Submitted job 36 with external jobid 'Submitted batch job 2730869'.
+[Thu Apr  3 13:08:08 2025]
+Finished job 426.
+115 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:08:08 2025]
+Job 204: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_trf2_nexus_2_processed_reads.txt
+
+Submitted job 204 with external jobid 'Submitted batch job 2730870'.
+[Thu Apr  3 13:10:49 2025]
+Finished job 117.
+116 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:10:49 2025]
+Job 372: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf9_nexus_1_processed_reads.txt
+
+Submitted job 372 with external jobid 'Submitted batch job 2730873'.
+[Thu Apr  3 13:10:49 2025]
+Finished job 174.
+117 of 764 steps (15%) done
+[Thu Apr  3 13:10:49 2025]
+Finished job 147.
+118 of 764 steps (15%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:10:49 2025]
+Job 288: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf11_nexus_3_processed_reads.txt
+
+Submitted job 288 with external jobid 'Submitted batch job 2730874'.
+
+[Thu Apr  3 13:10:49 2025]
+Job 120: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf5_s_nexus_1_processed_reads.txt
+
+Submitted job 120 with external jobid 'Submitted batch job 2730875'.
+Select jobs to execute...
+[Thu Apr  3 13:17:29 2025]
+Finished job 372.
+119 of 764 steps (16%) done
+
+[Thu Apr  3 13:17:29 2025]
+Job 456: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_2.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_tbp_nexus_2_processed_reads.txt
+
+Submitted job 456 with external jobid 'Submitted batch job 2730880'.
+[Thu Apr  3 13:19:09 2025]
+Finished job 399.
+120 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:19:09 2025]
+Job 93: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf3_nexus_3_processed_reads.txt
+
+Submitted job 93 with external jobid 'Submitted batch job 2730881'.
+[Thu Apr  3 13:20:49 2025]
+Finished job 231.
+121 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:20:49 2025]
+Job 261: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_rpb3_nexus_2_processed_reads.txt
+
+Submitted job 261 with external jobid 'Submitted batch job 2730882'.
+[Thu Apr  3 13:21:29 2025]
+Finished job 456.
+122 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:21:29 2025]
+Job 429: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_xpb_nexus_3_processed_reads.txt
+
+Submitted job 429 with external jobid 'Submitted batch job 2730883'.
+[Thu Apr  3 13:23:09 2025]
+Finished job 183.
+123 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:23:09 2025]
+Job 345: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf6_nexus_1_processed_reads.txt
+
+Submitted job 345 with external jobid 'Submitted batch job 2730884'.
+[Thu Apr  3 13:23:29 2025]
+Finished job 315.
+124 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:23:29 2025]
+Job 177: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_nexus_spikein_2_processed_reads.txt
+
+Submitted job 177 with external jobid 'Submitted batch job 2730885'.
+[Thu Apr  3 13:24:09 2025]
+Finished job 63.
+125 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:24:09 2025]
+Job 6: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_mot1_60_nexus_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_60_nexus_1_processed_reads.txt; Code has changed since last execution; Params have changed since last execution
+
+Submitted job 6 with external jobid 'Submitted batch job 2730886'.
+[Thu Apr  3 13:25:50 2025]
+Finished job 120.
+126 of 764 steps (16%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:25:50 2025]
+Job 318: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf3_nexus_2_processed_reads.txt
+
+Submitted job 318 with external jobid 'Submitted batch job 2730889'.
+[Thu Apr  3 13:26:30 2025]
+Finished job 204.
+127 of 764 steps (17%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:26:30 2025]
+Job 150: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf8_nexus_3_processed_reads.txt
+
+Submitted job 150 with external jobid 'Submitted batch job 2730890'.
+[Thu Apr  3 13:28:10 2025]
+Finished job 36.
+128 of 764 steps (17%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:28:10 2025]
+Job 66: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf13_nexus_1_processed_reads.txt
+
+Submitted job 66 with external jobid 'Submitted batch job 2730892'.
+[Thu Apr  3 13:29:50 2025]
+Finished job 429.
+129 of 764 steps (17%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:29:50 2025]
+Job 234: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_tbp_nexus_spikein_2_processed_reads.txt
+
+Submitted job 234 with external jobid 'Submitted batch job 2730993'.
+[Thu Apr  3 13:29:50 2025]
+Finished job 345.
+130 of 764 steps (17%) done
+[Thu Apr  3 13:29:50 2025]
+Finished job 6.
+131 of 764 steps (17%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:29:50 2025]
+Job 402: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiib_nexus_1_processed_reads.txt
+
+Submitted job 402 with external jobid 'Submitted batch job 2730994'.
+
+[Thu Apr  3 13:29:50 2025]
+Job 39: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_p1_nexus_3_processed_reads.txt
+
+Submitted job 39 with external jobid 'Submitted batch job 2730995'.
+Select jobs to execute...
+[Thu Apr  3 13:30:10 2025]
+Finished job 288.
+132 of 764 steps (17%) done
+
+[Thu Apr  3 13:30:10 2025]
+Job 207: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_rpb3_nexus_1_processed_reads.txt
+
+Submitted job 207 with external jobid 'Submitted batch job 2730996'.
+[Thu Apr  3 13:30:20 2025]
+Finished job 93.
+133 of 764 steps (17%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:30:20 2025]
+Job 375: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf9_nexus_2_processed_reads.txt
+
+Submitted job 375 with external jobid 'Submitted batch job 2730997'.
+[Thu Apr  3 13:32:00 2025]
+Finished job 261.
+134 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:32:00 2025]
+Job 291: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf12_nexus_1_processed_reads.txt
+
+Submitted job 291 with external jobid 'Submitted batch job 2730998'.
+[Thu Apr  3 13:40:41 2025]
+Finished job 234.
+135 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:40:41 2025]
+Job 123: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf6_nexus_1_processed_reads.txt
+
+Submitted job 123 with external jobid 'Submitted batch job 2731002'.
+[Thu Apr  3 13:41:21 2025]
+Finished job 177.
+136 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:41:21 2025]
+Job 96: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf3_nexus_4_processed_reads.txt
+
+Submitted job 96 with external jobid 'Submitted batch job 2731003'.
+[Thu Apr  3 13:41:21 2025]
+Finished job 375.
+137 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:41:21 2025]
+Job 264: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf1_nexus_1_processed_reads.txt
+
+Submitted job 264 with external jobid 'Submitted batch job 2731004'.
+[Thu Apr  3 13:43:01 2025]
+Finished job 66.
+138 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:43:01 2025]
+Job 432: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_xpb_nexus_4_processed_reads.txt
+
+Submitted job 432 with external jobid 'Submitted batch job 2731005'.
+[Thu Apr  3 13:44:41 2025]
+Finished job 150.
+139 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:44:41 2025]
+Job 348: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf6_nexus_2_processed_reads.txt
+
+Submitted job 348 with external jobid 'Submitted batch job 2731006'.
+[Thu Apr  3 13:45:21 2025]
+Finished job 264.
+140 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:45:21 2025]
+Job 321: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf3_nexus_3_processed_reads.txt
+
+Submitted job 321 with external jobid 'Submitted batch job 2731008'.
+[Thu Apr  3 13:46:01 2025]
+Finished job 318.
+141 of 764 steps (18%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:46:01 2025]
+Job 153: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_1_processed_reads.txt
+
+Submitted job 153 with external jobid 'Submitted batch job 2731009'.
+[Thu Apr  3 13:46:41 2025]
+Finished job 39.
+142 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:46:41 2025]
+Job 69: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf13_nexus_2_processed_reads.txt
+
+Submitted job 69 with external jobid 'Submitted batch job 2731011'.
+[Thu Apr  3 13:47:01 2025]
+Finished job 123.
+143 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:47:01 2025]
+Job 237: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_cdk9_nexus_1_processed_reads.txt
+
+Submitted job 237 with external jobid 'Submitted batch job 2731012'.
+[Thu Apr  3 13:47:41 2025]
+Finished job 402.
+144 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:47:41 2025]
+Job 405: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiib_nexus_2_processed_reads.txt
+
+Submitted job 405 with external jobid 'Submitted batch job 2731014'.
+[Thu Apr  3 13:49:21 2025]
+Finished job 207.
+145 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:49:21 2025]
+Job 42: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 42 with external jobid 'Submitted batch job 2731016'.
+[Thu Apr  3 13:51:02 2025]
+Finished job 291.
+146 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:51:02 2025]
+Job 210: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 210 with external jobid 'Submitted batch job 2731017'.
+[Thu Apr  3 13:52:42 2025]
+Finished job 348.
+147 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:52:42 2025]
+Job 294: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf12_nexus_2_processed_reads.txt
+
+Submitted job 294 with external jobid 'Submitted batch job 2731032'.
+[Thu Apr  3 13:53:22 2025]
+Finished job 432.
+148 of 764 steps (19%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:53:22 2025]
+Job 126: Aligning FASTQ to BAM
+Reason: Code has changed since last execution; Params have changed since last execution
+
+Submitted job 126 with external jobid 'Submitted batch job 2731036'.
+[Thu Apr  3 13:56:02 2025]
+Finished job 405.
+149 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:56:02 2025]
+Job 438: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_2.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_2_processed_reads.txt
+
+Submitted job 438 with external jobid 'Submitted batch job 2731040'.
+[Thu Apr  3 13:57:42 2025]
+Finished job 153.
+150 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:57:42 2025]
+Job 179: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiia_nexus_1.bam
+
+Submitted job 179 with external jobid 'Submitted batch job 2731044'.
+[Thu Apr  3 13:59:22 2025]
+Finished job 96.
+151 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:59:22 2025]
+Job 113: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_2.bam
+
+Submitted job 113 with external jobid 'Submitted batch job 2731049'.
+[Thu Apr  3 13:59:22 2025]
+Finished job 69.
+152 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 13:59:22 2025]
+Job 350: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_3.bam
+
+Submitted job 350 with external jobid 'Submitted batch job 2731050'.
+[Thu Apr  3 14:03:03 2025]
+Finished job 42.
+153 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:03:03 2025]
+Job 377: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_3.bam
+
+Submitted job 377 with external jobid 'Submitted batch job 2731058'.
+[Thu Apr  3 14:03:43 2025]
+Finished job 321.
+154 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:03:43 2025]
+Job 14: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nelf_nexus_1.bam
+
+Submitted job 14 with external jobid 'Submitted batch job 2731061'.
+[Thu Apr  3 14:05:23 2025]
+Finished job 237.
+155 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:05:23 2025]
+Job 278: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf10_nexus_2.bam
+
+Submitted job 278 with external jobid 'Submitted batch job 2731071'.
+[Thu Apr  3 14:08:03 2025]
+Finished job 210.
+156 of 764 steps (20%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:08:03 2025]
+Job 182: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiia_nexus_2.bam
+
+Submitted job 182 with external jobid 'Submitted batch job 2731080'.
+[Thu Apr  3 14:37:45 2025]
+Finished job 438.
+157 of 764 steps (21%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:37:45 2025]
+Job 443: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2a_40_nexus_3.bam
+
+Submitted job 443 with external jobid 'Submitted batch job 2731152'.
+[Thu Apr  3 14:43:25 2025]
+Finished job 179.
+158 of 764 steps (21%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:43:25 2025]
+Job 380: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_1.bam
+
+Submitted job 380 with external jobid 'Submitted batch job 2731155'.
+[Thu Apr  3 14:43:25 2025]
+Finished job 350.
+159 of 764 steps (21%) done
+[Thu Apr  3 14:43:25 2025]
+Finished job 377.
+160 of 764 steps (21%) done
+[Thu Apr  3 14:43:25 2025]
+Finished job 182.
+161 of 764 steps (21%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:43:25 2025]
+Job 275: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf10_nexus_1.bam
+
+Submitted job 275 with external jobid 'Submitted batch job 2731156'.
+
+[Thu Apr  3 14:43:25 2025]
+Job 335: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_2.bam
+
+Submitted job 335 with external jobid 'Submitted batch job 2731157'.
+
+[Thu Apr  3 14:43:25 2025]
+Job 56: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_3.bam
+
+Submitted job 56 with external jobid 'Submitted batch job 2731158'.
+Select jobs to execute...
+[Thu Apr  3 14:43:45 2025]
+Finished job 113.
+162 of 764 steps (21%) done
+
+[Thu Apr  3 14:43:45 2025]
+Job 158: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_3.bam
+
+Submitted job 158 with external jobid 'Submitted batch job 2731159'.
+[Thu Apr  3 14:43:45 2025]
+Finished job 278.
+163 of 764 steps (21%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:43:45 2025]
+Job 248: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_1.bam
+
+Submitted job 248 with external jobid 'Submitted batch job 2731160'.
+[Thu Apr  3 14:44:05 2025]
+Finished job 14.
+164 of 764 steps (21%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:44:05 2025]
+Job 137: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_3.bam
+
+Submitted job 137 with external jobid 'Submitted batch job 2731161'.
+[Thu Apr  3 14:45:45 2025]
+Finished job 126.
+165 of 764 steps (22%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:45:45 2025]
+Job 164: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_2.bam
+
+Submitted job 164 with external jobid 'Submitted batch job 2731164'.
+[Thu Apr  3 14:45:45 2025]
+Finished job 443.
+166 of 764 steps (22%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:45:45 2025]
+Job 71: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_3.bam
+
+Submitted job 71 with external jobid 'Submitted batch job 2731165'.
+[Thu Apr  3 14:48:26 2025]
+Finished job 380.
+167 of 764 steps (22%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:48:26 2025]
+Job 155: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_2.bam
+
+Submitted job 155 with external jobid 'Submitted batch job 2731168'.
+[Thu Apr  3 14:48:26 2025]
+Finished job 56.
+168 of 764 steps (22%) done
+[Thu Apr  3 14:48:26 2025]
+Finished job 158.
+169 of 764 steps (22%) done
+[Thu Apr  3 14:48:26 2025]
+Finished job 248.
+170 of 764 steps (22%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:48:26 2025]
+Job 116: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_3.bam
+
+Submitted job 116 with external jobid 'Submitted batch job 2731169'.
+
+[Thu Apr  3 14:48:26 2025]
+Job 251: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_2.bam
+
+Submitted job 251 with external jobid 'Submitted batch job 2731170'.
+
+[Thu Apr  3 14:48:26 2025]
+Job 440: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_60_nexus_3_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_3.bam
+
+Submitted job 440 with external jobid 'Submitted batch job 2731171'.
+Select jobs to execute...
+[Thu Apr  3 14:48:46 2025]
+Finished job 275.
+171 of 764 steps (22%) done
+
+[Thu Apr  3 14:48:46 2025]
+Job 314: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_1.bam
+
+Submitted job 314 with external jobid 'Submitted batch job 2731173'.
+[Thu Apr  3 14:48:46 2025]
+Finished job 335.
+172 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:48:46 2025]
+Job 44: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf10_nexus_1.bam
+
+Submitted job 44 with external jobid 'Submitted batch job 2731174'.
+[Thu Apr  3 14:49:26 2025]
+Finished job 137.
+173 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:49:26 2025]
+Job 62: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf12_nexus_2.bam
+
+Submitted job 62 with external jobid 'Submitted batch job 2731175'.
+[Thu Apr  3 14:50:06 2025]
+Finished job 71.
+174 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:50:06 2025]
+Job 35: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_2.bam
+
+Submitted job 35 with external jobid 'Submitted batch job 2731176'.
+[Thu Apr  3 14:50:46 2025]
+Finished job 164.
+175 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:50:46 2025]
+Job 215: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_4.bam
+
+Submitted job 215 with external jobid 'Submitted batch job 2731177'.
+[Thu Apr  3 14:52:26 2025]
+Finished job 294.
+176 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:52:26 2025]
+Job 128: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_3.bam
+
+Submitted job 128 with external jobid 'Submitted batch job 2731194'.
+[Thu Apr  3 14:52:46 2025]
+Finished job 440.
+177 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:52:46 2025]
+Job 47: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf10_nexus_2.bam
+
+Submitted job 47 with external jobid 'Submitted batch job 2731198'.
+[Thu Apr  3 14:53:06 2025]
+Finished job 155.
+178 of 764 steps (23%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:53:06 2025]
+Job 329: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_3.bam
+
+Submitted job 329 with external jobid 'Submitted batch job 2731205'.
+[Thu Apr  3 14:53:06 2025]
+Finished job 116.
+179 of 764 steps (23%) done
+[Thu Apr  3 14:53:06 2025]
+Finished job 251.
+180 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:53:06 2025]
+Job 77: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_2.bam
+
+Submitted job 77 with external jobid 'Submitted batch job 2731206'.
+
+[Thu Apr  3 14:53:06 2025]
+Job 368: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_3.bam
+
+Submitted job 368 with external jobid 'Submitted batch job 2731207'.
+Select jobs to execute...
+[Thu Apr  3 14:53:26 2025]
+Finished job 314.
+181 of 764 steps (24%) done
+
+[Thu Apr  3 14:53:26 2025]
+Job 287: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_3.bam
+
+Submitted job 287 with external jobid 'Submitted batch job 2731212'.
+[Thu Apr  3 14:53:26 2025]
+Finished job 44.
+182 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:53:26 2025]
+Job 359: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_3.bam
+
+Submitted job 359 with external jobid 'Submitted batch job 2731213'.
+[Thu Apr  3 14:54:06 2025]
+Finished job 62.
+183 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:54:06 2025]
+Job 320: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_3.bam
+
+Submitted job 320 with external jobid 'Submitted batch job 2731216'.
+[Thu Apr  3 14:54:46 2025]
+Finished job 35.
+184 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:54:46 2025]
+Job 317: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_2.bam
+
+Submitted job 317 with external jobid 'Submitted batch job 2731220'.
+[Thu Apr  3 14:56:26 2025]
+Finished job 215.
+185 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 14:56:26 2025]
+Job 236: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_cdk9_nexus_1.bam
+
+Submitted job 236 with external jobid 'Submitted batch job 2731224'.
+[Thu Apr  3 16:28:12 2025]
+Finished job 128.
+186 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:28:12 2025]
+Job 185: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiib_nexus_1.bam
+
+Submitted job 185 with external jobid 'Submitted batch job 2731340'.
+[Thu Apr  3 16:29:52 2025]
+Finished job 47.
+187 of 764 steps (24%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:29:52 2025]
+Job 203: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_trf2_nexus_2.bam
+
+Submitted job 203 with external jobid 'Submitted batch job 2731341'.
+[Thu Apr  3 16:29:52 2025]
+Finished job 329.
+188 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:29:52 2025]
+Job 149: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_3.bam
+
+Submitted job 149 with external jobid 'Submitted batch job 2731342'.
+[Thu Apr  3 16:30:12 2025]
+Finished job 77.
+189 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:30:12 2025]
+Job 293: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf12_nexus_2.bam
+
+Submitted job 293 with external jobid 'Submitted batch job 2731343'.
+[Thu Apr  3 16:31:52 2025]
+Finished job 368.
+190 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:31:52 2025]
+Job 212: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_3.bam
+
+Submitted job 212 with external jobid 'Submitted batch job 2731345'.
+[Thu Apr  3 16:33:32 2025]
+Finished job 287.
+191 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:33:32 2025]
+Job 107: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_3.bam
+
+Submitted job 107 with external jobid 'Submitted batch job 2731346'.
+[Thu Apr  3 16:33:53 2025]
+Finished job 359.
+192 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:33:53 2025]
+Job 206: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_1.bam
+
+Submitted job 206 with external jobid 'Submitted batch job 2731347'.
+[Thu Apr  3 16:33:53 2025]
+Finished job 320.
+193 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:33:53 2025]
+Job 95: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_4.bam
+
+Submitted job 95 with external jobid 'Submitted batch job 2731348'.
+[Thu Apr  3 16:36:33 2025]
+Finished job 317.
+194 of 764 steps (25%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:36:33 2025]
+Job 401: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiib_nexus_1.bam
+
+Submitted job 401 with external jobid 'Submitted batch job 2731349'.
+[Thu Apr  3 16:36:53 2025]
+Finished job 236.
+195 of 764 steps (26%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:36:53 2025]
+Job 176: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_spikein_2.bam
+
+Submitted job 176 with external jobid 'Submitted batch job 2731350'.
+[Thu Apr  3 16:37:33 2025]
+Finished job 185.
+196 of 764 steps (26%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:37:33 2025]
+Job 209: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_2.bam
+
+Submitted job 209 with external jobid 'Submitted batch job 2731353'.
+[Thu Apr  3 16:37:33 2025]
+Finished job 203.
+197 of 764 steps (26%) done
+[Thu Apr  3 16:37:33 2025]
+Finished job 149.
+198 of 764 steps (26%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:37:33 2025]
+Job 29: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_nexus_2.bam
+
+Submitted job 29 with external jobid 'Submitted batch job 2731354'.
+
+[Thu Apr  3 16:37:33 2025]
+Job 434: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_59_nexus_1_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_59_nexus_1.bam
+
+Submitted job 434 with external jobid 'Submitted batch job 2731355'.
+Select jobs to execute...
+[Thu Apr  3 16:40:13 2025]
+Finished job 293.
+199 of 764 steps (26%) done
+
+[Thu Apr  3 16:40:13 2025]
+Job 23: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_rpb3_nexus_2.bam
+
+Submitted job 23 with external jobid 'Submitted batch job 2731357'.
+[Thu Apr  3 16:40:13 2025]
+Finished job 212.
+200 of 764 steps (26%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:40:13 2025]
+Job 254: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_3.bam
+
+Submitted job 254 with external jobid 'Submitted batch job 2731358'.
+[Thu Apr  3 16:40:53 2025]
+Finished job 107.
+201 of 764 steps (26%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:40:53 2025]
+Job 200: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_trf2_nexus_1.bam
+
+Submitted job 200 with external jobid 'Submitted batch job 2731362'.
+[Thu Apr  3 16:40:53 2025]
+Finished job 206.
+202 of 764 steps (26%) done
+[Thu Apr  3 16:40:53 2025]
+Finished job 401.
+203 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:40:53 2025]
+Job 38: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_3.bam
+
+Submitted job 38 with external jobid 'Submitted batch job 2731363'.
+
+[Thu Apr  3 16:40:53 2025]
+Job 392: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_spikein_2.bam
+
+Submitted job 392 with external jobid 'Submitted batch job 2731364'.
+Select jobs to execute...
+[Thu Apr  3 16:41:13 2025]
+Finished job 95.
+204 of 764 steps (27%) done
+
+[Thu Apr  3 16:41:13 2025]
+Job 8: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nc2a_40_nexus_1.bam
+
+Submitted job 8 with external jobid 'Submitted batch job 2731365'.
+[Thu Apr  3 16:41:33 2025]
+Finished job 176.
+205 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:41:33 2025]
+Job 134: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_2.bam
+
+Submitted job 134 with external jobid 'Submitted batch job 2731366'.
+[Thu Apr  3 16:41:33 2025]
+Finished job 209.
+206 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:41:33 2025]
+Job 290: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf12_nexus_1.bam
+
+Submitted job 290 with external jobid 'Submitted batch job 2731367'.
+[Thu Apr  3 16:41:53 2025]
+Finished job 29.
+207 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:41:53 2025]
+Job 227: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf7_nexus_spikein_1.bam
+
+Submitted job 227 with external jobid 'Submitted batch job 2731368'.
+[Thu Apr  3 16:42:33 2025]
+Finished job 434.
+208 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:42:33 2025]
+Job 365: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_2.bam
+
+Submitted job 365 with external jobid 'Submitted batch job 2731371'.
+[Thu Apr  3 16:44:14 2025]
+Finished job 23.
+209 of 764 steps (27%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:44:14 2025]
+Job 167: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_k_nexus_1.bam
+
+Submitted job 167 with external jobid 'Submitted batch job 2731374'.
+[Thu Apr  3 16:44:14 2025]
+Finished job 254.
+210 of 764 steps (27%) done
+[Thu Apr  3 16:44:14 2025]
+Finished job 200.
+211 of 764 steps (28%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:44:14 2025]
+Job 302: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_3.bam
+
+Submitted job 302 with external jobid 'Submitted batch job 2731375'.
+
+[Thu Apr  3 16:44:14 2025]
+Job 59: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf12_nexus_1.bam
+
+Submitted job 59 with external jobid 'Submitted batch job 2731376'.
+Select jobs to execute...
+[Thu Apr  3 16:44:54 2025]
+Finished job 38.
+212 of 764 steps (28%) done
+
+[Thu Apr  3 16:44:54 2025]
+Job 311: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_3.bam
+
+Submitted job 311 with external jobid 'Submitted batch job 2731377'.
+[Thu Apr  3 16:44:54 2025]
+Finished job 392.
+213 of 764 steps (28%) done
+[Thu Apr  3 16:44:54 2025]
+Finished job 8.
+214 of 764 steps (28%) done
+[Thu Apr  3 16:44:54 2025]
+Finished job 134.
+215 of 764 steps (28%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:44:54 2025]
+Job 41: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_spikein_1.bam
+
+Submitted job 41 with external jobid 'Submitted batch job 2731378'.
+
+[Thu Apr  3 16:44:54 2025]
+Job 230: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_tbp_nexus_spikein_1.bam
+
+Submitted job 230 with external jobid 'Submitted batch job 2731379'.
+
+[Thu Apr  3 16:44:54 2025]
+Job 272: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_p1_nexus_2.bam
+
+Submitted job 272 with external jobid 'Submitted batch job 2731380'.
+Select jobs to execute...
+[Thu Apr  3 16:45:34 2025]
+Finished job 290.
+216 of 764 steps (28%) done
+
+[Thu Apr  3 16:45:34 2025]
+Job 269: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_p1_nexus_1.bam
+
+Submitted job 269 with external jobid 'Submitted batch job 2731381'.
+[Thu Apr  3 16:45:34 2025]
+Finished job 227.
+217 of 764 steps (28%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:45:34 2025]
+Job 224: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf3_nexus_spikein_1.bam
+
+Submitted job 224 with external jobid 'Submitted batch job 2731382'.
+[Thu Apr  3 16:46:14 2025]
+Finished job 365.
+218 of 764 steps (29%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:46:14 2025]
+Job 452: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_tbp_nexus_1_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_1.bam
+
+Submitted job 452 with external jobid 'Submitted batch job 2731383'.
+[Thu Apr  3 16:47:54 2025]
+Finished job 167.
+219 of 764 steps (29%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:47:54 2025]
+Job 188: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiib_nexus_2.bam
+
+Submitted job 188 with external jobid 'Submitted batch job 2731385'.
+[Thu Apr  3 16:47:55 2025]
+Finished job 302.
+220 of 764 steps (29%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:47:55 2025]
+Job 338: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_3.bam
+
+Submitted job 338 with external jobid 'Submitted batch job 2731386'.
+[Thu Apr  3 16:48:14 2025]
+Finished job 59.
+221 of 764 steps (29%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:48:15 2025]
+Job 140: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_spikein_1.bam
+
+Submitted job 140 with external jobid 'Submitted batch job 2731488'.
+[Thu Apr  3 16:48:15 2025]
+Finished job 311.
+222 of 764 steps (29%) done
+[Thu Apr  3 16:48:15 2025]
+Finished job 41.
+223 of 764 steps (29%) done
+[Thu Apr  3 16:48:15 2025]
+Finished job 272.
+224 of 764 steps (29%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:48:15 2025]
+Job 389: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_spikein_1.bam
+
+Submitted job 389 with external jobid 'Submitted batch job 2731489'.
+
+[Thu Apr  3 16:48:15 2025]
+Job 98: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_spikein_1.bam
+
+Submitted job 98 with external jobid 'Submitted batch job 2731490'.
+
+[Thu Apr  3 16:48:15 2025]
+Job 89: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_2.bam
+
+Submitted job 89 with external jobid 'Submitted batch job 2731491'.
+Select jobs to execute...
+[Thu Apr  3 16:48:35 2025]
+Finished job 230.
+225 of 764 steps (29%) done
+
+[Thu Apr  3 16:48:35 2025]
+Job 173: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_spikein_1.bam
+
+Submitted job 173 with external jobid 'Submitted batch job 2731492'.
+[Thu Apr  3 16:48:35 2025]
+Finished job 224.
+226 of 764 steps (30%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:48:35 2025]
+Job 398: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiia_nexus_2.bam
+
+Submitted job 398 with external jobid 'Submitted batch job 2731493'.
+[Thu Apr  3 16:49:15 2025]
+Finished job 269.
+227 of 764 steps (30%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:49:15 2025]
+Job 449: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2a_40_nexus_1.bam
+
+Submitted job 449 with external jobid 'Submitted batch job 2731503'.
+[Thu Apr  3 16:49:15 2025]
+Finished job 452.
+228 of 764 steps (30%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:49:15 2025]
+Job 32: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_1.bam
+
+Submitted job 32 with external jobid 'Submitted batch job 2731504'.
+[Thu Apr  3 16:51:55 2025]
+Finished job 188.
+229 of 764 steps (30%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:51:55 2025]
+Job 386: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_k_nexus_3.bam
+
+Submitted job 386 with external jobid 'Submitted batch job 2731599'.
+[Thu Apr  3 16:51:55 2025]
+Finished job 338.
+230 of 764 steps (30%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 140.
+231 of 764 steps (30%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 389.
+232 of 764 steps (30%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 98.
+233 of 764 steps (30%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 89.
+234 of 764 steps (31%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 173.
+235 of 764 steps (31%) done
+[Thu Apr  3 16:51:55 2025]
+Finished job 398.
+236 of 764 steps (31%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:51:55 2025]
+Job 446: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2b_15_nexus_2_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2b_15_nexus_2.bam
+
+Submitted job 446 with external jobid 'Submitted batch job 2731600'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 161: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_1.bam
+
+Submitted job 161 with external jobid 'Submitted batch job 2731601'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 65: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_1.bam
+
+Submitted job 65 with external jobid 'Submitted batch job 2731602'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 170: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_k_nexus_2.bam
+
+Submitted job 170 with external jobid 'Submitted batch job 2731603'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 221: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf2_nexus_spikein_1.bam
+
+Submitted job 221 with external jobid 'Submitted batch job 2731604'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 53: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_2.bam
+
+Submitted job 53 with external jobid 'Submitted batch job 2731605'.
+
+[Thu Apr  3 16:51:55 2025]
+Job 374: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_2.bam
+
+Submitted job 374 with external jobid 'Submitted batch job 2731606'.
+Select jobs to execute...
+[Thu Apr  3 16:52:15 2025]
+Finished job 449.
+237 of 764 steps (31%) done
+
+[Thu Apr  3 16:52:15 2025]
+Job 260: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_rpb3_nexus_2.bam
+
+Submitted job 260 with external jobid 'Submitted batch job 2731612'.
+[Thu Apr  3 16:52:15 2025]
+Finished job 32.
+238 of 764 steps (31%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:52:15 2025]
+Job 80: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_3.bam
+
+Submitted job 80 with external jobid 'Submitted batch job 2731613'.
+[Thu Apr  3 16:54:55 2025]
+Finished job 386.
+239 of 764 steps (31%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:54:55 2025]
+Job 152: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_1.bam
+
+Submitted job 152 with external jobid 'Submitted batch job 2731620'.
+[Thu Apr  3 16:54:55 2025]
+Finished job 446.
+240 of 764 steps (31%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 161.
+241 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 65.
+242 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 170.
+243 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 221.
+244 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 53.
+245 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 374.
+246 of 764 steps (32%) done
+[Thu Apr  3 16:54:55 2025]
+Finished job 260.
+247 of 764 steps (32%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:54:55 2025]
+Job 326: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_2.bam
+
+Submitted job 326 with external jobid 'Submitted batch job 2731621'.
+
+[Thu Apr  3 16:54:55 2025]
+Job 233: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_tbp_nexus_spikein_2.bam
+
+Submitted job 233 with external jobid 'Submitted batch job 2731622'.
+
+[Thu Apr  3 16:54:55 2025]
+Job 83: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_spikein_1.bam
+
+Submitted job 83 with external jobid 'Submitted batch job 2731623'.
+
+[Thu Apr  3 16:54:55 2025]
+Job 92: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_3.bam
+
+Submitted job 92 with external jobid 'Submitted batch job 2731624'.
+
+[Thu Apr  3 16:54:55 2025]
+Job 284: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_2.bam
+
+Submitted job 284 with external jobid 'Submitted batch job 2731625'.
+
+[Thu Apr  3 16:54:55 2025]
+Job 125: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_2.bam
+
+Submitted job 125 with external jobid 'Submitted batch job 2731626'.
+
+[Thu Apr  3 16:54:56 2025]
+Job 239: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_mot1_60_nexus_1.bam
+
+Submitted job 239 with external jobid 'Submitted batch job 2731627'.
+
+[Thu Apr  3 16:54:56 2025]
+Job 266: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_nexus_2.bam
+
+Submitted job 266 with external jobid 'Submitted batch job 2731628'.
+[Thu Apr  3 16:54:56 2025]
+Finished job 80.
+248 of 764 steps (32%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:54:56 2025]
+Job 425: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_2.bam
+
+Submitted job 425 with external jobid 'Submitted batch job 2731629'.
+Select jobs to execute...
+[Thu Apr  3 16:57:35 2025]
+Finished job 152.
+249 of 764 steps (33%) done
+
+[Thu Apr  3 16:57:36 2025]
+Job 17: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nelf_nexus_2.bam
+
+Submitted job 17 with external jobid 'Submitted batch job 2731632'.
+[Thu Apr  3 16:57:36 2025]
+Finished job 233.
+250 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 83.
+251 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 92.
+252 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 284.
+253 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 125.
+254 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 239.
+255 of 764 steps (33%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 266.
+256 of 764 steps (34%) done
+[Thu Apr  3 16:57:36 2025]
+Finished job 425.
+257 of 764 steps (34%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:57:36 2025]
+Job 119: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_s_nexus_1.bam
+
+Submitted job 119 with external jobid 'Submitted batch job 2731633'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 296: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_1.bam
+
+Submitted job 296 with external jobid 'Submitted batch job 2731634'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 11: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nc2b_15_nexus_1_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nc2b_15_nexus_1.bam
+
+Submitted job 11 with external jobid 'Submitted batch job 2731635'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 74: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_1.bam
+
+Submitted job 74 with external jobid 'Submitted batch job 2731636'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 410: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_2.bam
+
+Submitted job 410 with external jobid 'Submitted batch job 2731637'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 308: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_2.bam
+
+Submitted job 308 with external jobid 'Submitted batch job 2731638'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 197: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_3.bam
+
+Submitted job 197 with external jobid 'Submitted batch job 2731639'.
+
+[Thu Apr  3 16:57:36 2025]
+Job 68: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_2.bam
+
+Submitted job 68 with external jobid 'Submitted batch job 2731640'.
+Select jobs to execute...
+[Thu Apr  3 16:58:16 2025]
+Finished job 326.
+258 of 764 steps (34%) done
+
+[Thu Apr  3 16:58:16 2025]
+Job 110: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_1.bam
+
+Submitted job 110 with external jobid 'Submitted batch job 2731641'.
+[Thu Apr  3 16:59:56 2025]
+Finished job 17.
+259 of 764 steps (34%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:59:56 2025]
+Job 395: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiia_nexus_1.bam
+
+Submitted job 395 with external jobid 'Submitted batch job 2731642'.
+[Thu Apr  3 16:59:56 2025]
+Finished job 119.
+260 of 764 steps (34%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 11.
+261 of 764 steps (34%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 74.
+262 of 764 steps (34%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 410.
+263 of 764 steps (34%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 308.
+264 of 764 steps (35%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 197.
+265 of 764 steps (35%) done
+[Thu Apr  3 16:59:56 2025]
+Finished job 68.
+266 of 764 steps (35%) done
+Select jobs to execute...
+
+[Thu Apr  3 16:59:56 2025]
+Job 86: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_1.bam
+
+Submitted job 86 with external jobid 'Submitted batch job 2731643'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 404: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiib_nexus_2.bam
+
+Submitted job 404 with external jobid 'Submitted batch job 2731644'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 356: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_2.bam
+
+Submitted job 356 with external jobid 'Submitted batch job 2731645'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 101: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_1.bam
+
+Submitted job 101 with external jobid 'Submitted batch job 2731646'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 218: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf1_nexus_spikein_1.bam
+
+Submitted job 218 with external jobid 'Submitted batch job 2731647'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 131: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_1.bam
+
+Submitted job 131 with external jobid 'Submitted batch job 2731648'.
+
+[Thu Apr  3 16:59:56 2025]
+Job 332: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_1.bam
+
+Submitted job 332 with external jobid 'Submitted batch job 2731649'.
+Select jobs to execute...
+[Thu Apr  3 17:00:16 2025]
+Finished job 296.
+267 of 764 steps (35%) done
+
+[Thu Apr  3 17:00:16 2025]
+Job 245: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nc2b_15_nexus_1.bam
+
+Submitted job 245 with external jobid 'Submitted batch job 2731650'.
+[Thu Apr  3 17:00:56 2025]
+Finished job 110.
+268 of 764 steps (35%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:00:56 2025]
+Job 305: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_1.bam
+
+Submitted job 305 with external jobid 'Submitted batch job 2731651'.
+[Thu Apr  3 17:02:36 2025]
+Finished job 395.
+269 of 764 steps (35%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:02:36 2025]
+Job 431: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_4.bam
+
+Submitted job 431 with external jobid 'Submitted batch job 2731654'.
+[Thu Apr  3 17:02:36 2025]
+Finished job 86.
+270 of 764 steps (35%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 404.
+271 of 764 steps (35%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 356.
+272 of 764 steps (36%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 101.
+273 of 764 steps (36%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 218.
+274 of 764 steps (36%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 131.
+275 of 764 steps (36%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 332.
+276 of 764 steps (36%) done
+[Thu Apr  3 17:02:36 2025]
+Finished job 245.
+277 of 764 steps (36%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:02:36 2025]
+Job 191: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_1.bam
+
+Submitted job 191 with external jobid 'Submitted batch job 2731655'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 146: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_2.bam
+
+Submitted job 146 with external jobid 'Submitted batch job 2731656'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 242: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nc2a_40_nexus_1.bam
+
+Submitted job 242 with external jobid 'Submitted batch job 2731657'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 347: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_2.bam
+
+Submitted job 347 with external jobid 'Submitted batch job 2731658'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 194: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_2.bam
+
+Submitted job 194 with external jobid 'Submitted batch job 2731659'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 407: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_1.bam
+
+Submitted job 407 with external jobid 'Submitted batch job 2731660'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 104: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_2.bam
+
+Submitted job 104 with external jobid 'Submitted batch job 2731661'.
+
+[Thu Apr  3 17:02:36 2025]
+Job 362: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_1.bam
+
+Submitted job 362 with external jobid 'Submitted batch job 2731662'.
+Select jobs to execute...
+[Thu Apr  3 17:03:16 2025]
+Finished job 305.
+278 of 764 steps (36%) done
+
+[Thu Apr  3 17:03:16 2025]
+Job 143: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_1.bam
+
+Submitted job 143 with external jobid 'Submitted batch job 2731663'.
+[Thu Apr  3 17:04:56 2025]
+Finished job 431.
+279 of 764 steps (37%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:04:56 2025]
+Job 281: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_1.bam
+
+Submitted job 281 with external jobid 'Submitted batch job 2731664'.
+[Thu Apr  3 17:04:56 2025]
+Finished job 191.
+280 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 146.
+281 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 242.
+282 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 347.
+283 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 194.
+284 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 407.
+285 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 104.
+286 of 764 steps (37%) done
+[Thu Apr  3 17:04:56 2025]
+Finished job 362.
+287 of 764 steps (38%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:04:56 2025]
+Job 422: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_1.bam
+
+Submitted job 422 with external jobid 'Submitted batch job 2731665'.
+
+[Thu Apr  3 17:04:56 2025]
+Job 455: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_tbp_nexus_2_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_2.bam
+
+Submitted job 455 with external jobid 'Submitted batch job 2731666'.
+
+[Thu Apr  3 17:04:56 2025]
+Job 383: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_k_nexus_1.bam
+
+Submitted job 383 with external jobid 'Submitted batch job 2731667'.
+
+[Thu Apr  3 17:04:56 2025]
+Job 419: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_trf2_nexus_2.bam
+
+Submitted job 419 with external jobid 'Submitted batch job 2731668'.
+
+[Thu Apr  3 17:04:56 2025]
+Job 323: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_1.bam
+
+Submitted job 323 with external jobid 'Submitted batch job 2731669'.
+
+[Thu Apr  3 17:04:56 2025]
+Job 416: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_trf2_nexus_1.bam
+
+Submitted job 416 with external jobid 'Submitted batch job 2731670'.
+
+[Thu Apr  3 17:04:57 2025]
+Job 353: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_1.bam
+
+Submitted job 353 with external jobid 'Submitted batch job 2731671'.
+
+[Thu Apr  3 17:04:57 2025]
+Job 344: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_1.bam
+
+Submitted job 344 with external jobid 'Submitted batch job 2731672'.
+Select jobs to execute...
+[Thu Apr  3 17:05:36 2025]
+Finished job 143.
+288 of 764 steps (38%) done
+
+[Thu Apr  3 17:05:36 2025]
+Job 26: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_nexus_1.bam
+
+Submitted job 26 with external jobid 'Submitted batch job 2731673'.
+[Thu Apr  3 17:07:16 2025]
+Finished job 281.
+289 of 764 steps (38%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:07:16 2025]
+Job 371: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_1.bam
+
+Submitted job 371 with external jobid 'Submitted batch job 2731674'.
+[Thu Apr  3 17:07:16 2025]
+Finished job 422.
+290 of 764 steps (38%) done
+[Thu Apr  3 17:07:16 2025]
+Finished job 455.
+291 of 764 steps (38%) done
+[Thu Apr  3 17:07:16 2025]
+Finished job 383.
+292 of 764 steps (38%) done
+[Thu Apr  3 17:07:17 2025]
+Finished job 419.
+293 of 764 steps (38%) done
+[Thu Apr  3 17:07:17 2025]
+Finished job 323.
+294 of 764 steps (38%) done
+[Thu Apr  3 17:07:17 2025]
+Finished job 416.
+295 of 764 steps (39%) done
+[Thu Apr  3 17:07:17 2025]
+Finished job 353.
+296 of 764 steps (39%) done
+[Thu Apr  3 17:07:17 2025]
+Finished job 344.
+297 of 764 steps (39%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:07:17 2025]
+Job 413: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_3.bam
+
+Submitted job 413 with external jobid 'Submitted batch job 2731675'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 20: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_rpb3_nexus_1.bam
+
+Submitted job 20 with external jobid 'Submitted batch job 2731676'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 263: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_nexus_1.bam
+
+Submitted job 263 with external jobid 'Submitted batch job 2731677'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 5: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_mot1_60_nexus_1_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_mot1_60_nexus_1.bam
+
+Submitted job 5 with external jobid 'Submitted batch job 2731678'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 428: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_3.bam
+
+Submitted job 428 with external jobid 'Submitted batch job 2731679'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 122: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_1.bam
+
+Submitted job 122 with external jobid 'Submitted batch job 2731680'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 50: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_1.bam
+
+Submitted job 50 with external jobid 'Submitted batch job 2731681'.
+
+[Thu Apr  3 17:07:17 2025]
+Job 299: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_2.bam
+
+Submitted job 299 with external jobid 'Submitted batch job 2731682'.
+Select jobs to execute...
+[Thu Apr  3 17:07:36 2025]
+Finished job 26.
+298 of 764 steps (39%) done
+
+[Thu Apr  3 17:07:36 2025]
+Job 437: Computing coverage of .bam file...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_60_nexus_2_positive.bw; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_2.bam
+
+Submitted job 437 with external jobid 'Submitted batch job 2731683'.
+[Thu Apr  3 17:09:17 2025]
+Finished job 371.
+299 of 764 steps (39%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:09:17 2025]
+Job 257: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_rpb3_nexus_1.bam
+
+Submitted job 257 with external jobid 'Submitted batch job 2731685'.
+[Thu Apr  3 17:09:17 2025]
+Finished job 413.
+300 of 764 steps (39%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 20.
+301 of 764 steps (39%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 263.
+302 of 764 steps (40%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 5.
+303 of 764 steps (40%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 428.
+304 of 764 steps (40%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 122.
+305 of 764 steps (40%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 50.
+306 of 764 steps (40%) done
+[Thu Apr  3 17:09:17 2025]
+Finished job 299.
+307 of 764 steps (40%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:09:17 2025]
+Job 341: Computing coverage of .bam file...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_nexus_4.bam
+
+Submitted job 341 with external jobid 'Submitted batch job 2731686'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 573: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_3.bam
+
+Submitted job 573 with external jobid 'Submitted batch job 2731687'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 517: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiia_nexus_2.bam
+
+Submitted job 517 with external jobid 'Submitted batch job 2731688'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 494: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_2.bam
+
+Submitted job 494 with external jobid 'Submitted batch job 2731689'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 582: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_3.bam
+
+Submitted job 582 with external jobid 'Submitted batch job 2731690'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 461: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nelf_nexus_1.bam
+
+Submitted job 461 with external jobid 'Submitted batch job 2731691'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 516: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiia_nexus_1.bam
+
+Submitted job 516 with external jobid 'Submitted batch job 2731692'.
+
+[Thu Apr  3 17:09:17 2025]
+Job 549: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf10_nexus_2.bam
+
+Submitted job 549 with external jobid 'Submitted batch job 2731693'.
+[Thu Apr  3 17:09:17 2025]
+Finished job 437.
+308 of 764 steps (40%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:09:17 2025]
+Job 604: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2a_40_nexus_3.bam
+
+Submitted job 604 with external jobid 'Submitted batch job 2731694'.
+Select jobs to execute...
+[Thu Apr  3 17:10:57 2025]
+Finished job 257.
+309 of 764 steps (40%) done
+
+[Thu Apr  3 17:10:57 2025]
+Job 583: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_1.bam
+
+Submitted job 583 with external jobid 'Submitted batch job 2731695'.
+[Thu Apr  3 17:10:57 2025]
+Finished job 341.
+310 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:10:57 2025]
+Job 548: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf10_nexus_1.bam
+
+Submitted job 548 with external jobid 'Submitted batch job 2731696'.
+[Thu Apr  3 17:15:37 2025]
+Finished job 604.
+311 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:15:37 2025]
+Job 475: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_3.bam
+
+Submitted job 475 with external jobid 'Submitted batch job 2731698'.
+[Thu Apr  3 17:17:17 2025]
+Finished job 582.
+312 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:17:17 2025]
+Job 568: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_2.bam
+
+Submitted job 568 with external jobid 'Submitted batch job 2731699'.
+[Thu Apr  3 17:17:57 2025]
+Finished job 517.
+313 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:17:57 2025]
+Job 509: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_3.bam
+
+Submitted job 509 with external jobid 'Submitted batch job 2731700'.
+[Thu Apr  3 17:17:57 2025]
+Finished job 461.
+314 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:17:57 2025]
+Job 539: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_1.bam
+
+Submitted job 539 with external jobid 'Submitted batch job 2731701'.
+[Thu Apr  3 17:20:38 2025]
+Finished job 549.
+315 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:20:38 2025]
+Job 502: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_3.bam
+
+Submitted job 502 with external jobid 'Submitted batch job 2731705'.
+[Thu Apr  3 17:20:38 2025]
+Finished job 548.
+316 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:20:38 2025]
+Job 511: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_2.bam
+
+Submitted job 511 with external jobid 'Submitted batch job 2731706'.
+[Thu Apr  3 17:20:58 2025]
+Finished job 583.
+317 of 764 steps (41%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:20:58 2025]
+Job 480: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_3.bam
+
+Submitted job 480 with external jobid 'Submitted batch job 2731707'.
+[Thu Apr  3 17:21:38 2025]
+Finished job 516.
+318 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:21:38 2025]
+Job 508: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_2.bam
+
+Submitted job 508 with external jobid 'Submitted batch job 2731710'.
+[Thu Apr  3 17:22:18 2025]
+Finished job 573.
+319 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:22:18 2025]
+Job 540: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_2.bam
+
+Submitted job 540 with external jobid 'Submitted batch job 2731711'.
+[Thu Apr  3 17:22:18 2025]
+Finished job 475.
+320 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:22:18 2025]
+Job 603: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_60_nexus_3_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_3.bam
+
+Submitted job 603 with external jobid 'Submitted batch job 2731712'.
+[Thu Apr  3 17:22:58 2025]
+Finished job 494.
+321 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:22:58 2025]
+Job 495: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_3.bam
+
+Submitted job 495 with external jobid 'Submitted batch job 2731716'.
+[Thu Apr  3 17:23:38 2025]
+Finished job 509.
+322 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:23:38 2025]
+Job 561: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_1.bam
+
+Submitted job 561 with external jobid 'Submitted batch job 2731717'.
+[Thu Apr  3 17:24:18 2025]
+Finished job 539.
+323 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:24:18 2025]
+Job 471: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf10_nexus_1.bam
+
+Submitted job 471 with external jobid 'Submitted batch job 2731718'.
+[Thu Apr  3 17:26:58 2025]
+Finished job 568.
+324 of 764 steps (42%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:26:58 2025]
+Job 477: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf12_nexus_2.bam
+
+Submitted job 477 with external jobid 'Submitted batch job 2731775'.
+[Thu Apr  3 17:26:58 2025]
+Finished job 508.
+325 of 764 steps (43%) done
+[Thu Apr  3 17:26:58 2025]
+Finished job 603.
+326 of 764 steps (43%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:26:58 2025]
+Job 468: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_2.bam
+
+Submitted job 468 with external jobid 'Submitted batch job 2731776'.
+
+[Thu Apr  3 17:26:58 2025]
+Job 528: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_4.bam
+
+Submitted job 528 with external jobid 'Submitted batch job 2731777'.
+Select jobs to execute...
+[Thu Apr  3 17:27:38 2025]
+Finished job 540.
+327 of 764 steps (43%) done
+
+[Thu Apr  3 17:27:38 2025]
+Job 499: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_3.bam
+
+Submitted job 499 with external jobid 'Submitted batch job 2731781'.
+[Thu Apr  3 17:29:18 2025]
+Finished job 502.
+328 of 764 steps (43%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:29:18 2025]
+Job 472: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf10_nexus_2.bam
+
+Submitted job 472 with external jobid 'Submitted batch job 2731792'.
+[Thu Apr  3 17:30:58 2025]
+Finished job 511.
+329 of 764 steps (43%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:30:58 2025]
+Job 566: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_3.bam
+
+Submitted job 566 with external jobid 'Submitted batch job 2731811'.
+[Thu Apr  3 17:30:58 2025]
+Finished job 480.
+330 of 764 steps (43%) done
+[Thu Apr  3 17:30:58 2025]
+Finished job 495.
+331 of 764 steps (43%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:30:58 2025]
+Job 482: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_2.bam
+
+Submitted job 482 with external jobid 'Submitted batch job 2731812'.
+
+[Thu Apr  3 17:30:58 2025]
+Job 579: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_3.bam
+
+Submitted job 579 with external jobid 'Submitted batch job 2731813'.
+Select jobs to execute...
+[Thu Apr  3 17:32:38 2025]
+Finished job 561.
+332 of 764 steps (43%) done
+
+[Thu Apr  3 17:32:39 2025]
+Job 552: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_3.bam
+
+Submitted job 552 with external jobid 'Submitted batch job 2731817'.
+[Thu Apr  3 17:32:39 2025]
+Finished job 471.
+333 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:32:39 2025]
+Job 576: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_3.bam
+
+Submitted job 576 with external jobid 'Submitted batch job 2731818'.
+[Thu Apr  3 17:39:19 2025]
+Finished job 477.
+334 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:39:19 2025]
+Job 563: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_3.bam
+
+Submitted job 563 with external jobid 'Submitted batch job 2731863'.
+[Thu Apr  3 17:44:59 2025]
+Finished job 468.
+335 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:44:59 2025]
+Job 562: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf3_nexus_2.bam
+
+Submitted job 562 with external jobid 'Submitted batch job 2731891'.
+[Thu Apr  3 17:52:40 2025]
+Finished job 528.
+336 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 17:52:40 2025]
+Job 535: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_cdk9_nexus_1.bam
+
+Submitted job 535 with external jobid 'Submitted batch job 2731909'.
+[Thu Apr  3 18:01:20 2025]
+Finished job 499.
+337 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:01:20 2025]
+Job 518: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiib_nexus_1.bam
+
+Submitted job 518 with external jobid 'Submitted batch job 2731938'.
+[Thu Apr  3 18:09:01 2025]
+Finished job 472.
+338 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:09:01 2025]
+Job 524: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_trf2_nexus_2.bam
+
+Submitted job 524 with external jobid 'Submitted batch job 2731955'.
+[Thu Apr  3 18:13:41 2025]
+Finished job 482.
+339 of 764 steps (44%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:13:41 2025]
+Job 506: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_3.bam
+
+Submitted job 506 with external jobid 'Submitted batch job 2731968'.
+[Thu Apr  3 18:15:21 2025]
+Finished job 552.
+340 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:15:21 2025]
+Job 554: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf12_nexus_2.bam
+
+Submitted job 554 with external jobid 'Submitted batch job 2731975'.
+[Thu Apr  3 18:17:01 2025]
+Finished job 535.
+341 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:17:01 2025]
+Job 527: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_3.bam
+
+Submitted job 527 with external jobid 'Submitted batch job 2731982'.
+[Thu Apr  3 18:17:11 2025]
+Finished job 566.
+342 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:17:11 2025]
+Job 492: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_3.bam
+
+Submitted job 492 with external jobid 'Submitted batch job 2731983'.
+[Thu Apr  3 18:17:31 2025]
+Finished job 579.
+343 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:17:31 2025]
+Job 525: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_1.bam
+
+Submitted job 525 with external jobid 'Submitted batch job 2731986'.
+[Thu Apr  3 18:17:31 2025]
+Finished job 518.
+344 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:17:31 2025]
+Job 488: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_4.bam
+
+Submitted job 488 with external jobid 'Submitted batch job 2731987'.
+[Thu Apr  3 18:19:12 2025]
+Finished job 563.
+345 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:19:12 2025]
+Job 590: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiib_nexus_1.bam
+
+Submitted job 590 with external jobid 'Submitted batch job 2731988'.
+[Thu Apr  3 18:19:12 2025]
+Finished job 524.
+346 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:19:12 2025]
+Job 515: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_spikein_2.bam
+
+Submitted job 515 with external jobid 'Submitted batch job 2731989'.
+[Thu Apr  3 18:19:52 2025]
+Finished job 576.
+347 of 764 steps (45%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:19:52 2025]
+Job 526: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_rpb3_nexus_2.bam
+
+Submitted job 526 with external jobid 'Submitted batch job 2731990'.
+[Thu Apr  3 18:19:52 2025]
+Finished job 562.
+348 of 764 steps (46%) done
+[Thu Apr  3 18:19:52 2025]
+Finished job 554.
+349 of 764 steps (46%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:19:52 2025]
+Job 466: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_nexus_2.bam
+
+Submitted job 466 with external jobid 'Submitted batch job 2731991'.
+
+[Thu Apr  3 18:19:52 2025]
+Job 601: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_59_nexus_1_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_59_nexus_1.bam
+
+Submitted job 601 with external jobid 'Submitted batch job 2731992'.
+Select jobs to execute...
+[Thu Apr  3 18:21:32 2025]
+Finished job 506.
+350 of 764 steps (46%) done
+
+[Thu Apr  3 18:21:32 2025]
+Job 464: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_rpb3_nexus_2.bam
+
+Submitted job 464 with external jobid 'Submitted batch job 2732000'.
+[Thu Apr  3 18:22:12 2025]
+Finished job 527.
+351 of 764 steps (46%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:22:12 2025]
+Job 541: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nelf_nexus_3.bam
+
+Submitted job 541 with external jobid 'Submitted batch job 2732005'.
+[Thu Apr  3 18:23:52 2025]
+Finished job 488.
+352 of 764 steps (46%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:23:52 2025]
+Job 523: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_trf2_nexus_1.bam
+
+Submitted job 523 with external jobid 'Submitted batch job 2732012'.
+[Thu Apr  3 18:23:52 2025]
+Finished job 590.
+353 of 764 steps (46%) done
+[Thu Apr  3 18:23:52 2025]
+Finished job 601.
+354 of 764 steps (46%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:23:52 2025]
+Job 587: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_spikein_2.bam
+
+Submitted job 587 with external jobid 'Submitted batch job 2732013'.
+
+[Thu Apr  3 18:23:52 2025]
+Job 469: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_3.bam
+
+Submitted job 469 with external jobid 'Submitted batch job 2732014'.
+Select jobs to execute...
+[Thu Apr  3 18:24:12 2025]
+Finished job 492.
+355 of 764 steps (46%) done
+
+[Thu Apr  3 18:24:12 2025]
+Job 459: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nc2a_40_nexus_1.bam
+
+Submitted job 459 with external jobid 'Submitted batch job 2732015'.
+[Thu Apr  3 18:24:12 2025]
+Finished job 525.
+356 of 764 steps (47%) done
+[Thu Apr  3 18:24:12 2025]
+Finished job 466.
+357 of 764 steps (47%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:24:12 2025]
+Job 501: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_2.bam
+
+Submitted job 501 with external jobid 'Submitted batch job 2732016'.
+
+[Thu Apr  3 18:24:12 2025]
+Job 553: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf12_nexus_1.bam
+
+Submitted job 553 with external jobid 'Submitted batch job 2732017'.
+Select jobs to execute...
+[Thu Apr  3 18:24:32 2025]
+Finished job 515.
+358 of 764 steps (47%) done
+
+[Thu Apr  3 18:24:32 2025]
+Job 532: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf7_nexus_spikein_1.bam
+
+Submitted job 532 with external jobid 'Submitted batch job 2732018'.
+[Thu Apr  3 18:26:12 2025]
+Finished job 526.
+359 of 764 steps (47%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:26:12 2025]
+Job 578: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_2.bam
+
+Submitted job 578 with external jobid 'Submitted batch job 2732019'.
+[Thu Apr  3 18:26:12 2025]
+Finished job 541.
+360 of 764 steps (47%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:26:12 2025]
+Job 512: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_k_nexus_1.bam
+
+Submitted job 512 with external jobid 'Submitted batch job 2732020'.
+[Thu Apr  3 18:26:52 2025]
+Finished job 464.
+361 of 764 steps (47%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:26:52 2025]
+Job 476: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf12_nexus_1.bam
+
+Submitted job 476 with external jobid 'Submitted batch job 2732024'.
+[Thu Apr  3 18:28:32 2025]
+Finished job 523.
+362 of 764 steps (47%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:28:32 2025]
+Job 557: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_3.bam
+
+Submitted job 557 with external jobid 'Submitted batch job 2732032'.
+[Thu Apr  3 18:28:32 2025]
+Finished job 587.
+363 of 764 steps (48%) done
+[Thu Apr  3 18:28:32 2025]
+Finished job 501.
+364 of 764 steps (48%) done
+[Thu Apr  3 18:28:32 2025]
+Finished job 532.
+365 of 764 steps (48%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:28:32 2025]
+Job 547: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_p1_nexus_2.bam
+
+Submitted job 547 with external jobid 'Submitted batch job 2732033'.
+
+[Thu Apr  3 18:28:32 2025]
+Job 560: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_3.bam
+
+Submitted job 560 with external jobid 'Submitted batch job 2732034'.
+
+[Thu Apr  3 18:28:32 2025]
+Job 533: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_tbp_nexus_spikein_1.bam
+
+Submitted job 533 with external jobid 'Submitted batch job 2732035'.
+Select jobs to execute...
+[Thu Apr  3 18:28:52 2025]
+Finished job 469.
+366 of 764 steps (48%) done
+
+[Thu Apr  3 18:28:52 2025]
+Job 470: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_spikein_1.bam
+
+Submitted job 470 with external jobid 'Submitted batch job 2732036'.
+[Thu Apr  3 18:30:33 2025]
+Finished job 459.
+367 of 764 steps (48%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:30:33 2025]
+Job 546: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_p1_nexus_1.bam
+
+Submitted job 546 with external jobid 'Submitted batch job 2732039'.
+[Thu Apr  3 18:30:33 2025]
+Finished job 512.
+368 of 764 steps (48%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:30:33 2025]
+Job 531: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf3_nexus_spikein_1.bam
+
+Submitted job 531 with external jobid 'Submitted batch job 2732040'.
+[Thu Apr  3 18:32:13 2025]
+Finished job 476.
+369 of 764 steps (48%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:32:13 2025]
+Job 607: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_tbp_nexus_1_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_1.bam
+
+Submitted job 607 with external jobid 'Submitted batch job 2732044'.
+[Thu Apr  3 18:32:13 2025]
+Finished job 470.
+370 of 764 steps (48%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:32:13 2025]
+Job 519: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiib_nexus_2.bam
+
+Submitted job 519 with external jobid 'Submitted batch job 2732045'.
+[Thu Apr  3 18:32:33 2025]
+Finished job 553.
+371 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:32:33 2025]
+Job 569: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_3.bam
+
+Submitted job 569 with external jobid 'Submitted batch job 2732046'.
+[Thu Apr  3 18:32:33 2025]
+Finished job 547.
+372 of 764 steps (49%) done
+[Thu Apr  3 18:32:33 2025]
+Finished job 560.
+373 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:32:33 2025]
+Job 503: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_spikein_1.bam
+
+Submitted job 503 with external jobid 'Submitted batch job 2732047'.
+
+[Thu Apr  3 18:32:33 2025]
+Job 489: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_spikein_1.bam
+
+Submitted job 489 with external jobid 'Submitted batch job 2732048'.
+Select jobs to execute...
+[Thu Apr  3 18:32:53 2025]
+Finished job 578.
+374 of 764 steps (49%) done
+
+[Thu Apr  3 18:32:53 2025]
+Job 586: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_spikein_1.bam
+
+Submitted job 586 with external jobid 'Submitted batch job 2732049'.
+[Thu Apr  3 18:32:53 2025]
+Finished job 533.
+375 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:32:53 2025]
+Job 486: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_2.bam
+
+Submitted job 486 with external jobid 'Submitted batch job 2732050'.
+[Thu Apr  3 18:34:33 2025]
+Finished job 557.
+376 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:34:33 2025]
+Job 514: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_spikein_1.bam
+
+Submitted job 514 with external jobid 'Submitted batch job 2732052'.
+[Thu Apr  3 18:34:33 2025]
+Finished job 531.
+377 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:34:33 2025]
+Job 589: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiia_nexus_2.bam
+
+Submitted job 589 with external jobid 'Submitted batch job 2732053'.
+[Thu Apr  3 18:36:13 2025]
+Finished job 546.
+378 of 764 steps (49%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:36:13 2025]
+Job 606: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2a_40_nexus_1.bam
+
+Submitted job 606 with external jobid 'Submitted batch job 2732054'.
+[Thu Apr  3 18:36:13 2025]
+Finished job 607.
+379 of 764 steps (50%) done
+[Thu Apr  3 18:36:13 2025]
+Finished job 519.
+380 of 764 steps (50%) done
+[Thu Apr  3 18:36:13 2025]
+Finished job 503.
+381 of 764 steps (50%) done
+[Thu Apr  3 18:36:13 2025]
+Finished job 489.
+382 of 764 steps (50%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:36:13 2025]
+Job 585: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_k_nexus_3.bam
+
+Submitted job 585 with external jobid 'Submitted batch job 2732055'.
+
+[Thu Apr  3 18:36:13 2025]
+Job 530: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf2_nexus_spikein_1.bam
+
+Submitted job 530 with external jobid 'Submitted batch job 2732056'.
+
+[Thu Apr  3 18:36:13 2025]
+Job 467: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_p1_nexus_1.bam
+
+Submitted job 467 with external jobid 'Submitted batch job 2732057'.
+
+[Thu Apr  3 18:36:13 2025]
+Job 581: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_2.bam
+
+Submitted job 581 with external jobid 'Submitted batch job 2732058'.
+Select jobs to execute...
+[Thu Apr  3 18:36:53 2025]
+Finished job 569.
+383 of 764 steps (50%) done
+
+[Thu Apr  3 18:36:53 2025]
+Job 474: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_2.bam
+
+Submitted job 474 with external jobid 'Submitted batch job 2732060'.
+[Thu Apr  3 18:36:53 2025]
+Finished job 586.
+384 of 764 steps (50%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:36:53 2025]
+Job 478: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_1.bam
+
+Submitted job 478 with external jobid 'Submitted batch job 2732061'.
+[Thu Apr  3 18:38:33 2025]
+Finished job 486.
+385 of 764 steps (50%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:38:33 2025]
+Job 513: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_k_nexus_2.bam
+
+Submitted job 513 with external jobid 'Submitted batch job 2732063'.
+[Thu Apr  3 18:38:33 2025]
+Finished job 514.
+386 of 764 steps (51%) done
+[Thu Apr  3 18:38:33 2025]
+Finished job 589.
+387 of 764 steps (51%) done
+[Thu Apr  3 18:38:33 2025]
+Finished job 581.
+388 of 764 steps (51%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:38:33 2025]
+Job 510: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tbp_nexus_1.bam
+
+Submitted job 510 with external jobid 'Submitted batch job 2732064'.
+
+[Thu Apr  3 18:38:33 2025]
+Job 543: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_rpb3_nexus_2.bam
+
+Submitted job 543 with external jobid 'Submitted batch job 2732065'.
+
+[Thu Apr  3 18:38:33 2025]
+Job 605: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_nc2b_15_nexus_2_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_nc2b_15_nexus_2.bam
+
+Submitted job 605 with external jobid 'Submitted batch job 2732066'.
+Select jobs to execute...
+[Thu Apr  3 18:38:53 2025]
+Finished job 530.
+389 of 764 steps (51%) done
+
+[Thu Apr  3 18:38:53 2025]
+Job 483: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_3.bam
+
+Submitted job 483 with external jobid 'Submitted batch job 2732068'.
+[Thu Apr  3 18:39:33 2025]
+Finished job 606.
+390 of 764 steps (51%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:39:33 2025]
+Job 507: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf9_nexus_1.bam
+
+Submitted job 507 with external jobid 'Submitted batch job 2732069'.
+[Thu Apr  3 18:39:33 2025]
+Finished job 474.
+391 of 764 steps (51%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:39:33 2025]
+Job 534: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_tbp_nexus_spikein_2.bam
+
+Submitted job 534 with external jobid 'Submitted batch job 2732070'.
+[Thu Apr  3 18:41:13 2025]
+Finished job 585.
+392 of 764 steps (51%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:41:13 2025]
+Job 551: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_2.bam
+
+Submitted job 551 with external jobid 'Submitted batch job 2732073'.
+[Thu Apr  3 18:41:14 2025]
+Finished job 467.
+393 of 764 steps (51%) done
+[Thu Apr  3 18:41:14 2025]
+Finished job 543.
+394 of 764 steps (52%) done
+[Thu Apr  3 18:41:14 2025]
+Finished job 605.
+395 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:41:14 2025]
+Job 545: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_nexus_2.bam
+
+Submitted job 545 with external jobid 'Submitted batch job 2732074'.
+
+[Thu Apr  3 18:41:14 2025]
+Job 536: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_mot1_60_nexus_1.bam
+
+Submitted job 536 with external jobid 'Submitted batch job 2732075'.
+
+[Thu Apr  3 18:41:14 2025]
+Job 484: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_spikein_1.bam
+
+Submitted job 484 with external jobid 'Submitted batch job 2732076'.
+Select jobs to execute...
+[Thu Apr  3 18:41:34 2025]
+Finished job 510.
+396 of 764 steps (52%) done
+
+[Thu Apr  3 18:41:34 2025]
+Job 498: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_2.bam
+
+Submitted job 498 with external jobid 'Submitted batch job 2732077'.
+[Thu Apr  3 18:41:54 2025]
+Finished job 478.
+397 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:41:54 2025]
+Job 487: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_3.bam
+
+Submitted job 487 with external jobid 'Submitted batch job 2732078'.
+[Thu Apr  3 18:41:54 2025]
+Finished job 483.
+398 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:41:54 2025]
+Job 565: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_2.bam
+
+Submitted job 565 with external jobid 'Submitted batch job 2732079'.
+[Thu Apr  3 18:42:34 2025]
+Finished job 507.
+399 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:42:34 2025]
+Job 598: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_2.bam
+
+Submitted job 598 with external jobid 'Submitted batch job 2732080'.
+[Thu Apr  3 18:42:34 2025]
+Finished job 534.
+400 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:42:34 2025]
+Job 462: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nelf_nexus_2.bam
+
+Submitted job 462 with external jobid 'Submitted batch job 2732081'.
+[Thu Apr  3 18:43:14 2025]
+Finished job 551.
+401 of 764 steps (52%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:43:14 2025]
+Job 555: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_1.bam
+
+Submitted job 555 with external jobid 'Submitted batch job 2732084'.
+[Thu Apr  3 18:43:54 2025]
+Finished job 513.
+402 of 764 steps (53%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:43:54 2025]
+Job 522: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_3.bam
+
+Submitted job 522 with external jobid 'Submitted batch job 2732099'.
+[Thu Apr  3 18:43:54 2025]
+Finished job 545.
+403 of 764 steps (53%) done
+[Thu Apr  3 18:43:54 2025]
+Finished job 484.
+404 of 764 steps (53%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:43:54 2025]
+Job 481: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf2_nexus_1.bam
+
+Submitted job 481 with external jobid 'Submitted batch job 2732100'.
+
+[Thu Apr  3 18:43:54 2025]
+Job 593: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_2.bam
+
+Submitted job 593 with external jobid 'Submitted batch job 2732101'.
+Select jobs to execute...
+[Thu Apr  3 18:44:14 2025]
+Finished job 536.
+405 of 764 steps (53%) done
+
+[Thu Apr  3 18:44:14 2025]
+Job 460: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_nc2b_15_nexus_1_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_nc2b_15_nexus_1.bam
+
+Submitted job 460 with external jobid 'Submitted batch job 2732104'.
+[Thu Apr  3 18:44:54 2025]
+Finished job 498.
+406 of 764 steps (53%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:44:54 2025]
+Job 479: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf13_nexus_2.bam
+
+Submitted job 479 with external jobid 'Submitted batch job 2732107'.
+[Thu Apr  3 18:45:34 2025]
+Finished job 487.
+407 of 764 steps (53%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:45:34 2025]
+Job 559: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_2.bam
+
+Submitted job 559 with external jobid 'Submitted batch job 2732114'.
+[Thu Apr  3 18:45:34 2025]
+Finished job 565.
+408 of 764 steps (53%) done
+[Thu Apr  3 18:45:34 2025]
+Finished job 462.
+409 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:45:34 2025]
+Job 496: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_s_nexus_1.bam
+
+Submitted job 496 with external jobid 'Submitted batch job 2732115'.
+
+[Thu Apr  3 18:45:34 2025]
+Job 493: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf5_ap_nexus_1.bam
+
+Submitted job 493 with external jobid 'Submitted batch job 2732116'.
+Select jobs to execute...
+[Thu Apr  3 18:45:54 2025]
+Finished job 598.
+410 of 764 steps (54%) done
+
+[Thu Apr  3 18:45:54 2025]
+Job 588: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiia_nexus_1.bam
+
+Submitted job 588 with external jobid 'Submitted batch job 2732122'.
+[Thu Apr  3 18:47:34 2025]
+Finished job 555.
+411 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 18:47:34 2025]
+Job 575: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_2.bam
+
+Submitted job 575 with external jobid 'Submitted batch job 2732129'.
+[Thu Apr  3 19:31:17 2025]
+Finished job 522.
+412 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:31:17 2025]
+Job 490: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_1.bam
+
+Submitted job 490 with external jobid 'Submitted batch job 2732293'.
+[Thu Apr  3 19:31:17 2025]
+Finished job 481.
+413 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:31:17 2025]
+Job 567: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_ap_nexus_1.bam
+
+Submitted job 567 with external jobid 'Submitted batch job 2732294'.
+[Thu Apr  3 19:31:57 2025]
+Finished job 593.
+414 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:31:57 2025]
+Job 500: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_1.bam
+
+Submitted job 500 with external jobid 'Submitted batch job 2732295'.
+[Thu Apr  3 19:32:37 2025]
+Finished job 460.
+415 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:32:37 2025]
+Job 591: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiib_nexus_2.bam
+
+Submitted job 591 with external jobid 'Submitted batch job 2732296'.
+[Thu Apr  3 19:32:57 2025]
+Finished job 559.
+416 of 764 steps (54%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:32:57 2025]
+Job 529: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf1_nexus_spikein_1.bam
+
+Submitted job 529 with external jobid 'Submitted batch job 2732297'.
+[Thu Apr  3 19:33:37 2025]
+Finished job 496.
+417 of 764 steps (55%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:33:37 2025]
+Job 485: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf3_nexus_1.bam
+
+Submitted job 485 with external jobid 'Submitted batch job 2732300'.
+[Thu Apr  3 19:34:17 2025]
+Finished job 479.
+418 of 764 steps (55%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:34:17 2025]
+Job 538: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nc2b_15_nexus_1.bam
+
+Submitted job 538 with external jobid 'Submitted batch job 2732301'.
+[Thu Apr  3 19:34:57 2025]
+Finished job 493.
+419 of 764 steps (55%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:34:57 2025]
+Job 558: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_1.bam
+
+Submitted job 558 with external jobid 'Submitted batch job 2732302'.
+[Thu Apr  3 19:34:57 2025]
+Finished job 588.
+420 of 764 steps (55%) done
+[Thu Apr  3 19:34:57 2025]
+Finished job 575.
+421 of 764 steps (55%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:34:57 2025]
+Job 491: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf4_nexus_2.bam
+
+Submitted job 491 with external jobid 'Submitted batch job 2732303'.
+
+[Thu Apr  3 19:34:57 2025]
+Job 600: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_4.bam
+
+Submitted job 600 with external jobid 'Submitted batch job 2732304'.
+Select jobs to execute...
+[Thu Apr  3 19:36:37 2025]
+Finished job 490.
+422 of 764 steps (55%) done
+
+[Thu Apr  3 19:36:37 2025]
+Job 521: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_2.bam
+
+Submitted job 521 with external jobid 'Submitted batch job 2732313'.
+[Thu Apr  3 19:36:37 2025]
+Finished job 567.
+423 of 764 steps (55%) done
+[Thu Apr  3 19:36:37 2025]
+Finished job 500.
+424 of 764 steps (55%) done
+[Thu Apr  3 19:36:37 2025]
+Finished job 591.
+425 of 764 steps (56%) done
+[Thu Apr  3 19:36:37 2025]
+Finished job 529.
+426 of 764 steps (56%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:36:37 2025]
+Job 572: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_2.bam
+
+Submitted job 572 with external jobid 'Submitted batch job 2732314'.
+
+[Thu Apr  3 19:36:37 2025]
+Job 505: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_2.bam
+
+Submitted job 505 with external jobid 'Submitted batch job 2732315'.
+
+[Thu Apr  3 19:36:37 2025]
+Job 537: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_nc2a_40_nexus_1.bam
+
+Submitted job 537 with external jobid 'Submitted batch job 2732316'.
+
+[Thu Apr  3 19:36:38 2025]
+Job 577: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_1.bam
+
+Submitted job 577 with external jobid 'Submitted batch job 2732317'.
+Select jobs to execute...
+[Thu Apr  3 19:37:17 2025]
+Finished job 538.
+427 of 764 steps (56%) done
+
+[Thu Apr  3 19:37:17 2025]
+Job 592: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_1.bam
+
+Submitted job 592 with external jobid 'Submitted batch job 2732318'.
+[Thu Apr  3 19:37:17 2025]
+Finished job 558.
+428 of 764 steps (56%) done
+[Thu Apr  3 19:37:17 2025]
+Finished job 600.
+429 of 764 steps (56%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:37:17 2025]
+Job 520: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_1.bam
+
+Submitted job 520 with external jobid 'Submitted batch job 2732319'.
+
+[Thu Apr  3 19:37:17 2025]
+Job 504: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf8_nexus_1.bam
+
+Submitted job 504 with external jobid 'Submitted batch job 2732320'.
+Select jobs to execute...
+[Thu Apr  3 19:37:57 2025]
+Finished job 485.
+430 of 764 steps (56%) done
+
+[Thu Apr  3 19:37:57 2025]
+Job 550: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf11_nexus_1.bam
+
+Submitted job 550 with external jobid 'Submitted batch job 2732321'.
+[Thu Apr  3 19:37:58 2025]
+Finished job 491.
+431 of 764 steps (56%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:37:58 2025]
+Job 574: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf7_nexus_1.bam
+
+Submitted job 574 with external jobid 'Submitted batch job 2732322'.
+[Thu Apr  3 19:38:38 2025]
+Finished job 521.
+432 of 764 steps (57%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:38:38 2025]
+Job 564: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf4_nexus_1.bam
+
+Submitted job 564 with external jobid 'Submitted batch job 2732323'.
+[Thu Apr  3 19:38:38 2025]
+Finished job 572.
+433 of 764 steps (57%) done
+[Thu Apr  3 19:38:38 2025]
+Finished job 520.
+434 of 764 steps (57%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:38:38 2025]
+Job 595: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_trf2_nexus_1.bam
+
+Submitted job 595 with external jobid 'Submitted batch job 2732324'.
+
+[Thu Apr  3 19:38:38 2025]
+Job 584: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_k_nexus_1.bam
+
+Submitted job 584 with external jobid 'Submitted batch job 2732325'.
+Select jobs to execute...
+[Thu Apr  3 19:39:18 2025]
+Finished job 537.
+435 of 764 steps (57%) done
+
+[Thu Apr  3 19:39:18 2025]
+Job 596: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_trf2_nexus_2.bam
+
+Submitted job 596 with external jobid 'Submitted batch job 2732326'.
+[Thu Apr  3 19:39:58 2025]
+Finished job 505.
+436 of 764 steps (57%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:39:58 2025]
+Job 608: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_tbp_nexus_2_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_tbp_nexus_2.bam
+
+Submitted job 608 with external jobid 'Submitted batch job 2732328'.
+[Thu Apr  3 19:39:58 2025]
+Finished job 577.
+437 of 764 steps (57%) done
+[Thu Apr  3 19:39:58 2025]
+Finished job 592.
+438 of 764 steps (57%) done
+[Thu Apr  3 19:39:58 2025]
+Finished job 550.
+439 of 764 steps (57%) done
+[Thu Apr  3 19:39:58 2025]
+Finished job 574.
+440 of 764 steps (58%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:39:58 2025]
+Job 597: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_1.bam
+
+Submitted job 597 with external jobid 'Submitted batch job 2732329'.
+
+[Thu Apr  3 19:39:58 2025]
+Job 571: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf6_nexus_1.bam
+
+Submitted job 571 with external jobid 'Submitted batch job 2732330'.
+
+[Thu Apr  3 19:39:58 2025]
+Job 580: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf9_nexus_1.bam
+
+Submitted job 580 with external jobid 'Submitted batch job 2732331'.
+
+[Thu Apr  3 19:39:58 2025]
+Job 465: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf1_nexus_1.bam
+
+Submitted job 465 with external jobid 'Submitted batch job 2732332'.
+Select jobs to execute...
+[Thu Apr  3 19:40:38 2025]
+Finished job 504.
+441 of 764 steps (58%) done
+
+[Thu Apr  3 19:40:38 2025]
+Job 556: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf13_nexus_2.bam
+
+Submitted job 556 with external jobid 'Submitted batch job 2732333'.
+[Thu Apr  3 19:40:38 2025]
+Finished job 595.
+442 of 764 steps (58%) done
+[Thu Apr  3 19:40:38 2025]
+Finished job 584.
+443 of 764 steps (58%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:40:38 2025]
+Job 594: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tfiif_nexus_3.bam
+
+Submitted job 594 with external jobid 'Submitted batch job 2732334'.
+
+[Thu Apr  3 19:40:38 2025]
+Job 599: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_xpb_nexus_3.bam
+
+Submitted job 599 with external jobid 'Submitted batch job 2732335'.
+Select jobs to execute...
+[Thu Apr  3 19:41:18 2025]
+Finished job 564.
+444 of 764 steps (58%) done
+
+[Thu Apr  3 19:41:18 2025]
+Job 497: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf6_nexus_1.bam
+
+Submitted job 497 with external jobid 'Submitted batch job 2732336'.
+[Thu Apr  3 19:41:18 2025]
+Finished job 596.
+445 of 764 steps (58%) done
+[Thu Apr  3 19:41:18 2025]
+Finished job 580.
+446 of 764 steps (58%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:41:18 2025]
+Job 458: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_mot1_60_nexus_1_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_mot1_60_nexus_1.bam
+
+Submitted job 458 with external jobid 'Submitted batch job 2732337'.
+
+[Thu Apr  3 19:41:18 2025]
+Job 463: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_rpb3_nexus_1.bam
+
+Submitted job 463 with external jobid 'Submitted batch job 2732338'.
+Select jobs to execute...
+[Thu Apr  3 19:41:38 2025]
+Finished job 608.
+447 of 764 steps (59%) done
+
+[Thu Apr  3 19:41:38 2025]
+Job 544: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf1_nexus_1.bam
+
+Submitted job 544 with external jobid 'Submitted batch job 2732339'.
+[Thu Apr  3 19:41:38 2025]
+Finished job 597.
+448 of 764 steps (59%) done
+[Thu Apr  3 19:41:38 2025]
+Finished job 465.
+449 of 764 steps (59%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:41:38 2025]
+Job 602: Running MACS2...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_60_nexus_2_peaks.narrowPeak; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_nt_mot1_60_nexus_2.bam
+
+Submitted job 602 with external jobid 'Submitted batch job 2732340'.
+
+[Thu Apr  3 19:41:38 2025]
+Job 473: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_1.bam
+
+Submitted job 473 with external jobid 'Submitted batch job 2732341'.
+Select jobs to execute...
+[Thu Apr  3 19:41:58 2025]
+Finished job 571.
+450 of 764 steps (59%) done
+
+[Thu Apr  3 19:41:58 2025]
+Job 542: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_rpb3_nexus_1.bam
+
+Submitted job 542 with external jobid 'Submitted batch job 2732342'.
+[Thu Apr  3 19:42:18 2025]
+Finished job 594.
+451 of 764 steps (59%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:42:18 2025]
+Job 570: Running MACS2...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf5_nexus_4.bam
+
+Submitted job 570 with external jobid 'Submitted batch job 2732343'.
+[Thu Apr  3 19:42:18 2025]
+Finished job 599.
+452 of 764 steps (59%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:42:18 2025]
+Job 726: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiia_nexus_1_positive.bw
+
+Submitted job 726 with external jobid 'Submitted batch job 2732344'.
+Waiting at most 120 seconds for missing files.
+[Thu Apr  3 19:43:19 2025]
+Finished job 726.
+453 of 764 steps (59%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:43:19 2025]
+Job 725: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_1_touch.txt
+
+Submitted job 725 with external jobid 'Submitted batch job 2732345'.
+[Thu Apr  3 19:43:19 2025]
+Finished job 458.
+454 of 764 steps (59%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 463.
+455 of 764 steps (60%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 544.
+456 of 764 steps (60%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 602.
+457 of 764 steps (60%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 473.
+458 of 764 steps (60%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 542.
+459 of 764 steps (60%) done
+[Thu Apr  3 19:43:19 2025]
+Finished job 570.
+460 of 764 steps (60%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:43:19 2025]
+Job 644: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_3_positive.bw
+
+Submitted job 644 with external jobid 'Submitted batch job 2732346'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 616: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nelf_nexus_1_positive.bw
+
+Submitted job 616 with external jobid 'Submitted batch job 2732347'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 728: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiia_nexus_2_positive.bw
+
+Submitted job 728 with external jobid 'Submitted batch job 2732348'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 902: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2a_40_nexus_3_positive.bw
+
+Submitted job 902 with external jobid 'Submitted batch job 2732349'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 858: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_3_positive.bw
+
+Submitted job 858 with external jobid 'Submitted batch job 2732350'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 900: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_60_nexus_3_touch.txt; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_60_nexus_3_positive.bw
+
+Submitted job 900 with external jobid 'Submitted batch job 2732351'.
+
+[Thu Apr  3 19:43:19 2025]
+Job 774: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_2_positive.bw
+
+Submitted job 774 with external jobid 'Submitted batch job 2732352'.
+Select jobs to execute...
+[Thu Apr  3 19:43:29 2025]
+Finished job 556.
+461 of 764 steps (60%) done
+
+[Thu Apr  3 19:43:29 2025]
+Job 710: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_2_positive.bw
+
+Submitted job 710 with external jobid 'Submitted batch job 2732354'.
+[Thu Apr  3 19:43:29 2025]
+Finished job 497.
+462 of 764 steps (60%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 644.
+463 of 764 steps (61%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 616.
+464 of 764 steps (61%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 728.
+465 of 764 steps (61%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 902.
+466 of 764 steps (61%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 858.
+467 of 764 steps (61%) done
+[Thu Apr  3 19:43:29 2025]
+Finished job 900.
+468 of 764 steps (61%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:43:29 2025]
+Job 899: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_3_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_60_nexus_3_touch.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_mot1_60_nexus_3_raw_reads.txt
+
+Submitted job 899 with external jobid 'Submitted batch job 2732355'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 615: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nelf_nexus_1_touch.txt
+
+Submitted job 615 with external jobid 'Submitted batch job 2732356'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 901: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2a_40_nexus_3_touch.txt
+
+Submitted job 901 with external jobid 'Submitted batch job 2732357'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 643: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf11_nexus_3_touch.txt
+
+Submitted job 643 with external jobid 'Submitted batch job 2732358'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 727: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_2_touch.txt
+
+Submitted job 727 with external jobid 'Submitted batch job 2732359'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 857: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf9_nexus_3_touch.txt
+
+Submitted job 857 with external jobid 'Submitted batch job 2732360'.
+
+[Thu Apr  3 19:43:29 2025]
+Job 712: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_3_positive.bw
+
+Submitted job 712 with external jobid 'Submitted batch job 2732361'.
+[Thu Apr  3 19:43:29 2025]
+Finished job 774.
+469 of 764 steps (61%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:43:29 2025]
+Job 773: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nelf_nexus_2_touch.txt
+
+Submitted job 773 with external jobid 'Submitted batch job 2732362'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Thu Apr  3 19:44:00 2025]
+Finished job 710.
+470 of 764 steps (62%) done
+
+[Thu Apr  3 19:44:00 2025]
+Job 709: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_2_touch.txt
+
+Submitted job 709 with external jobid 'Submitted batch job 2732365'.
+[Thu Apr  3 19:44:00 2025]
+Finished job 712.
+471 of 764 steps (62%) done
+Select jobs to execute...
+
+[Thu Apr  3 19:44:00 2025]
+Job 711: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_3_touch.txt
+
+Submitted job 711 with external jobid 'Submitted batch job 2732366'.
+[Thu Apr  3 19:54:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 643
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf11_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf11_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2732358
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 643, external: Submitted batch job 2732358, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.643.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:54:41 2025]
+Finished job 899.
+472 of 764 steps (62%) done
+Select jobs to execute...
+[Thu Apr  3 19:54:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 773
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nelf_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nelf_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2732362
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 773, external: Submitted batch job 2732362, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.773.sh). For error details see the cluster log and the log files of the involved rule(s).
+
+[Thu Apr  3 19:54:41 2025]
+Job 772: Transitioning to uploading metrics...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_1_positive.bw
+
+[Thu Apr  3 19:54:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 711
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2732366
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 711, external: Submitted batch job 2732366, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.711.sh). For error details see the cluster log and the log files of the involved rule(s).
+Submitted job 772 with external jobid 'Submitted batch job 2732451'.
+Waiting at most 120 seconds for missing files.
+[Thu Apr  3 19:55:31 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 727
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2732359
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 727, external: Submitted batch job 2732359, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.727.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:55:41 2025]
+Finished job 772.
+473 of 764 steps (62%) done
+[Thu Apr  3 19:55:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 709
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2732365
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 709, external: Submitted batch job 2732365, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.709.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:56:11 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 901
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2a_40_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2a_40_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2732357
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 901, external: Submitted batch job 2732357, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.901.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:56:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 615
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nelf_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nelf_nexus_1_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv
+    cluster_jobid: Submitted batch job 2732356
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 615, external: Submitted batch job 2732356, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.615.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:58:11 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 857
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf9_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf9_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2732360
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 857, external: Submitted batch job 2732360, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.857.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 19:59:41 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 725
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_1_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv
+    cluster_jobid: Submitted batch job 2732345
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 725, external: Submitted batch job 2732345, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.z_pe7bpz/snakejob.summarize_quality_metrics.725.sh). For error details see the cluster log and the log files of the involved rule(s).
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-03T100722.090023.snakemake.log

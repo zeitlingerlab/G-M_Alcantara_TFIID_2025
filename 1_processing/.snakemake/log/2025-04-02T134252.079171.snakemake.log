@@ -1,0 +1,2343 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+bam_to_bw                          149
+bam_to_macs2                       149
+placeholder_transition             149
+processed_fastq_to_sorted_bam      151
+raw_fastq_to_processed_fastq       151
+summarize_quality_metrics          149
+total                              899
+
+Select jobs to execute...
+
+[Wed Apr  2 13:43:02 2025]
+Job 295: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 295 with external jobid 'Submitted batch job 2729703'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 265: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 265 with external jobid 'Submitted batch job 2729704'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 97: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 97 with external jobid 'Submitted batch job 2729705'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 433: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 433 with external jobid 'Submitted batch job 2729706'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 238: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 238 with external jobid 'Submitted batch job 2729707'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 70: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 70 with external jobid 'Submitted batch job 2729708'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 406: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 406 with external jobid 'Submitted batch job 2729709'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 13: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 13 with external jobid 'Submitted batch job 2729710'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 154: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 154 with external jobid 'Submitted batch job 2729711'.
+
+[Wed Apr  2 13:43:02 2025]
+Job 322: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 322 with external jobid 'Submitted batch job 2729712'.
+[Wed Apr  2 13:52:42 2025]
+Finished job 265.
+1 of 899 steps (0.1%) done
+Select jobs to execute...
+
+[Wed Apr  2 13:52:42 2025]
+Job 127: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 127 with external jobid 'Submitted batch job 2729718'.
+[Wed Apr  2 14:00:23 2025]
+Finished job 433.
+2 of 899 steps (0.2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:00:23 2025]
+Job 379: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 379 with external jobid 'Submitted batch job 2729719'.
+[Wed Apr  2 14:00:23 2025]
+Finished job 406.
+3 of 899 steps (0.3%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:00:23 2025]
+Job 211: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 211 with external jobid 'Submitted batch job 2729720'.
+[Wed Apr  2 14:03:03 2025]
+Finished job 154.
+4 of 899 steps (0.4%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:03:03 2025]
+Job 43: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 43 with external jobid 'Submitted batch job 2729722'.
+[Wed Apr  2 14:05:43 2025]
+Finished job 13.
+5 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:05:43 2025]
+Job 352: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 352 with external jobid 'Submitted batch job 2729724'.
+[Wed Apr  2 14:07:23 2025]
+Finished job 70.
+6 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:07:23 2025]
+Job 184: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 184 with external jobid 'Submitted batch job 2729726'.
+[Wed Apr  2 14:10:04 2025]
+Finished job 238.
+7 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:10:04 2025]
+Job 436: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 436 with external jobid 'Submitted batch job 2729728'.
+[Wed Apr  2 14:10:44 2025]
+Finished job 127.
+8 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:10:44 2025]
+Job 268: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 268 with external jobid 'Submitted batch job 2729730'.
+[Wed Apr  2 14:12:24 2025]
+Finished job 97.
+9 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:12:24 2025]
+Job 100: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 100 with external jobid 'Submitted batch job 2729743'.
+[Wed Apr  2 14:14:04 2025]
+Finished job 295.
+10 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:14:04 2025]
+Job 409: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 409 with external jobid 'Submitted batch job 2729744'.
+[Wed Apr  2 14:14:44 2025]
+Finished job 322.
+11 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:14:44 2025]
+Job 241: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 241 with external jobid 'Submitted batch job 2729746'.
+[Wed Apr  2 14:24:25 2025]
+Finished job 43.
+12 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:24:25 2025]
+Job 73: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 73 with external jobid 'Submitted batch job 2729748'.
+[Wed Apr  2 14:26:05 2025]
+Finished job 211.
+13 of 899 steps (1%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:26:05 2025]
+Job 16: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 16 with external jobid 'Submitted batch job 2729749'.
+[Wed Apr  2 14:28:45 2025]
+Finished job 268.
+14 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:28:45 2025]
+Job 157: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 157 with external jobid 'Submitted batch job 2729750'.
+[Wed Apr  2 14:33:25 2025]
+Finished job 100.
+15 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:33:25 2025]
+Job 325: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 325 with external jobid 'Submitted batch job 2729751'.
+[Wed Apr  2 14:36:05 2025]
+Finished job 409.
+16 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:36:06 2025]
+Job 298: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 298 with external jobid 'Submitted batch job 2729752'.
+[Wed Apr  2 14:36:06 2025]
+Finished job 241.
+17 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:36:06 2025]
+Job 130: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 130 with external jobid 'Submitted batch job 2729753'.
+[Wed Apr  2 14:42:46 2025]
+Finished job 184.
+18 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:42:46 2025]
+Job 382: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 382 with external jobid 'Submitted batch job 2729754'.
+[Wed Apr  2 14:44:26 2025]
+Finished job 379.
+19 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:44:26 2025]
+Job 214: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 214 with external jobid 'Submitted batch job 2729755'.
+[Wed Apr  2 14:49:06 2025]
+Finished job 436.
+20 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:49:06 2025]
+Job 46: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 46 with external jobid 'Submitted batch job 2729757'.
+[Wed Apr  2 14:51:47 2025]
+Finished job 325.
+21 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:51:47 2025]
+Job 187: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 187 with external jobid 'Submitted batch job 2729758'.
+[Wed Apr  2 14:52:27 2025]
+Finished job 352.
+22 of 899 steps (2%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:52:27 2025]
+Job 355: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 355 with external jobid 'Submitted batch job 2729759'.
+[Wed Apr  2 14:58:07 2025]
+Finished job 298.
+23 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:58:07 2025]
+Job 271: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 271 with external jobid 'Submitted batch job 2729766'.
+[Wed Apr  2 14:58:27 2025]
+Finished job 157.
+24 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 14:58:27 2025]
+Job 439: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 439 with external jobid 'Submitted batch job 2729767'.
+[Wed Apr  2 15:04:08 2025]
+Finished job 73.
+25 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:04:08 2025]
+Job 103: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 103 with external jobid 'Submitted batch job 2729772'.
+[Wed Apr  2 15:04:08 2025]
+Finished job 16.
+26 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:04:08 2025]
+Job 412: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 412 with external jobid 'Submitted batch job 2729773'.
+[Wed Apr  2 15:06:48 2025]
+Finished job 355.
+27 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:06:48 2025]
+Job 244: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 244 with external jobid 'Submitted batch job 2729774'.
+[Wed Apr  2 15:07:28 2025]
+Finished job 439.
+28 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:07:28 2025]
+Job 76: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 76 with external jobid 'Submitted batch job 2729775'.
+[Wed Apr  2 15:09:08 2025]
+Finished job 214.
+29 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:09:08 2025]
+Job 160: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 160 with external jobid 'Submitted batch job 2729776'.
+[Wed Apr  2 15:11:48 2025]
+Finished job 130.
+30 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:11:48 2025]
+Job 328: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 328 with external jobid 'Submitted batch job 2729777'.
+[Wed Apr  2 15:17:29 2025]
+Finished job 187.
+31 of 899 steps (3%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:17:29 2025]
+Job 301: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 301 with external jobid 'Submitted batch job 2729780'.
+[Wed Apr  2 15:21:09 2025]
+Finished job 412.
+32 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:21:09 2025]
+Job 19: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 19 with external jobid 'Submitted batch job 2729782'.
+[Wed Apr  2 15:21:29 2025]
+Finished job 46.
+33 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:21:29 2025]
+Job 133: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 133 with external jobid 'Submitted batch job 2729783'.
+[Wed Apr  2 15:22:09 2025]
+Finished job 382.
+34 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:22:09 2025]
+Job 49: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 49 with external jobid 'Submitted batch job 2729784'.
+[Wed Apr  2 15:23:49 2025]
+Finished job 271.
+35 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:23:49 2025]
+Job 217: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 217 with external jobid 'Submitted batch job 2729786'.
+[Wed Apr  2 15:24:29 2025]
+Finished job 103.
+36 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:24:29 2025]
+Job 385: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 385 with external jobid 'Submitted batch job 2729787'.
+[Wed Apr  2 15:24:29 2025]
+Finished job 76.
+37 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:24:29 2025]
+Job 190: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 190 with external jobid 'Submitted batch job 2729788'.
+[Wed Apr  2 15:30:10 2025]
+Finished job 244.
+38 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:30:10 2025]
+Job 358: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 358 with external jobid 'Submitted batch job 2729793'.
+[Wed Apr  2 15:31:50 2025]
+Finished job 328.
+39 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:31:50 2025]
+Job 274: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 274 with external jobid 'Submitted batch job 2729795'.
+[Wed Apr  2 15:37:30 2025]
+Finished job 385.
+40 of 899 steps (4%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:37:30 2025]
+Job 442: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 442 with external jobid 'Submitted batch job 2729804'.
+[Wed Apr  2 15:37:50 2025]
+Finished job 133.
+41 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:37:50 2025]
+Job 106: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 106 with external jobid 'Submitted batch job 2729806'.
+[Wed Apr  2 15:39:30 2025]
+Finished job 19.
+42 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:39:30 2025]
+Job 79: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 79 with external jobid 'Submitted batch job 2729870'.
+[Wed Apr  2 15:40:20 2025]
+Finished job 301.
+43 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:40:20 2025]
+Job 247: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 247 with external jobid 'Submitted batch job 2729871'.
+[Wed Apr  2 15:45:31 2025]
+Finished job 160.
+44 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:45:31 2025]
+Job 415: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 415 with external jobid 'Submitted batch job 2729876'.
+[Wed Apr  2 15:45:31 2025]
+Finished job 358.
+45 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:45:31 2025]
+Job 22: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 22 with external jobid 'Submitted batch job 2729877'.
+[Wed Apr  2 15:50:11 2025]
+Finished job 190.
+46 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:50:11 2025]
+Job 163: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 163 with external jobid 'Submitted batch job 2729883'.
+[Wed Apr  2 15:53:51 2025]
+Finished job 106.
+47 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:53:51 2025]
+Job 331: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 331 with external jobid 'Submitted batch job 2729884'.
+[Wed Apr  2 15:54:11 2025]
+Finished job 217.
+48 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:54:11 2025]
+Job 304: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 304 with external jobid 'Submitted batch job 2729885'.
+[Wed Apr  2 15:55:52 2025]
+Finished job 274.
+49 of 899 steps (5%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:55:52 2025]
+Job 136: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 136 with external jobid 'Submitted batch job 2729888'.
+[Wed Apr  2 15:57:32 2025]
+Finished job 49.
+50 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:57:32 2025]
+Job 52: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 52 with external jobid 'Submitted batch job 2729890'.
+[Wed Apr  2 15:57:32 2025]
+Finished job 22.
+51 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:57:32 2025]
+Job 220: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 220 with external jobid 'Submitted batch job 2729891'.
+[Wed Apr  2 15:59:12 2025]
+Finished job 247.
+52 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:59:12 2025]
+Job 388: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 388 with external jobid 'Submitted batch job 2729892'.
+[Wed Apr  2 15:59:32 2025]
+Finished job 415.
+53 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 15:59:32 2025]
+Job 193: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 193 with external jobid 'Submitted batch job 2729893'.
+[Wed Apr  2 16:06:12 2025]
+Finished job 52.
+54 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:06:12 2025]
+Job 361: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 361 with external jobid 'Submitted batch job 2729899'.
+[Wed Apr  2 16:07:53 2025]
+Finished job 79.
+55 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:07:53 2025]
+Job 277: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 277 with external jobid 'Submitted batch job 2729900'.
+[Wed Apr  2 16:08:13 2025]
+Finished job 163.
+56 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:08:13 2025]
+Job 445: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 445 with external jobid 'Submitted batch job 2729901'.
+[Wed Apr  2 16:11:53 2025]
+Finished job 220.
+57 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:11:53 2025]
+Job 109: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 109 with external jobid 'Submitted batch job 2729903'.
+[Wed Apr  2 16:16:33 2025]
+Finished job 442.
+58 of 899 steps (6%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:16:33 2025]
+Job 82: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 82 with external jobid 'Submitted batch job 2729904'.
+[Wed Apr  2 16:18:13 2025]
+Finished job 136.
+59 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:18:13 2025]
+Job 250: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 250 with external jobid 'Submitted batch job 2729905'.
+[Wed Apr  2 16:18:13 2025]
+Finished job 193.
+60 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:18:13 2025]
+Job 418: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 418 with external jobid 'Submitted batch job 2729906'.
+[Wed Apr  2 16:20:53 2025]
+Finished job 388.
+61 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:20:54 2025]
+Job 25: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 25 with external jobid 'Submitted batch job 2729907'.
+[Wed Apr  2 16:23:04 2025]
+Finished job 304.
+62 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:23:04 2025]
+Job 166: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 166 with external jobid 'Submitted batch job 2729909'.
+[Wed Apr  2 16:30:44 2025]
+Finished job 331.
+63 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:30:44 2025]
+Job 334: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 334 with external jobid 'Submitted batch job 2729914'.
+[Wed Apr  2 16:32:24 2025]
+Finished job 418.
+64 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:32:24 2025]
+Job 139: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 139 with external jobid 'Submitted batch job 2729915'.
+[Wed Apr  2 16:35:05 2025]
+Finished job 82.
+65 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:35:05 2025]
+Job 307: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 307 with external jobid 'Submitted batch job 2729916'.
+[Wed Apr  2 16:39:45 2025]
+Finished job 361.
+66 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:39:45 2025]
+Job 55: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 55 with external jobid 'Submitted batch job 2729917'.
+[Wed Apr  2 16:43:25 2025]
+Finished job 109.
+67 of 899 steps (7%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:43:25 2025]
+Job 223: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 223 with external jobid 'Submitted batch job 2729918'.
+[Wed Apr  2 16:44:05 2025]
+Finished job 277.
+68 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:44:05 2025]
+Job 391: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 391 with external jobid 'Submitted batch job 2729919'.
+[Wed Apr  2 16:44:55 2025]
+Finished job 25.
+69 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:44:55 2025]
+Job 196: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 196 with external jobid 'Submitted batch job 2729920'.
+[Wed Apr  2 16:47:05 2025]
+Finished job 445.
+70 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:47:06 2025]
+Job 364: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 364 with external jobid 'Submitted batch job 2729923'.
+[Wed Apr  2 16:48:46 2025]
+Finished job 334.
+71 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:48:46 2025]
+Job 280: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 280 with external jobid 'Submitted batch job 2729925'.
+[Wed Apr  2 16:49:06 2025]
+Finished job 307.
+72 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:49:06 2025]
+Job 448: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 448 with external jobid 'Submitted batch job 2729926'.
+[Wed Apr  2 16:51:46 2025]
+Finished job 250.
+73 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:51:46 2025]
+Job 112: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 112 with external jobid 'Submitted batch job 2729927'.
+[Wed Apr  2 16:56:26 2025]
+Finished job 55.
+74 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:56:26 2025]
+Job 85: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 85 with external jobid 'Submitted batch job 2729928'.
+[Wed Apr  2 16:59:06 2025]
+Finished job 166.
+75 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 16:59:06 2025]
+Job 253: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 253 with external jobid 'Submitted batch job 2729930'.
+[Wed Apr  2 17:01:37 2025]
+Finished job 196.
+76 of 899 steps (8%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:01:37 2025]
+Job 421: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 421 with external jobid 'Submitted batch job 2729931'.
+[Wed Apr  2 17:01:57 2025]
+Finished job 223.
+77 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:01:57 2025]
+Job 28: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 28 with external jobid 'Submitted batch job 2729932'.
+[Wed Apr  2 17:05:37 2025]
+Finished job 391.
+78 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:05:37 2025]
+Job 169: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 169 with external jobid 'Submitted batch job 2729933'.
+[Wed Apr  2 17:07:17 2025]
+Finished job 364.
+79 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:07:17 2025]
+Job 337: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 337 with external jobid 'Submitted batch job 2729934'.
+[Wed Apr  2 17:10:57 2025]
+Finished job 139.
+80 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:10:57 2025]
+Job 2: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+
+Submitted job 2 with external jobid 'Submitted batch job 2729937'.
+[Wed Apr  2 17:12:37 2025]
+Finished job 112.
+81 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:12:37 2025]
+Job 310: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 310 with external jobid 'Submitted batch job 2729938'.
+[Wed Apr  2 17:13:17 2025]
+Finished job 85.
+82 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:13:17 2025]
+Job 142: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 142 with external jobid 'Submitted batch job 2729939'.
+[Wed Apr  2 17:13:37 2025]
+Finished job 28.
+83 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:13:37 2025]
+Job 58: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 58 with external jobid 'Submitted batch job 2729940'.
+[Wed Apr  2 17:13:47 2025]
+Finished job 421.
+84 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:13:47 2025]
+Job 226: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 226 with external jobid 'Submitted batch job 2729941'.
+[Wed Apr  2 17:15:28 2025]
+Finished job 448.
+85 of 899 steps (9%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:15:28 2025]
+Job 394: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 394 with external jobid 'Submitted batch job 2729942'.
+[Wed Apr  2 17:15:28 2025]
+Finished job 2.
+86 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:15:28 2025]
+Job 199: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 199 with external jobid 'Submitted batch job 2729943'.
+[Wed Apr  2 17:27:08 2025]
+Finished job 169.
+87 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:27:09 2025]
+Job 367: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 367 with external jobid 'Submitted batch job 2729946'.
+[Wed Apr  2 17:28:49 2025]
+Finished job 310.
+88 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:28:49 2025]
+Job 283: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 283 with external jobid 'Submitted batch job 2729947'.
+[Wed Apr  2 17:29:29 2025]
+Finished job 253.
+89 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:29:29 2025]
+Job 451: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 451 with external jobid 'Submitted batch job 2729948'.
+[Wed Apr  2 17:32:09 2025]
+Finished job 280.
+90 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:32:09 2025]
+Job 115: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 115 with external jobid 'Submitted batch job 2729949'.
+[Wed Apr  2 17:34:49 2025]
+Finished job 142.
+91 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:34:49 2025]
+Job 4: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_2_processed_reads.txt
+
+Submitted job 4 with external jobid 'Submitted batch job 2729951'.
+[Wed Apr  2 17:35:29 2025]
+Finished job 226.
+92 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:35:29 2025]
+Job 88: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 88 with external jobid 'Submitted batch job 2729952'.
+[Wed Apr  2 17:39:09 2025]
+Finished job 199.
+93 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:39:09 2025]
+Job 256: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 256 with external jobid 'Submitted batch job 2729953'.
+[Wed Apr  2 17:39:09 2025]
+Finished job 4.
+94 of 899 steps (10%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:39:09 2025]
+Job 424: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 424 with external jobid 'Submitted batch job 2729954'.
+[Wed Apr  2 17:42:50 2025]
+Finished job 394.
+95 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:42:50 2025]
+Job 31: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 31 with external jobid 'Submitted batch job 2730018'.
+[Wed Apr  2 17:43:00 2025]
+Finished job 283.
+96 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:43:00 2025]
+Job 172: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 172 with external jobid 'Submitted batch job 2730020'.
+[Wed Apr  2 17:44:40 2025]
+Finished job 337.
+97 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:44:40 2025]
+Job 340: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 340 with external jobid 'Submitted batch job 2730084'.
+[Wed Apr  2 17:51:20 2025]
+Finished job 58.
+98 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:51:20 2025]
+Job 313: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 313 with external jobid 'Submitted batch job 2730086'.
+[Wed Apr  2 17:52:00 2025]
+Finished job 367.
+99 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:52:00 2025]
+Job 145: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 145 with external jobid 'Submitted batch job 2730088'.
+[Wed Apr  2 17:54:41 2025]
+Finished job 451.
+100 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:54:41 2025]
+Job 61: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 61 with external jobid 'Submitted batch job 2730089'.
+[Wed Apr  2 17:56:21 2025]
+Finished job 424.
+101 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 17:56:21 2025]
+Job 229: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 229 with external jobid 'Submitted batch job 2730095'.
+[Wed Apr  2 18:02:11 2025]
+Finished job 88.
+102 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:02:11 2025]
+Job 397: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 397 with external jobid 'Submitted batch job 2730125'.
+[Wed Apr  2 18:03:21 2025]
+Finished job 256.
+103 of 899 steps (11%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:03:21 2025]
+Job 202: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 202 with external jobid 'Submitted batch job 2730126'.
+[Wed Apr  2 18:07:01 2025]
+Finished job 31.
+104 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:07:01 2025]
+Job 34: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 34 with external jobid 'Submitted batch job 2730130'.
+[Wed Apr  2 18:08:42 2025]
+Finished job 340.
+105 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:08:42 2025]
+Job 370: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 370 with external jobid 'Submitted batch job 2730131'.
+[Wed Apr  2 18:09:02 2025]
+Finished job 172.
+106 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:09:02 2025]
+Job 286: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 286 with external jobid 'Submitted batch job 2730132'.
+[Wed Apr  2 18:13:42 2025]
+Finished job 145.
+107 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:13:42 2025]
+Job 118: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 118 with external jobid 'Submitted batch job 2730133'.
+[Wed Apr  2 18:15:22 2025]
+Finished job 313.
+108 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:15:22 2025]
+Job 181: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 181 with external jobid 'Submitted batch job 2730134'.
+[Wed Apr  2 18:18:02 2025]
+Finished job 115.
+109 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:18:02 2025]
+Job 91: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 91 with external jobid 'Submitted batch job 2730135'.
+[Wed Apr  2 18:18:52 2025]
+Finished job 397.
+110 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:18:52 2025]
+Job 259: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 259 with external jobid 'Submitted batch job 2730136'.
+[Wed Apr  2 18:20:02 2025]
+Finished job 229.
+111 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:20:02 2025]
+Job 427: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 427 with external jobid 'Submitted batch job 2730137'.
+[Wed Apr  2 18:21:42 2025]
+Finished job 61.
+112 of 899 steps (12%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:21:42 2025]
+Job 175: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 175 with external jobid 'Submitted batch job 2730138'.
+[Wed Apr  2 18:26:23 2025]
+Finished job 202.
+113 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:26:23 2025]
+Job 343: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 343 with external jobid 'Submitted batch job 2730140'.
+[Wed Apr  2 18:26:23 2025]
+Finished job 286.
+114 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:26:23 2025]
+Job 316: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 316 with external jobid 'Submitted batch job 2730141'.
+[Wed Apr  2 18:27:23 2025]
+Finished job 259.
+115 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:27:23 2025]
+Job 148: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 148 with external jobid 'Submitted batch job 2730142'.
+[Wed Apr  2 18:32:33 2025]
+Finished job 34.
+116 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:32:33 2025]
+Job 349: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 349 with external jobid 'Submitted batch job 2730143'.
+[Wed Apr  2 18:37:14 2025]
+Finished job 343.
+117 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:37:14 2025]
+Job 64: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 64 with external jobid 'Submitted batch job 2730144'.
+[Wed Apr  2 18:37:54 2025]
+Finished job 427.
+118 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:37:54 2025]
+Job 232: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 232 with external jobid 'Submitted batch job 2730146'.
+[Wed Apr  2 18:42:34 2025]
+Finished job 370.
+119 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:42:34 2025]
+Job 400: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 400 with external jobid 'Submitted batch job 2730147'.
+[Wed Apr  2 18:43:54 2025]
+Finished job 91.
+120 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:43:54 2025]
+Job 205: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 205 with external jobid 'Submitted batch job 2730148'.
+[Wed Apr  2 18:43:54 2025]
+Finished job 148.
+121 of 899 steps (13%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:43:54 2025]
+Job 37: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 37 with external jobid 'Submitted batch job 2730149'.
+[Wed Apr  2 18:44:34 2025]
+Finished job 175.
+122 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:44:34 2025]
+Job 373: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 373 with external jobid 'Submitted batch job 2730150'.
+[Wed Apr  2 18:47:15 2025]
+Finished job 349.
+123 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:47:15 2025]
+Job 289: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 289 with external jobid 'Submitted batch job 2730151'.
+[Wed Apr  2 18:48:55 2025]
+Finished job 118.
+124 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:48:55 2025]
+Job 121: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 121 with external jobid 'Submitted batch job 2730152'.
+[Wed Apr  2 18:56:35 2025]
+Finished job 373.
+125 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 18:56:35 2025]
+Job 94: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 94 with external jobid 'Submitted batch job 2730153'.
+[Wed Apr  2 19:02:16 2025]
+Finished job 232.
+126 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:02:16 2025]
+Job 262: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 262 with external jobid 'Submitted batch job 2730154'.
+[Wed Apr  2 19:02:56 2025]
+Finished job 316.
+127 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:02:56 2025]
+Job 430: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 430 with external jobid 'Submitted batch job 2730156'.
+[Wed Apr  2 19:04:36 2025]
+Finished job 181.
+128 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:04:36 2025]
+Job 178: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 178 with external jobid 'Submitted batch job 2730157'.
+[Wed Apr  2 19:08:16 2025]
+Finished job 400.
+129 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:08:16 2025]
+Job 7: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 7 with external jobid 'Submitted batch job 2730158'.
+[Wed Apr  2 19:12:06 2025]
+Finished job 205.
+130 of 899 steps (14%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:12:06 2025]
+Job 346: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 346 with external jobid 'Submitted batch job 2730159'.
+[Wed Apr  2 19:14:16 2025]
+Finished job 64.
+131 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:14:16 2025]
+Job 319: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 319 with external jobid 'Submitted batch job 2730160'.
+[Wed Apr  2 19:14:36 2025]
+Finished job 94.
+132 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:14:36 2025]
+Job 151: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 151 with external jobid 'Submitted batch job 2730161'.
+[Wed Apr  2 19:15:17 2025]
+Finished job 121.
+133 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:15:17 2025]
+Job 67: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 67 with external jobid 'Submitted batch job 2730162'.
+[Wed Apr  2 19:16:57 2025]
+Finished job 37.
+134 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:16:57 2025]
+Job 235: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 235 with external jobid 'Submitted batch job 2730164'.
+[Wed Apr  2 19:19:37 2025]
+Finished job 289.
+135 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:19:37 2025]
+Job 403: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 403 with external jobid 'Submitted batch job 2730165'.
+[Wed Apr  2 19:19:37 2025]
+Finished job 262.
+136 of 899 steps (15%) done
+[Wed Apr  2 19:19:37 2025]
+Finished job 430.
+137 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:19:37 2025]
+Job 208: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 208 with external jobid 'Submitted batch job 2730166'.
+
+[Wed Apr  2 19:19:37 2025]
+Job 40: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 40 with external jobid 'Submitted batch job 2730167'.
+Select jobs to execute...
+[Wed Apr  2 19:24:37 2025]
+Finished job 346.
+138 of 899 steps (15%) done
+
+[Wed Apr  2 19:24:37 2025]
+Job 376: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 376 with external jobid 'Submitted batch job 2730168'.
+[Wed Apr  2 19:26:47 2025]
+Finished job 7.
+139 of 899 steps (15%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:26:47 2025]
+Job 292: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 292 with external jobid 'Submitted batch job 2730169'.
+[Wed Apr  2 19:32:28 2025]
+Finished job 178.
+140 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:32:28 2025]
+Job 10: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 10 with external jobid 'Submitted batch job 2730170'.
+[Wed Apr  2 19:35:08 2025]
+Finished job 235.
+141 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:35:08 2025]
+Job 124: Processing FASTQ
+Reason: Code has changed since last execution
+
+Submitted job 124 with external jobid 'Submitted batch job 2730171'.
+[Wed Apr  2 19:40:48 2025]
+Finished job 67.
+142 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:40:48 2025]
+Job 378: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf9_nexus_3_processed_reads.txt
+
+Submitted job 378 with external jobid 'Submitted batch job 2730172'.
+[Wed Apr  2 19:42:18 2025]
+Finished job 376.
+143 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:42:18 2025]
+Job 351: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf6_nexus_3_processed_reads.txt
+
+Submitted job 351 with external jobid 'Submitted batch job 2730173'.
+[Wed Apr  2 19:43:29 2025]
+Finished job 403.
+144 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:43:29 2025]
+Job 435: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_59_nexus_1_processed_reads.txt
+
+Submitted job 435 with external jobid 'Submitted batch job 2730175'.
+[Wed Apr  2 19:45:09 2025]
+Finished job 319.
+145 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:45:09 2025]
+Job 72: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf13_nexus_3_processed_reads.txt
+
+Submitted job 72 with external jobid 'Submitted batch job 2730177'.
+[Wed Apr  2 19:45:09 2025]
+Finished job 208.
+146 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:45:09 2025]
+Job 15: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nelf_nexus_1_processed_reads.txt
+
+Submitted job 15 with external jobid 'Submitted batch job 2730178'.
+[Wed Apr  2 19:45:49 2025]
+Finished job 151.
+147 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:45:49 2025]
+Job 381: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tbp_nexus_1_processed_reads.txt
+
+Submitted job 381 with external jobid 'Submitted batch job 2730179'.
+[Wed Apr  2 19:46:29 2025]
+Finished job 40.
+148 of 899 steps (16%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:46:29 2025]
+Job 441: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_60_nexus_3_processed_reads.txt
+
+Submitted job 441 with external jobid 'Submitted batch job 2730180'.
+[Wed Apr  2 19:46:29 2025]
+Finished job 124.
+149 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:46:29 2025]
+Job 276: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf10_nexus_1_processed_reads.txt
+
+Submitted job 276 with external jobid 'Submitted batch job 2730181'.
+[Wed Apr  2 19:56:10 2025]
+Finished job 292.
+150 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 19:56:10 2025]
+Job 444: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2a_40_nexus_3_processed_reads.txt
+
+Submitted job 444 with external jobid 'Submitted batch job 2730183'.
+[Wed Apr  2 20:06:50 2025]
+Finished job 378.
+151 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:06:50 2025]
+Job 138: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf7_nexus_3_processed_reads.txt
+
+Submitted job 138 with external jobid 'Submitted batch job 2730184'.
+[Wed Apr  2 20:08:30 2025]
+Finished job 72.
+152 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:08:30 2025]
+Job 279: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf10_nexus_2_processed_reads.txt
+
+Submitted job 279 with external jobid 'Submitted batch job 2730186'.
+[Wed Apr  2 20:10:11 2025]
+Finished job 435.
+153 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:10:11 2025]
+Job 336: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf5_ap_nexus_2_processed_reads.txt
+
+Submitted job 336 with external jobid 'Submitted batch job 2730188'.
+[Wed Apr  2 20:11:11 2025]
+Finished job 351.
+154 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:11:11 2025]
+Job 114: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf5_ap_nexus_2_processed_reads.txt
+
+Submitted job 114 with external jobid 'Submitted batch job 2730189'.
+[Wed Apr  2 20:11:11 2025]
+Finished job 276.
+155 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:11:11 2025]
+Job 180: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_1_processed_reads.txt
+
+Submitted job 180 with external jobid 'Submitted batch job 2730190'.
+[Wed Apr  2 20:11:51 2025]
+Finished job 15.
+156 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:11:51 2025]
+Job 42: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_p1_nexus_spikein_1_processed_reads.txt
+
+Submitted job 42 with external jobid 'Submitted batch job 2730191'.
+[Wed Apr  2 20:12:11 2025]
+Finished job 381.
+157 of 899 steps (17%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:12:11 2025]
+Job 210: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_rpb3_nexus_2_processed_reads.txt
+
+Submitted job 210 with external jobid 'Submitted batch job 2730192'.
+[Wed Apr  2 20:13:51 2025]
+Finished job 10.
+158 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:13:51 2025]
+Job 9: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nc2a_40_nexus_1_processed_reads.txt
+
+Submitted job 9 with external jobid 'Submitted batch job 2730193'.
+[Wed Apr  2 20:13:51 2025]
+Finished job 441.
+159 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:13:51 2025]
+Job 183: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_2_processed_reads.txt
+
+Submitted job 183 with external jobid 'Submitted batch job 2730194'.
+[Wed Apr  2 20:25:32 2025]
+Finished job 42.
+160 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:25:32 2025]
+Job 99: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf3_nexus_spikein_1_processed_reads.txt
+
+Submitted job 99 with external jobid 'Submitted batch job 2730260'.
+[Wed Apr  2 20:25:52 2025]
+Finished job 444.
+161 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:25:52 2025]
+Job 267: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf1_nexus_2_processed_reads.txt
+
+Submitted job 267 with external jobid 'Submitted batch job 2730262'.
+[Wed Apr  2 20:30:32 2025]
+Finished job 138.
+162 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:30:32 2025]
+Job 408: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiif_nexus_1_processed_reads.txt
+
+Submitted job 408 with external jobid 'Submitted batch job 2730263'.
+[Wed Apr  2 20:30:32 2025]
+Finished job 210.
+163 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:30:32 2025]
+Job 240: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_mot1_60_nexus_1_processed_reads.txt
+
+Submitted job 240 with external jobid 'Submitted batch job 2730264'.
+[Wed Apr  2 20:36:12 2025]
+Finished job 336.
+164 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:36:12 2025]
+Job 156: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_2_processed_reads.txt
+
+Submitted job 156 with external jobid 'Submitted batch job 2730266'.
+[Wed Apr  2 20:36:12 2025]
+Finished job 267.
+165 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:36:12 2025]
+Job 324: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf4_nexus_1_processed_reads.txt
+
+Submitted job 324 with external jobid 'Submitted batch job 2730267'.
+[Wed Apr  2 20:38:53 2025]
+Finished job 279.
+166 of 899 steps (18%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:38:53 2025]
+Job 129: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf6_nexus_3_processed_reads.txt
+
+Submitted job 129 with external jobid 'Submitted batch job 2730268'.
+[Wed Apr  2 20:38:53 2025]
+Finished job 183.
+167 of 899 steps (19%) done
+[Wed Apr  2 20:38:53 2025]
+Finished job 99.
+168 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:38:53 2025]
+Job 213: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_rpb3_nexus_3_processed_reads.txt
+
+Submitted job 213 with external jobid 'Submitted batch job 2730269'.
+
+[Wed Apr  2 20:38:53 2025]
+Job 297: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf13_nexus_1_processed_reads.txt
+
+Submitted job 297 with external jobid 'Submitted batch job 2730270'.
+Select jobs to execute...
+[Wed Apr  2 20:42:33 2025]
+Finished job 9.
+169 of 899 steps (19%) done
+
+[Wed Apr  2 20:42:33 2025]
+Job 45: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf10_nexus_1_processed_reads.txt
+
+Submitted job 45 with external jobid 'Submitted batch job 2730271'.
+[Wed Apr  2 20:43:13 2025]
+Finished job 240.
+170 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:43:13 2025]
+Job 186: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiib_nexus_1_processed_reads.txt
+
+Submitted job 186 with external jobid 'Submitted batch job 2730272'.
+[Wed Apr  2 20:44:33 2025]
+Finished job 114.
+171 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:44:33 2025]
+Job 354: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf7_nexus_1_processed_reads.txt
+
+Submitted job 354 with external jobid 'Submitted batch job 2730273'.
+[Wed Apr  2 20:45:43 2025]
+Finished job 408.
+172 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:45:43 2025]
+Job 270: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf1_p1_nexus_1_processed_reads.txt
+
+Submitted job 270 with external jobid 'Submitted batch job 2730274'.
+[Wed Apr  2 20:45:43 2025]
+Finished job 324.
+173 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:45:43 2025]
+Job 438: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_mot1_60_nexus_2_processed_reads.txt
+
+Submitted job 438 with external jobid 'Submitted batch job 2730275'.
+[Wed Apr  2 20:46:23 2025]
+Finished job 180.
+174 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:46:23 2025]
+Job 102: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf4_nexus_1_processed_reads.txt
+
+Submitted job 102 with external jobid 'Submitted batch job 2730276'.
+[Wed Apr  2 20:51:04 2025]
+Finished job 438.
+175 of 899 steps (19%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:51:04 2025]
+Job 411: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiif_nexus_2_processed_reads.txt
+
+Submitted job 411 with external jobid 'Submitted batch job 2730282'.
+[Wed Apr  2 20:51:44 2025]
+Finished job 297.
+176 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:51:44 2025]
+Job 243: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nc2a_40_nexus_1_processed_reads.txt
+
+Submitted job 243 with external jobid 'Submitted batch job 2730283'.
+[Wed Apr  2 20:51:54 2025]
+Finished job 354.
+177 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:51:54 2025]
+Job 75: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf2_nexus_1_processed_reads.txt
+
+Submitted job 75 with external jobid 'Submitted batch job 2730284'.
+[Wed Apr  2 20:56:34 2025]
+Finished job 156.
+178 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:56:34 2025]
+Job 327: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf4_nexus_2_processed_reads.txt
+
+Submitted job 327 with external jobid 'Submitted batch job 2730290'.
+[Wed Apr  2 20:57:14 2025]
+Finished job 213.
+179 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:57:14 2025]
+Job 159: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_3_processed_reads.txt
+
+Submitted job 159 with external jobid 'Submitted batch job 2730291'.
+[Wed Apr  2 20:58:54 2025]
+Finished job 102.
+180 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 20:58:54 2025]
+Job 18: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nelf_nexus_2_processed_reads.txt
+
+Submitted job 18 with external jobid 'Submitted batch job 2730295'.
+[Wed Apr  2 21:01:24 2025]
+Finished job 75.
+181 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:01:24 2025]
+Job 132: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf7_nexus_1_processed_reads.txt
+
+Submitted job 132 with external jobid 'Submitted batch job 2730301'.
+[Wed Apr  2 21:02:34 2025]
+Finished job 129.
+182 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:02:34 2025]
+Job 300: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf13_nexus_2_processed_reads.txt
+
+Submitted job 300 with external jobid 'Submitted batch job 2730303'.
+[Wed Apr  2 21:02:34 2025]
+Finished job 270.
+183 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:02:35 2025]
+Job 48: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf10_nexus_2_processed_reads.txt
+
+Submitted job 48 with external jobid 'Submitted batch job 2730304'.
+[Wed Apr  2 21:03:15 2025]
+Finished job 186.
+184 of 899 steps (20%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:03:15 2025]
+Job 216: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_rpb3_nexus_4_processed_reads.txt
+
+Submitted job 216 with external jobid 'Submitted batch job 2730305'.
+[Wed Apr  2 21:03:15 2025]
+Finished job 411.
+185 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:03:15 2025]
+Job 384: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tbp_k_nexus_1_processed_reads.txt
+
+Submitted job 384 with external jobid 'Submitted batch job 2730306'.
+[Wed Apr  2 21:05:55 2025]
+Finished job 45.
+186 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:05:55 2025]
+Job 357: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf7_nexus_2_processed_reads.txt
+
+Submitted job 357 with external jobid 'Submitted batch job 2730308'.
+[Wed Apr  2 21:05:55 2025]
+Finished job 243.
+187 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:05:55 2025]
+Job 21: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_rpb3_nexus_1_processed_reads.txt
+
+Submitted job 21 with external jobid 'Submitted batch job 2730309'.
+[Wed Apr  2 21:08:35 2025]
+Finished job 327.
+188 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:08:35 2025]
+Job 189: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiib_nexus_2_processed_reads.txt
+
+Submitted job 189 with external jobid 'Submitted batch job 2730316'.
+[Wed Apr  2 21:10:35 2025]
+Finished job 132.
+189 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:10:35 2025]
+Job 273: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf1_p1_nexus_2_processed_reads.txt
+
+Submitted job 273 with external jobid 'Submitted batch job 2730317'.
+[Wed Apr  2 21:11:45 2025]
+Finished job 18.
+190 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:11:45 2025]
+Job 105: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf4_nexus_2_processed_reads.txt
+
+Submitted job 105 with external jobid 'Submitted batch job 2730322'.
+[Wed Apr  2 21:11:45 2025]
+Finished job 384.
+191 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:11:45 2025]
+Job 78: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf2_nexus_2_processed_reads.txt
+
+Submitted job 78 with external jobid 'Submitted batch job 2730323'.
+[Wed Apr  2 21:12:25 2025]
+Finished job 300.
+192 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:12:25 2025]
+Job 414: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tfiif_nexus_3_processed_reads.txt
+
+Submitted job 414 with external jobid 'Submitted batch job 2730324'.
+[Wed Apr  2 21:12:25 2025]
+Finished job 21.
+193 of 899 steps (21%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:12:25 2025]
+Job 246: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nc2b_15_nexus_1_processed_reads.txt
+
+Submitted job 246 with external jobid 'Submitted batch job 2730325'.
+[Wed Apr  2 21:15:05 2025]
+Finished job 357.
+194 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:15:05 2025]
+Job 330: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf4_nexus_3_processed_reads.txt
+
+Submitted job 330 with external jobid 'Submitted batch job 2730330'.
+[Wed Apr  2 21:18:46 2025]
+Finished job 159.
+195 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:18:46 2025]
+Job 162: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_nexus_1_processed_reads.txt
+
+Submitted job 162 with external jobid 'Submitted batch job 2730334'.
+[Wed Apr  2 21:18:46 2025]
+Finished job 414.
+196 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:18:46 2025]
+Job 303: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf13_nexus_3_processed_reads.txt
+
+Submitted job 303 with external jobid 'Submitted batch job 2730335'.
+[Wed Apr  2 21:21:26 2025]
+Finished job 105.
+197 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:21:26 2025]
+Job 135: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf7_nexus_2_processed_reads.txt
+
+Submitted job 135 with external jobid 'Submitted batch job 2730337'.
+[Wed Apr  2 21:24:06 2025]
+Finished job 189.
+198 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:24:06 2025]
+Job 387: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tbp_k_nexus_3_processed_reads.txt
+
+Submitted job 387 with external jobid 'Submitted batch job 2730341'.
+[Wed Apr  2 21:24:26 2025]
+Finished job 246.
+199 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:24:26 2025]
+Job 219: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_taf1_nexus_spikein_1_processed_reads.txt
+
+Submitted job 219 with external jobid 'Submitted batch job 2730342'.
+[Wed Apr  2 21:24:46 2025]
+Finished job 273.
+200 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:24:46 2025]
+Job 51: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf11_nexus_1_processed_reads.txt
+
+Submitted job 51 with external jobid 'Submitted batch job 2730343'.
+[Wed Apr  2 21:26:26 2025]
+Finished job 48.
+201 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:26:26 2025]
+Job 360: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf7_nexus_3_processed_reads.txt
+
+Submitted job 360 with external jobid 'Submitted batch job 2730344'.
+[Wed Apr  2 21:26:26 2025]
+Finished job 216.
+202 of 899 steps (22%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:26:26 2025]
+Job 192: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiif_nexus_1_processed_reads.txt
+
+Submitted job 192 with external jobid 'Submitted batch job 2730345'.
+[Wed Apr  2 21:29:07 2025]
+Finished job 51.
+203 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:29:07 2025]
+Job 108: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf4_nexus_3_processed_reads.txt
+
+Submitted job 108 with external jobid 'Submitted batch job 2730346'.
+[Wed Apr  2 21:30:17 2025]
+Finished job 162.
+204 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:30:17 2025]
+Job 81: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf2_nexus_3_processed_reads.txt
+
+Submitted job 81 with external jobid 'Submitted batch job 2730348'.
+[Wed Apr  2 21:31:57 2025]
+Finished job 78.
+205 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:31:57 2025]
+Job 417: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_trf2_nexus_1_processed_reads.txt
+
+Submitted job 417 with external jobid 'Submitted batch job 2730349'.
+[Wed Apr  2 21:32:37 2025]
+Finished job 219.
+206 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:32:37 2025]
+Job 24: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_rpb3_nexus_2_processed_reads.txt
+
+Submitted job 24 with external jobid 'Submitted batch job 2730351'.
+[Wed Apr  2 21:33:17 2025]
+Finished job 192.
+207 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:33:17 2025]
+Job 249: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nelf_nexus_1_processed_reads.txt
+
+Submitted job 249 with external jobid 'Submitted batch job 2730352'.
+[Wed Apr  2 21:34:57 2025]
+Finished job 303.
+208 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:34:57 2025]
+Job 165: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_nexus_2_processed_reads.txt
+
+Submitted job 165 with external jobid 'Submitted batch job 2730355'.
+[Wed Apr  2 21:36:37 2025]
+Finished job 330.
+209 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:36:37 2025]
+Job 333: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf5_ap_nexus_1_processed_reads.txt
+
+Submitted job 333 with external jobid 'Submitted batch job 2730357'.
+[Wed Apr  2 21:36:37 2025]
+Finished job 135.
+210 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:36:37 2025]
+Job 306: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf2_nexus_1_processed_reads.txt
+
+Submitted job 306 with external jobid 'Submitted batch job 2730358'.
+[Wed Apr  2 21:38:17 2025]
+Finished job 387.
+211 of 899 steps (23%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:38:17 2025]
+Job 390: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tbp_nexus_spikein_1_processed_reads.txt
+
+Submitted job 390 with external jobid 'Submitted batch job 2730359'.
+[Wed Apr  2 21:40:57 2025]
+Finished job 81.
+212 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:40:57 2025]
+Job 222: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_taf2_nexus_spikein_1_processed_reads.txt
+
+Submitted job 222 with external jobid 'Submitted batch job 2730360'.
+[Wed Apr  2 21:40:58 2025]
+Finished job 417.
+213 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:40:58 2025]
+Job 54: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf11_nexus_2_processed_reads.txt
+
+Submitted job 54 with external jobid 'Submitted batch job 2730361'.
+[Wed Apr  2 21:44:38 2025]
+Finished job 306.
+214 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:44:38 2025]
+Job 363: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf8_nexus_1_processed_reads.txt
+
+Submitted job 363 with external jobid 'Submitted batch job 2730362'.
+[Wed Apr  2 21:47:08 2025]
+Finished job 108.
+215 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:47:08 2025]
+Job 195: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiif_nexus_2_processed_reads.txt
+
+Submitted job 195 with external jobid 'Submitted batch job 2730363'.
+[Wed Apr  2 21:47:28 2025]
+Finished job 360.
+216 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:47:28 2025]
+Job 447: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nc2b_15_nexus_2_processed_reads.txt
+
+Submitted job 447 with external jobid 'Submitted batch job 2730364'.
+[Wed Apr  2 21:47:28 2025]
+Finished job 333.
+217 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:47:28 2025]
+Job 111: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf5_ap_nexus_1_processed_reads.txt
+
+Submitted job 111 with external jobid 'Submitted batch job 2730365'.
+[Wed Apr  2 21:50:08 2025]
+Finished job 24.
+218 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:50:08 2025]
+Job 84: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf2_nexus_spikein_1_processed_reads.txt
+
+Submitted job 84 with external jobid 'Submitted batch job 2730366'.
+[Wed Apr  2 21:51:48 2025]
+Finished job 54.
+219 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:51:48 2025]
+Job 420: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_trf2_nexus_2_processed_reads.txt
+
+Submitted job 420 with external jobid 'Submitted batch job 2730367'.
+[Wed Apr  2 21:52:28 2025]
+Finished job 390.
+220 of 899 steps (24%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:52:28 2025]
+Job 27: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_nexus_1_processed_reads.txt
+
+Submitted job 27 with external jobid 'Submitted batch job 2730369'.
+[Wed Apr  2 21:53:08 2025]
+Finished job 222.
+221 of 899 steps (25%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:53:08 2025]
+Job 252: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nelf_nexus_2_processed_reads.txt
+
+Submitted job 252 with external jobid 'Submitted batch job 2730370'.
+[Wed Apr  2 21:54:49 2025]
+Finished job 363.
+222 of 899 steps (25%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:54:49 2025]
+Job 168: Aligning FASTQ to BAM
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tbp_k_nexus_1_processed_reads.txt
+
+Submitted job 168 with external jobid 'Submitted batch job 2730372'.
+[Wed Apr  2 21:56:29 2025]
+Finished job 195.
+223 of 899 steps (25%) done
+Select jobs to execute...
+
+[Wed Apr  2 21:56:29 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+
+Submitted job 1 with external jobid 'Submitted batch job 2730373'.
+[Wed Apr  2 21:56:39 2025]
+Error in rule processed_fastq_to_sorted_bam:
+    jobid: 1
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+    cluster_jobid: Submitted batch job 2730373
+
+Error executing rule processed_fastq_to_sorted_bam on cluster (jobid: 1, external: Submitted batch job 2730373, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.rfeboomb/snakejob.processed_fastq_to_sorted_bam.1.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Wed Apr  2 21:59:39 2025]
+Finished job 111.
+224 of 899 steps (25%) done
+[Wed Apr  2 21:59:39 2025]
+Finished job 420.
+225 of 899 steps (25%) done
+[Wed Apr  2 21:59:39 2025]
+Finished job 27.
+226 of 899 steps (25%) done
+[Wed Apr  2 22:00:09 2025]
+Finished job 249.
+227 of 899 steps (25%) done
+[Wed Apr  2 22:00:09 2025]
+Finished job 165.
+228 of 899 steps (25%) done
+[Wed Apr  2 22:00:39 2025]
+Finished job 84.
+229 of 899 steps (25%) done
+[Wed Apr  2 22:05:09 2025]
+Finished job 447.
+230 of 899 steps (26%) done
+[Wed Apr  2 22:10:40 2025]
+Finished job 168.
+231 of 899 steps (26%) done
+[Wed Apr  2 22:16:10 2025]
+Finished job 252.
+232 of 899 steps (26%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-02T134252.079171.snakemake.log

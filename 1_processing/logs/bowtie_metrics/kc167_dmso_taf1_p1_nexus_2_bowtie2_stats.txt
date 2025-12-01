@@ -1,0 +1,6 @@
+89491936 reads; of these:
+  89491936 (100.00%) were unpaired; of these:
+    9273418 (10.36%) aligned 0 times
+    65514102 (73.21%) aligned exactly 1 time
+    14704416 (16.43%) aligned >1 times
+89.64% overall alignment rate

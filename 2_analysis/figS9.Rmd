@@ -1,0 +1,248 @@
+---
+title: "Figure S9"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=F}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figs9/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2", "scales",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "rstatix",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
+lapply(packages, library, character.only = TRUE)
+
+#Lab sources
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE, message=FALSE}
+
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
+
+selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp_k", "taf10", "taf4", "taf12", "taf5", "taf9", "taf13", "taf11", "taf6", "taf8", "taf1", "taf2", "taf7", "taf3", "rpb3", "nelf")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+
+half_life_df <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")) 
+nrow(half_life_df)
+
+```
+
+## Figure S9A.
+
+```{r s9a, fig.height=3, fig.width=10}
+
+quantile = c("q1", "q5")
+bw_list <- c(bigwig_list_dmso, bigwig_list_tri)
+
+exo_df <- mclapply(names(bigwig_list_dmso), function(x){
+  bw <- bigwig_list_dmso[[x]]
+  mclapply(quantile, function(y){
+  quantile_gr <- narrow_tss[narrow_tss$fb_t_id %in% subset(half_life_df, quantile == y)$fb_t_id,]
+  df <- exo_metapeak(quantile_gr, bw, 150, 151,
+                     paste0(x," at ",y), 5)
+  df <- mutate(df, factor=sub("^[^_]+_", "", x),
+                   condition=gsub("_.*", "", x),
+                   quantile=paste0(y))
+  return(df)
+}, mc.cores = 20)
+  }, mc.cores = 20) %>%
+  do.call(c, .) %>%
+ bind_rows()
+
+
+filtered_df <- exo_df %>%
+  filter(factor %in% c("tfiib", "tbp_k", "taf4_", "taf6", "taf2", "nelf") & quantile %in% c("q1", "q5"))
+filtered_df <- filtered_df %>%
+  mutate(mod_name = paste0(quantile, strand))
+
+plot_df <- function(df) {
+  df$factor <- factor(df$factor, levels = c("tfiib", "tbp_k", "taf4", "taf6", "taf2", "rpb3", "nelf"))
+
+  ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
+    geom_area(position = "identity", alpha = 0.7, size = 0.3, show.legend = FALSE) +
+    scale_fill_manual(values = c("q1+" = "indianred3", "q1-" = "indianred3",
+                                 "q5+" = "#2C699B", "q5-" = "#2C699B")) +
+  geom_vline(xintercept = 0, linetype = "dotted", color = "black") +
+
+    facet_wrap(~factor, scales = "free_y", ncol = 6 ) +
+    theme_cowplot(font_size = 8) +
+    theme(
+      axis.text = element_text(size = 8),
+      axis.title = element_text(size = 8),
+      strip.text = element_text(size = 8),
+      plot.title = element_text(size = 8, hjust = 0.5)
+    ) +
+    xlab("Distance from TSS (bp)") +
+    ylab("Average RPM") +
+    ggtitle("TBP, TAF2, and RPB3 occupancy at Q1 and Q5 promoters")
+}
+
+plot <- plot_df(filtered_df)
+plot
+
+```
+
+## Figure S9B.
+
+```{r s9b, fig.height=3, fig.width=8}
+
+quantile <- c("q1", "q5")
+
+## 1. Build sig_df (your original code)
+sig_df <- mclapply(quantile, function(q) {
+  
+  gr <- narrow_tss[narrow_tss$fb_t_id %in%
+                     subset(half_life_df, quantile == q)$fb_t_id, ]
+  
+  mclapply(names(bigwig_list_dmso), function(y) {
+    bw <- bigwig_list_dmso[[y]]
+    sample_name <- sub("^[^_]+_", "", y)
+    
+    if (sample_name %in% c("tbp_k", "rpb3", "nelf")) {
+      sig <- nexus_regionSums(resize(gr, 61, "start"), bw)
+    } else {
+      sig <- nexus_regionSums(resize(gr, 101, "center"), bw)
+    }
+    
+    data.frame(
+      fb_t_id  = gr$fb_t_id,
+      signal   = sig,
+      sample   = sample_name,
+      quantile = q
+    )
+  }, mc.cores = 20) %>% 
+    bind_rows()
+  
+}, mc.cores = 20) %>% 
+  bind_rows()
+
+sig_df$sample <- factor(sig_df$sample, levels = selected_factors)
+
+## 1. Add column for log2-transformed signal
+sig_df <- sig_df %>%
+  mutate(log_signal = log2(signal + 1))
+
+## 2. Perform Wilcoxon tests per sample
+stat.test <- sig_df %>%
+  group_by(sample) %>%
+  wilcox_test(log_signal ~ quantile, paired = FALSE) %>%
+  adjust_pvalue(method = "holm") %>%
+  add_significance("p.adj")
+
+## 3. Determine bracket positions
+stat.test <- stat.test %>%
+  add_xy_position(x = "sample", group = "quantile", dodge = 0.8)
+
+
+## 4. Plot: grouped boxplot + manual p-values
+boxplot <- ggplot(sig_df,
+                  aes(x = sample,
+                      y = log2(signal + 1),
+                      fill = quantile)) +
+  geom_boxplot(notch = TRUE, alpha = 0.8, show.legend = FALSE,
+               position = position_dodge(width = 0.8)) +
+  
+  # p-value brackets (q1 vs q5 for each sample)
+  stat_pvalue_manual(
+    stat.test,
+    label = "p.adj.signif",   # or "p.signif" / "p.adj" / "p"
+    tip.length = 0.01,
+    step.increase = 0.05
+  ) +
+  
+  scale_fill_manual(values = c("q1" = "indianred3", "q5" = "#2C699B")) +
+  theme_cowplot() +
+  ylab("RPM (log2)") +
+  theme(
+    plot.title  = element_text(size = 15, face = "bold"),
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  ) +
+  scale_y_continuous(labels = number_format(accuracy = 1)) +
+  ggtitle("TFIID and Pol II occupancy at Q1 vs Q5 promoters (DMSO)")
+
+boxplot
+
+
+get_pvalue <- function(df, factor){
+  
+  w_test <- wilcox.test(subset(df, sample == factor & quantile == "q1")$signal, subset(df, sample == factor & quantile == "q5")$signal, 
+                        alternative = "two.sided", paired = F)
+}
+
+pvalue_df <- lapply(levels(factor(sig_df$sample)), function(x){
+  
+  pval <- get_pvalue(sig_df, x)$p.value
+  df <- data.frame(sample = x, pvalue = pval)
+  df
+  
+}) %>% 
+  bind_rows()
+
+pander(pvalue_df)
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```
+
+
+

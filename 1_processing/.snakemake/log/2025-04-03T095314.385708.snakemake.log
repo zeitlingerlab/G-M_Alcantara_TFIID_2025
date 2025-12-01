@@ -1,0 +1,43 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+processed_fastq_to_sorted_bam        2
+total                                3
+
+Select jobs to execute...
+
+[Thu Apr  3 09:53:16 2025]
+Job 3: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam
+
+Submitted job 3 with external jobid 'Submitted batch job 2730473'.
+
+[Thu Apr  3 09:53:16 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+
+Submitted job 1 with external jobid 'Submitted batch job 2730474'.
+[Thu Apr  3 09:53:26 2025]
+Error in rule processed_fastq_to_sorted_bam:
+    jobid: 3
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_2_processed_reads.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam
+    cluster_jobid: Submitted batch job 2730473
+
+Error executing rule processed_fastq_to_sorted_bam on cluster (jobid: 3, external: Submitted batch job 2730473, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.tn04jd19/snakejob.processed_fastq_to_sorted_bam.3.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 09:53:26 2025]
+Error in rule processed_fastq_to_sorted_bam:
+    jobid: 1
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+    cluster_jobid: Submitted batch job 2730474
+
+Error executing rule processed_fastq_to_sorted_bam on cluster (jobid: 1, external: Submitted batch job 2730474, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.tn04jd19/snakejob.processed_fastq_to_sorted_bam.1.sh). For error details see the cluster log and the log files of the involved rule(s).
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-03T095314.385708.snakemake.log

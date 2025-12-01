@@ -1,0 +1,119 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+bam_to_bw                          149
+bam_to_macs2                       149
+placeholder_transition             149
+processed_fastq_to_sorted_bam       70
+summarize_quality_metrics          149
+total                              667
+
+Select jobs to execute...
+
+[Thu Apr  3 09:12:09 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+
+Submitted job 1 with external jobid 'Submitted batch job 2730408'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 198: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_tfiif_nexus_3.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiif_nexus_3_processed_reads.txt
+
+Submitted job 198 with external jobid 'Submitted batch job 2730409'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 141: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf7_nexus_spikein_1.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf7_nexus_spikein_1_processed_reads.txt
+
+Submitted job 141 with external jobid 'Submitted batch job 2730410'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 309: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf2_nexus_2.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf2_nexus_2_processed_reads.txt
+
+Submitted job 309 with external jobid 'Submitted batch job 2730411'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 366: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_taf8_nexus_2.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf8_nexus_2_processed_reads.txt
+
+Submitted job 366 with external jobid 'Submitted batch job 2730412'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 57: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_taf11_nexus_3.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf11_nexus_3_processed_reads.txt
+
+Submitted job 57 with external jobid 'Submitted batch job 2730413'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 393: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_tbp_nexus_spikein_2.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_tbp_nexus_spikein_2_processed_reads.txt
+
+Submitted job 393 with external jobid 'Submitted batch job 2730414'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 225: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_drb_taf3_nexus_spikein_1.bam; Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_drb_taf3_nexus_spikein_1_processed_reads.txt
+
+Submitted job 225 with external jobid 'Submitted batch job 2730415'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 3: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam
+
+Submitted job 3 with external jobid 'Submitted batch job 2730416'.
+
+[Thu Apr  3 09:12:09 2025]
+Job 126: Aligning FASTQ to BAM
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf6_nexus_2_processed_reads.txt
+
+Submitted job 126 with external jobid 'Submitted batch job 2730417'.
+[Thu Apr  3 09:12:49 2025]
+Error in rule processed_fastq_to_sorted_bam:
+    jobid: 1
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_1_processed_reads.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam
+    cluster_jobid: Submitted batch job 2730408
+
+Error executing rule processed_fastq_to_sorted_bam on cluster (jobid: 1, external: Submitted batch job 2730408, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.ggpf5suc/snakejob.processed_fastq_to_sorted_bam.1.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 09:12:49 2025]
+Error in rule processed_fastq_to_sorted_bam:
+    jobid: 3
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_cage_2_processed_reads.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam
+    cluster_jobid: Submitted batch job 2730416
+
+Error executing rule processed_fastq_to_sorted_bam on cluster (jobid: 3, external: Submitted batch job 2730416, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.ggpf5suc/snakejob.processed_fastq_to_sorted_bam.3.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Thu Apr  3 09:20:20 2025]
+Finished job 309.
+1 of 667 steps (0.1%) done
+[Thu Apr  3 09:22:50 2025]
+Finished job 126.
+2 of 667 steps (0.3%) done
+[Thu Apr  3 09:25:20 2025]
+Finished job 198.
+3 of 667 steps (0.4%) done
+[Thu Apr  3 09:25:20 2025]
+Finished job 141.
+4 of 667 steps (1%) done
+[Thu Apr  3 09:25:50 2025]
+Finished job 225.
+5 of 667 steps (1%) done
+[Thu Apr  3 09:28:20 2025]
+Finished job 366.
+6 of 667 steps (1%) done
+[Thu Apr  3 09:28:50 2025]
+Finished job 393.
+7 of 667 steps (1%) done
+[Thu Apr  3 09:34:21 2025]
+Finished job 57.
+8 of 667 steps (1%) done
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-03T091206.307869.snakemake.log

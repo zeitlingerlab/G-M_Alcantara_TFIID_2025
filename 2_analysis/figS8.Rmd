@@ -1,0 +1,148 @@
+---
+title: "Figure S8"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, echo=FALSE, warning=F, message=F, include=F}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figs8/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2", "tidyr",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "plyranges",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace", "matrixStats", "zoo")
+lapply(packages, library, character.only = TRUE)
+
+#Lab sources
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE}
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
+selected_factors <- c("tbp_k", "nc2a", "nc2b", "mot1")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+
+```
+
+## Figure S8.
+
+```{r figs8, fig.height=5, fig.width=9, warning=F, message=F}
+
+sample_levels <- c("tbp_k", "nc2a", "nc2b", "mot1")
+
+motif_exo <- mclapply(names(motif_tss_list), function(x){
+  motif <- motif_tss_list[[x]]
+  mclapply(names(bigwig_list_dmso), function(y){
+  bw <- bigwig_list_dmso[[y]]
+  exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y,"at",x), 5)
+  
+  factor_name <- sub("^[^_]+_", "", y)
+  condition_name <- sub("_.*", "", y)
+  
+  exo_df <- dplyr::mutate(exo_df, factor=factor_name,
+                                  condition=condition_name,
+                                  motif=x)
+  return(exo_df)
+}, mc.cores = 10)
+  }, mc.cores = 10)
+  
+motif_exo_df <- do.call(c, motif_exo) %>% bind_rows()
+motif_exo_df <- mutate(motif_exo_df, mod_name=paste0(factor,strand))
+
+motif_exo_df$factor <- factor(
+  motif_exo_df$factor,
+  levels = c("tbp_k", "nc2a", "nc2b", "mot1")
+)
+motif_exo_df$motif <- factor(
+  motif_exo_df$motif,
+  levels = c("tata", "dpr", "tct", "hk")
+)
+
+plot_exo_metapeak <- function(df, title = "") {
+  ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
+    geom_area(position = "identity", alpha = 1) +
+    scale_fill_manual(values = c(
+      "tbp_k+"       = "#AC2936", "tbp_k-"       = "#AC2936",
+      "nc2a+" = "#7F7CBB", "nc2a-" = "#7F7CBB",
+      "nc2b+"        = "#3993D0", "nc2b-"        = "#3993D0",
+      "mot1+"        = "#55B2A7", "mot1-"        = "#55B2A7"
+    )) +
+    geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+    ggtitle(title) +
+    xlab("Distance from TSS (bp)") +
+    ylab("Average RPM") +
+    facet_grid(
+      factor ~ motif,
+      scales = "free_y") +
+    theme_cowplot()
+}
+
+metapeak_plot <- plot_exo_metapeak(motif_exo_df, title = "")
+print(metapeak_plot)
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```
+

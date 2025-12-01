@@ -1,0 +1,23 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+bam_to_bw                          152
+bam_to_macs2                       152
+placeholder_transition             152
+processed_fastq_to_sorted_bam      165
+raw_fastq_to_processed_fastq       165
+summarize_quality_metrics          152
+total                              939
+
+Select jobs to execute...
+
+[Fri Aug  1 11:09:14 2025]
+Job 269: Processing FASTQ
+Reason: Code has changed since last execution
+
+Terminating processes on user request, this might take some time.

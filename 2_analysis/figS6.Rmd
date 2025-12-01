@@ -1,0 +1,249 @@
+---
+title: "Figure S6"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=FALSE}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figs6/")
+knitr::opts_chunk$set(
+  fig.width = 20,   # ← very important
+  fig.height = 25,  # ← very important
+  dpi = 600,
+  out.width = "100%"
+)
+
+
+# Load libraries
+packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "future.apply",
+              "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
+lapply(packages, library, character.only = TRUE)
+
+# Load lab functions
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/caching.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, message=FALSE, warning=FALSE}
+
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso")
+bigwig_list_tri  <- load_bigwig_list(bw_df, "triptolide")
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+
+```
+
+## Figure S6.
+
+```{r fig s6a, fig.height=10, fig.width=9, warning=F, message=F}
+
+exo_dmso <- mclapply(names(motif_tss_list), function(x){
+  motif <- motif_tss_list[[x]]
+  mclapply(names(bigwig_list_dmso), function(y){
+  bw <- bigwig_list_dmso[[y]]
+  exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y,"at",x), 5)
+  
+  factor_name <- sub("^[^_]+_", "", y)
+  condition_name <- sub("_.*", "", y)
+  
+  exo_df <- dplyr::mutate(exo_df, factor=factor_name,
+                                  condition=condition_name,
+                                  motif=x)
+  return(exo_df)
+}, mc.cores = 10)
+  }, mc.cores = 10)
+  
+exo_dmso_df <- do.call(c, exo_dmso) %>% bind_rows()
+exo_dmso_df <- mutate(exo_dmso_df, mod_name=paste0(factor,strand))
+
+selected_factors <- rev(c(
+  "tbp_k",
+  "taf10", "taf12",
+  "taf4", "taf5",
+  "taf9", "taf13",
+  "taf11", "taf6", "taf8",
+  "taf2", "taf1",
+  "taf7", "taf3"
+))
+
+exo_dmso_df <- exo_dmso_df %>% filter(factor %in% selected_factors)
+
+factor_colors <- c(
+  "tbp_k"       = "#E12027",
+  "taf10"       = "#893348",
+  "taf12"       = "#AA3F70",
+  "taf4"    = "#7B317A",
+  "taf5"     = "#EE962B",
+  "taf9"        = "#EF833A",
+  "taf13"   = "#B65933",
+  "taf11"   = "#918163",
+  "taf6"        = "#93932C",
+  "taf8"        = "#FED977",
+  "taf2"        = "#207AAF",
+  "taf1" = "#40B6C4",
+  "taf7"        = "#9AD1A0",
+  "taf3"        = "#207AAF"
+)
+
+
+factor_colors_modname <- setNames(
+  rep(factor_colors, each = 2),
+  as.vector(rbind(
+    paste0(names(factor_colors), "+"),
+    paste0(names(factor_colors), "-")
+  ))
+)
+
+exo_dmso_df$factor <- factor(
+  exo_dmso_df$factor,
+  levels = selected_factors
+)
+exo_dmso_df$motif <- factor(
+  exo_dmso_df$motif,
+  levels = c("tata", "dpr", "tct", "hk")
+)
+
+plot_exo_metapeak <- function(df) {
+  ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
+    geom_area(position = "identity", show.legend = F, linewidth = 0) +
+    scale_fill_manual(values = factor_colors_modname, drop = FALSE) +
+    facet_grid(
+  rows = vars(factor),
+  cols = vars(motif),
+  scales = "free_y",
+  switch = "y"
+) +
+    scale_x_continuous(
+      breaks = seq(-150, 150, 75),
+      labels = seq(-150, 150, 75),
+      expand = expansion(mult = c(0.01, 0.01))
+    ) +
+    theme_cowplot(font_size = 7) +
+    theme(
+  panel.grid = element_blank(),
+  panel.background = element_blank(),
+  panel.spacing = unit(0.05, "lines"),
+  strip.text.y.left = element_text(size = 6, face = "bold"),
+  strip.text.x = element_text(size = 6, face = "bold"),
+  axis.text.x = element_text(size = 5, color = "black"),
+  axis.title.x = element_blank(),
+  axis.text.y = element_blank(),
+  axis.ticks.y = element_blank(),
+  axis.title.y = element_blank(),
+  plot.margin = margin(1, 1, 1, 1, "mm")
+) +
+    guides(x = guide_axis(check.overlap = TRUE))
+}
+
+dmso <- plot_exo_metapeak(exo_dmso_df)
+
+```
+
+```{r fig s6b, fig.height=10, fig.width=9, warning=F, message=F}
+
+exo_tri <- mclapply(names(motif_tss_list), function(x){
+  motif <- motif_tss_list[[x]]
+  mclapply(names(bigwig_list_tri), function(y){
+  bw <- bigwig_list_tri[[y]]
+  exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y,"at",x), 5)
+  
+  factor_name <- sub("^[^_]+_", "", y)
+  condition_name <- sub("_.*", "", y)
+  
+  exo_df <- dplyr::mutate(exo_df, factor=factor_name,
+                                  condition=condition_name,
+                                  motif=x)
+  return(exo_df)
+}, mc.cores = 10)
+  }, mc.cores = 10)
+  
+exo_tri_df <- do.call(c, exo_tri) %>% bind_rows()
+exo_tri_df <- mutate(exo_tri_df, mod_name=paste0(factor,strand))
+
+exo_tri_df <- exo_tri_df %>% filter(factor %in% selected_factors)
+
+exo_tri_df$factor <- factor(
+  exo_tri_df$factor,
+  levels = selected_factors
+)
+exo_tri_df$motif <- factor(
+  exo_tri_df$motif,
+  levels = c("tata", "dpr", "tct", "hk")
+)
+
+tri <- plot_exo_metapeak(exo_tri_df)
+```
+
+```{r s6 plot, fig.height=10, fig.width=10, warning=F, message=F}
+
+dmso_labeled <- ggdraw() +
+  draw_label("DMSO", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
+  draw_plot(dmso, x = 0, y = 0, width = 1, height = 0.95)
+
+tri_labeled <- ggdraw() +
+  draw_label("TRI", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
+  draw_plot(tri, x = 0, y = 0, width = 1, height = 0.95)
+
+figure_s6 <- plot_grid(
+  dmso_labeled, tri_labeled,
+  nrow = 1,
+  rel_widths = c(1,1),
+  align = "h"
+)
+
+figure_s6
+
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

@@ -1,0 +1,132 @@
+---
+title: "STAR_analysis_for_Sergio_Manuscript"
+author: "Simon Bourdareau"
+date: "2025-08-08"
+output: html_document
+---
+
+The goal of this markdown is to take the counts data returned by STAR and calculate the TPM based on transcript (not gene) length.
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+# Open the GTF file and make it suitable for filtering the STAR outputs
+GTF file is accessible at https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/genes/
+```{r}
+gtf <- read.table("/l/Zeitlinger/ZeitlingerLab/pipeline/data/supplemental_data/annotations/gtf/dm6/dm6.ensGene.gtf", sep = "\t")
+gtf <- gtf[ , c(-6, -8)]
+colnames(gtf) <- c("chr", "version", "feature", "start", "end", "strand", "id")
+gtf$id <- gsub(".*gene_id (FBgn\\d+).*", "\\1", gtf$id)
+
+
+gtf_transcripts <- gtf[gtf$feature == "transcript", ]
+
+# Calculating transcript length using only exon feature
+gtf_exons <- gtf[gtf$feature == "exon", ]
+gtf_exons$length <- gtf_exons$end - gtf_exons$start + 1 
+gene_lengths <- aggregate(length ~ id, data = gtf_exons, sum)
+```
+
+You should get something like this :
+       chr      version    feature   start     end strand          id
+1    chr3R ensGene.v101 transcript  567076 2532932      + FBgn0267431
+50   chr3R ensGene.v101 transcript  722370  722621      - FBgn0085804
+52   chr3R ensGene.v101 transcript 1031171 1031354      + FBgn0039987
+54   chr3R ensGene.v101 transcript 1366234 1366601      - FBgn0267798
+56   chr3R ensGene.v101 transcript 1865108 1866008      - FBgn0267797
+58   chr3R ensGene.v101 transcript 2156916 2157206      - FBgn0058182
+60   chr3R ensGene.v101 transcript 2554162 3263582      - FBgn0267430
+105  chr3R ensGene.v101 transcript 2744304 2744800      - FBgn0266747
+108  chr3R ensGene.v101 transcript 2744305 2744800      - FBgn0266747
+110  chr3R ensGene.v101 transcript 3322810 3354486      + FBgn0086917
+118  chr3R ensGene.v101 transcript 3461351 3587054      - FBgn0010247
+
+gene_lengths should look like this:
+             id length
+1   FBgn0000003    299
+2   FBgn0000008  18582
+3   FBgn0000014  18221
+4   FBgn0000015  40994
+5   FBgn0000017  72966
+6   FBgn0000018   1794
+7   FBgn0000022    917
+
+
+# Defining TPM calculations
+```{r}
+# Calculating TPM
+tpm <- function(counts, lengths) {
+  rate <- as.numeric(counts) / as.numeric(lengths)
+  rate * 1e6 / sum(rate, na.rm = TRUE) 
+}
+```
+
+
+# Loading the STAR outputs
+```{r}
+# setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing")
+
+kc167_dmso_totalRNA_1_table <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_totalRNA_1_1.bamReadsPerGene.out.tab")
+kc167_dmso_totalRNA_1_table <- kc167_dmso_totalRNA_1_table[c(-1:-4),]
+colnames(kc167_dmso_totalRNA_1_table) <- c("id", "unstrand_counts", "sense_counts", "reverse_counts")
+
+
+kc167_dmso_totalRNA_2_table <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_totalRNA_2_1.bamReadsPerGene.out.tab")
+kc167_dmso_totalRNA_2_table <- kc167_dmso_totalRNA_2_table[c(-1:-4),]
+colnames(kc167_dmso_totalRNA_2_table) <- c("id", "unstrand_counts", "sense_counts", "reverse_counts")
+
+
+
+```
+
+
+# Filtering stranded counts for STAR and calculate TPM
+```{r}
+
+final_table <- left_join(x = gene_lengths, y = kc167_dmso_totalRNA_1_table, by = "id")
+final_table <- left_join(x = final_table, y = kc167_dmso_totalRNA_2_table, by = "id")
+final_table <- final_table[, c(1, 2, 5, 8)]
+colnames(final_table) <- c("id", "length", "kc167_dmso_totalRNA_1", "kc167_dmso_totalRNA_2")
+
+final_table$kc167_dmso_totalRNA_1_tpm <- tpm(final_table$kc167_dmso_totalRNA_1, final_table$length)
+final_table$kc167_dmso_totalRNA_2_tpm <- tpm(final_table$kc167_dmso_totalRNA_2, final_table$length)
+
+saveRDS(final_table, "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/kc167_dmso_totalRNA_countsTable.RDS")
+```
+
+
+# Data are very reproducible
+```{r}
+plot(log2(final_table[final_table$kc167_dmso_totalRNA_1_tpm > 5, ]$kc167_dmso_totalRNA_1_tpm), log2(final_table[final_table$kc167_dmso_totalRNA_1_tpm > 5, ]$kc167_dmso_totalRNA_2_tpm))
+```
+
+
+
+
+
+# Adding the triptolide data eventually
+```{r}
+# kc167_trp_totalRNA_1_table <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_totalRNA_1_1.bamReadsPerGene.out.tab")
+# kc167_trp_totalRNA_1_table <- kc167_trp_totalRNA_1_table[c(-1:-4),]
+# colnames(kc167_trp_totalRNA_1_table) <- c("id", "unstrand_counts", "sense_counts", "reverse_counts")
+# 
+# 
+# kc167_trp_totalRNA_2_table <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_totalRNA_2_1.bamReadsPerGene.out.tab")
+# kc167_trp_totalRNA_2_table <- kc167_trp_totalRNA_2_table[c(-1:-4),]
+# colnames(kc167_trp_totalRNA_2_table) <- c("id", "unstrand_counts", "sense_counts", "reverse_counts")
+# 
+# 
+# final_table <- left_join(x = final_table, y = kc167_trp_totalRNA_1_table[, c("id", "reverse_counts")], by = "id")
+# final_table <- left_join(x = final_table, y = kc167_trp_totalRNA_2_table[, c("id", "reverse_counts")], by = "id")
+# colnames(final_table) <- c("id", "length", "kc167_dmso_totalRNA_1", "kc167_dmso_totalRNA_2", "kc167_dmso_totalRNA_1_tpm", "kc167_dmso_totalRNA_2_tpm", "kc167_trp_totalRNA_1", "kc167_trp_totalRNA_2")
+# 
+# final_table$kc167_trp_totalRNA_1_tpm <- tpm(final_table$kc167_trp_totalRNA_1, final_table$length)
+# final_table$kc167_trp_totalRNA_2_tpm <- tpm(final_table$kc167_trp_totalRNA_2, final_table$length)
+# 
+# saveRDS(final_table, "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/kc167_dmso_totalRNA_countsTable.RDS")
+```
+
+
+

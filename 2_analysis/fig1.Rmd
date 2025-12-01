@@ -1,0 +1,255 @@
+---
+title: "Figure 1"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=FALSE}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/fig1/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 300,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace", "extrafont")
+lapply(packages, library, character.only = TRUE)
+
+# Load lab functions
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/caching.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE}
+
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths_simon.csv")
+
+selected_factors <- c(
+  "tfiia", "tfiib", "tfiif", "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "taf9", "taf10", "taf11", "taf12", "taf13", "rpb3")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+```
+
+## Figure 1B.
+
+```{r fig 1b, fig.height=3, fig.width=4, warning=F, message=F}
+
+Trf2_tss <- tss[tss$gene_name == "Trf2"]
+
+Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp_k", "triptolide_taf2")]), function(x){
+  bw <- bigwig_list_tri[[x]]
+  new_df <- exo_metapeak(Trf2_tss, bw, 150, 151, x, smooth = 5)
+                      
+  factor_name <- sub("^[^_]+_", "", x)
+  condition_name <- sub("_.*", "", x)
+  
+  df <- dplyr::mutate(new_df,
+  
+  factor=factor_name,
+  condition=condition_name)
+  
+  df
+  
+  }, mc.cores = 10) %>%
+  dplyr::bind_rows()
+
+Trf2_plot <- ggplot(Trf2_exo_df, aes(tss_distance, reads, fill=strand)) + geom_col() +
+  scale_fill_manual(values = c("#4281C3", "#A81F24")) +
+   facet_wrap(~factor, scales = "free_y", ncol = 1) + theme_cowplot()
+
+Trf2_plot
+
+```
+
+## Figure 1C.
+
+```{r fig 1c, fig.height=5, fig.width=5, warning=F, message=F}
+
+narrow_tss$taf1_sig <- nexus_regionSums(resize(narrow_tss, 101, "center"),bigwig_list_dmso$dmso_taf1)
+narrow_tss <- narrow_tss[order(narrow_tss$taf1_sig, decreasing = TRUE)]
+
+exo_matrix_list <- mclapply(bigwig_list_dmso, function(bw) {
+  exo_metapeak_matrix(narrow_tss, bw, 500, 501)
+}, mc.cores = 40)
+
+normalize_exo_matrix <- function(matrix) {
+  pos <- matrix$pos
+  neg <- matrix$neg
+
+  pos_max <- quantile(pos, 0.95)
+  pos_min <- quantile(pos, 0.5)
+  neg_max <- quantile(neg, 0.95)
+  neg_min <- quantile(neg, 0.5)
+
+  pos <- ifelse(pos >= pos_max, pos_max, pos)
+  pos <- ifelse(pos <= pos_min, 0, pos)
+
+  neg <- ifelse(neg >= neg_max, neg_max, neg)
+  neg <- ifelse(neg <= neg_min, 0, neg)
+
+  list(pos = pos, neg = neg)
+}
+
+exo_matrix_norm_pergene <- lapply(exo_matrix_list, normalize_exo_matrix)
+names(exo_matrix_norm_pergene) <- sub("^dmso_", "", names(exo_matrix_norm_pergene))
+
+factors <- c(
+  "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "taf9", "taf10", "taf11", "taf12", "taf13")
+
+colors <- c("tbp_k" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+            "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
+            "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
+            "taf12" = "#AA3F70", "taf13" = "#B65933")
+
+heatmap_list <- mapply(function(fac, label, color) {
+  matrix <- exo_matrix_norm_pergene[[fac]]
+
+  png(tempfile(), width = 1, height = 1)  
+  p <- value_to_colors(matrix, color, color,
+                       saturation_adj = 2, brightness_adj = 0.98) %>%
+       plot_heatmap(label, "Distance to the TSS", "Genes", 501)
+  dev.off()                         
+
+  p
+}, fac = factors, label = factors, color = colors, SIMPLIFY = FALSE)
+
+```
+
+```{r fig 1cb, fig.height=20, fig.width=35, warning=F, message=F}
+
+heatmaps <- do.call(grid.arrange, c(heatmap_list, ncol = 7))
+heatmaps
+
+```
+
+## Figure 1D.
+
+```{r fig 1d, fig.height=10, fig.width=10,  warning=F, message=F}
+
+pic_sig_tri <- mclapply(names(bigwig_list_tri), function(x){
+  bw <- bigwig_list_tri[[x]]
+  df <- data.frame(fb_t_id = narrow_tss$fb_t_id, sig = nexus_regionSums(resize(narrow_tss, 101, "center" ), bw))
+  colnames(df)[2] <- gsub("triptolide_", "", x)
+  df
+}, mc.cores = 30) %>% reshape::merge_recurse()
+
+tfiid_norm_df_tri <- pic_sig_tri[c(1:19)]
+tfiid_norm_df_tri[,2:19] <- log2(tfiid_norm_df_tri[,2:19]+1)
+pic_cor_tri <- cor(tfiid_norm_df_tri[,2:19], method = "pearson") 
+pic_cor_tri
+
+tfiid_cor_tri <- cor(tfiid_norm_df_tri[,6:19], method = "pearson") 
+tfiid_cor_tri
+
+#Median
+round(median(pic_cor_tri), 2)
+round(min(pic_cor_tri), 2)
+round(median(tfiid_cor_tri), 2)
+round(min(tfiid_cor_tri), 2)
+
+tfiid_d_tri <- hclust(as.dist(1-pic_cor_tri), method="ward.D") # -> Cluster
+ord_tri <- tfiid_d_tri$order
+pic_cor_tri_ordered <- pic_cor_tri[ord_tri, ord_tri]
+
+get_lower_tri <- function(cormat){
+  cormat[upper.tri(cormat)] <- NA
+  return(cormat)
+}
+lower_tri <- get_lower_tri(pic_cor_tri_ordered)
+
+# 6. Melt and reorder factor levels
+tfiid_melt_tri <- reshape2::melt(lower_tri, na.rm = TRUE)
+tfiid_melt_tri$Var1 <- factor(tfiid_melt_tri$Var1, levels = rownames(pic_cor_tri_ordered))
+tfiid_melt_tri$Var2 <- factor(tfiid_melt_tri$Var2, levels = colnames(pic_cor_tri_ordered))
+
+# 7. Plot heatmap aligned to dendrogram
+tfiid_cor_plot_tri <- ggplot(data = tfiid_melt_tri, aes(Var2, Var1, fill = value)) +
+  geom_tile(color = "black") +
+  scale_fill_gradient(
+    low = "yellow",
+    high = "#C72A36",
+    name = "Correlation coefficient\n(Pearson)",
+    limits = range(tfiid_melt_tri$value, na.rm = TRUE)
+  ) +
+  theme_minimal() +
+  theme_cowplot() +
+  theme(
+    axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1, size = 12),
+    axis.text.y = element_text(size = 12)
+  ) +
+  coord_fixed() +
+  labs(x = "Others", y = "TFIID")
+
+tfiid_cor_plot_tri
+
+# Simple dendrogram
+plot(tfiid_d_tri, 
+     main = "Hierarchical Clustering (Triptolide)", 
+     xlab = "", 
+     sub = "", 
+     cex = 0.8)
+
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```
+

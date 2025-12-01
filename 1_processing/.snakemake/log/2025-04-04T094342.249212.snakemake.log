@@ -1,0 +1,2761 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+placeholder_transition         139
+summarize_quality_metrics      151
+total                          291
+
+Select jobs to execute...
+
+[Fri Apr  4 09:43:47 2025]
+Job 899: Summarizing quality metrics and performing database upload...
+Reason: Code has changed since last execution
+
+Submitted job 899 with external jobid 'Submitted batch job 2733997'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 727: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv
+
+Submitted job 727 with external jobid 'Submitted batch job 2733998'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 773: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv
+
+Submitted job 773 with external jobid 'Submitted batch job 2733999'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 901: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv
+
+Submitted job 901 with external jobid 'Submitted batch job 2734000'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 643: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv
+
+Submitted job 643 with external jobid 'Submitted batch job 2734001'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 771: Summarizing quality metrics and performing database upload...
+Reason: Code has changed since last execution
+
+Submitted job 771 with external jobid 'Submitted batch job 2734002'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 725: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv
+
+Submitted job 725 with external jobid 'Submitted batch job 2734003'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 629: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_2_metrics.tsv
+
+Submitted job 629 with external jobid 'Submitted batch job 2734004'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 615: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv
+
+Submitted job 615 with external jobid 'Submitted batch job 2734005'.
+
+[Fri Apr  4 09:43:47 2025]
+Job 857: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv
+
+Submitted job 857 with external jobid 'Submitted batch job 2734006'.
+[Fri Apr  4 09:45:27 2025]
+Finished job 899.
+1 of 291 steps (0.3%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:45:27 2025]
+Job 709: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv
+
+Submitted job 709 with external jobid 'Submitted batch job 2734010'.
+[Fri Apr  4 09:45:27 2025]
+Finished job 727.
+2 of 291 steps (1%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 773.
+3 of 291 steps (1%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 901.
+4 of 291 steps (1%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 643.
+5 of 291 steps (2%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 771.
+6 of 291 steps (2%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 725.
+7 of 291 steps (2%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 629.
+8 of 291 steps (3%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 615.
+9 of 291 steps (3%) done
+[Fri Apr  4 09:45:27 2025]
+Finished job 857.
+10 of 291 steps (3%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:45:27 2025]
+Job 658: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_2_positive.bw
+
+Submitted job 658 with external jobid 'Submitted batch job 2734011'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 868: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_spikein_2_positive.bw
+
+Submitted job 868 with external jobid 'Submitted batch job 2734012'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 724: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_spikein_2_positive.bw
+
+Submitted job 724 with external jobid 'Submitted batch job 2734013'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 711: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv
+
+Submitted job 711 with external jobid 'Submitted batch job 2734014'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 758: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf7_nexus_spikein_1_positive.bw
+
+Submitted job 758 with external jobid 'Submitted batch job 2734015'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 798: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_3_positive.bw
+
+Submitted job 798 with external jobid 'Submitted batch job 2734016'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 840: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_3_positive.bw
+
+Submitted job 840 with external jobid 'Submitted batch job 2734017'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 634: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_spikein_1_positive.bw
+
+Submitted job 634 with external jobid 'Submitted batch job 2734018'.
+
+[Fri Apr  4 09:45:27 2025]
+Job 764: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_cdk9_nexus_1_positive.bw
+
+Submitted job 764 with external jobid 'Submitted batch job 2734019'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:46:28 2025]
+Finished job 658.
+11 of 291 steps (4%) done
+
+[Fri Apr  4 09:46:28 2025]
+Job 657: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf2_nexus_2_touch.txt
+
+Submitted job 657 with external jobid 'Submitted batch job 2734020'.
+[Fri Apr  4 09:46:28 2025]
+Finished job 868.
+12 of 291 steps (4%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 724.
+13 of 291 steps (4%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 711.
+14 of 291 steps (5%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 758.
+15 of 291 steps (5%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 798.
+16 of 291 steps (5%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 840.
+17 of 291 steps (6%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 634.
+18 of 291 steps (6%) done
+[Fri Apr  4 09:46:28 2025]
+Finished job 764.
+19 of 291 steps (7%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:46:28 2025]
+Job 763: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_cdk9_nexus_1_touch.txt
+
+Submitted job 763 with external jobid 'Submitted batch job 2734021'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 723: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_nexus_spikein_2_touch.txt
+
+Submitted job 723 with external jobid 'Submitted batch job 2734022'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 867: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tbp_nexus_spikein_2_touch.txt
+
+Submitted job 867 with external jobid 'Submitted batch job 2734023'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 757: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_taf7_nexus_spikein_1_touch.txt
+
+Submitted job 757 with external jobid 'Submitted batch job 2734024'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 797: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf11_nexus_3_touch.txt
+
+Submitted job 797 with external jobid 'Submitted batch job 2734025'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 860: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_1_positive.bw
+
+Submitted job 860 with external jobid 'Submitted batch job 2734026'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 839: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf6_nexus_3_touch.txt
+
+Submitted job 839 with external jobid 'Submitted batch job 2734027'.
+
+[Fri Apr  4 09:46:28 2025]
+Job 633: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_p1_nexus_spikein_1_touch.txt
+
+Submitted job 633 with external jobid 'Submitted batch job 2734028'.
+Select jobs to execute...
+[Fri Apr  4 09:46:38 2025]
+Finished job 709.
+20 of 291 steps (7%) done
+
+[Fri Apr  4 09:46:38 2025]
+Job 760: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_tbp_nexus_spikein_1_positive.bw
+
+Submitted job 760 with external jobid 'Submitted batch job 2734029'.
+[Fri Apr  4 09:46:38 2025]
+Finished job 860.
+21 of 291 steps (7%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:46:38 2025]
+Job 859: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tbp_nexus_1_touch.txt
+
+Submitted job 859 with external jobid 'Submitted batch job 2734030'.
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:47:09 2025]
+Finished job 760.
+22 of 291 steps (8%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:47:09 2025]
+Job 759: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_tbp_nexus_spikein_1_touch.txt
+
+Submitted job 759 with external jobid 'Submitted batch job 2734031'.
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:48:09 2025]
+Finished job 657.
+23 of 291 steps (8%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:48:09 2025]
+Job 632: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_3_positive.bw
+
+Submitted job 632 with external jobid 'Submitted batch job 2734032'.
+[Fri Apr  4 09:48:09 2025]
+Finished job 763.
+24 of 291 steps (8%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 723.
+25 of 291 steps (9%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 867.
+26 of 291 steps (9%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 757.
+27 of 291 steps (9%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 797.
+28 of 291 steps (10%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 839.
+29 of 291 steps (10%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 633.
+30 of 291 steps (10%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 859.
+31 of 291 steps (11%) done
+[Fri Apr  4 09:48:09 2025]
+Finished job 759.
+32 of 291 steps (11%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:48:09 2025]
+Job 698: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_3_positive.bw
+
+Submitted job 698 with external jobid 'Submitted batch job 2734033'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 866: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_spikein_1_positive.bw
+
+Submitted job 866 with external jobid 'Submitted batch job 2734034'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 742: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_trf2_nexus_2_positive.bw
+
+Submitted job 742 with external jobid 'Submitted batch job 2734035'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 648: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf12_nexus_2_positive.bw
+
+Submitted job 648 with external jobid 'Submitted batch job 2734036'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 730: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiib_nexus_1_positive.bw
+
+Submitted job 730 with external jobid 'Submitted batch job 2734037'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 716: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_2_positive.bw
+
+Submitted job 716 with external jobid 'Submitted batch job 2734038'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 636: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf10_nexus_1_positive.bw
+
+Submitted job 636 with external jobid 'Submitted batch job 2734039'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 790: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf10_nexus_1_positive.bw
+
+Submitted job 790 with external jobid 'Submitted batch job 2734040'.
+
+[Fri Apr  4 09:48:09 2025]
+Job 776: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_3_positive.bw
+
+Submitted job 776 with external jobid 'Submitted batch job 2734041'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:49:10 2025]
+Finished job 632.
+33 of 291 steps (11%) done
+
+[Fri Apr  4 09:49:10 2025]
+Job 631: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_p1_nexus_3_touch.txt
+
+Submitted job 631 with external jobid 'Submitted batch job 2734045'.
+[Fri Apr  4 09:49:10 2025]
+Finished job 698.
+34 of 291 steps (12%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 866.
+35 of 291 steps (12%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 742.
+36 of 291 steps (12%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 648.
+37 of 291 steps (13%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 730.
+38 of 291 steps (13%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 716.
+39 of 291 steps (13%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 636.
+40 of 291 steps (14%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 790.
+41 of 291 steps (14%) done
+[Fri Apr  4 09:49:10 2025]
+Finished job 776.
+42 of 291 steps (14%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:49:10 2025]
+Job 635: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf10_nexus_1_touch.txt
+
+Submitted job 635 with external jobid 'Submitted batch job 2734046'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 789: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf10_nexus_1_touch.txt
+
+Submitted job 789 with external jobid 'Submitted batch job 2734047'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 775: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nelf_nexus_3_touch.txt
+
+Submitted job 775 with external jobid 'Submitted batch job 2734048'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 697: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf7_nexus_3_touch.txt
+
+Submitted job 697 with external jobid 'Submitted batch job 2734049'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 865: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tbp_nexus_spikein_1_touch.txt
+
+Submitted job 865 with external jobid 'Submitted batch job 2734050'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 715: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_nexus_2_touch.txt
+
+Submitted job 715 with external jobid 'Submitted batch job 2734051'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 741: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_trf2_nexus_2_touch.txt
+
+Submitted job 741 with external jobid 'Submitted batch job 2734052'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 647: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf12_nexus_2_touch.txt
+
+Submitted job 647 with external jobid 'Submitted batch job 2734053'.
+
+[Fri Apr  4 09:49:10 2025]
+Job 729: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiib_nexus_1_touch.txt
+
+Submitted job 729 with external jobid 'Submitted batch job 2734054'.
+Select jobs to execute...
+[Fri Apr  4 09:50:20 2025]
+Finished job 631.
+43 of 291 steps (15%) done
+
+[Fri Apr  4 09:50:20 2025]
+Job 692: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_3_positive.bw
+
+Submitted job 692 with external jobid 'Submitted batch job 2734059'.
+[Fri Apr  4 09:50:20 2025]
+Finished job 635.
+44 of 291 steps (15%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 789.
+45 of 291 steps (15%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 775.
+46 of 291 steps (16%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 697.
+47 of 291 steps (16%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 865.
+48 of 291 steps (16%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 715.
+49 of 291 steps (17%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 741.
+50 of 291 steps (17%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 647.
+51 of 291 steps (18%) done
+[Fri Apr  4 09:50:20 2025]
+Finished job 729.
+52 of 291 steps (18%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:50:20 2025]
+Job 682: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_2_positive.bw
+
+Submitted job 682 with external jobid 'Submitted batch job 2734060'.
+
+[Fri Apr  4 09:50:20 2025]
+Job 700: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_spikein_1_positive.bw
+
+Submitted job 700 with external jobid 'Submitted batch job 2734061'.
+
+[Fri Apr  4 09:50:20 2025]
+Job 750: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_4_positive.bw
+
+Submitted job 750 with external jobid 'Submitted batch job 2734062'.
+
+[Fri Apr  4 09:50:20 2025]
+Job 646: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf12_nexus_1_positive.bw
+
+Submitted job 646 with external jobid 'Submitted batch job 2734063'.
+
+[Fri Apr  4 09:50:21 2025]
+Job 816: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_1_positive.bw
+
+Submitted job 816 with external jobid 'Submitted batch job 2734064'.
+
+[Fri Apr  4 09:50:21 2025]
+Job 802: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf12_nexus_2_positive.bw
+
+Submitted job 802 with external jobid 'Submitted batch job 2734065'.
+
+[Fri Apr  4 09:50:21 2025]
+Job 786: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_p1_nexus_1_positive.bw
+
+Submitted job 786 with external jobid 'Submitted batch job 2734066'.
+
+[Fri Apr  4 09:50:21 2025]
+Job 830: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_2_positive.bw
+
+Submitted job 830 with external jobid 'Submitted batch job 2734067'.
+
+[Fri Apr  4 09:50:21 2025]
+Job 792: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf10_nexus_2_positive.bw
+
+Submitted job 792 with external jobid 'Submitted batch job 2734068'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:51:21 2025]
+Finished job 692.
+53 of 291 steps (18%) done
+
+[Fri Apr  4 09:51:21 2025]
+Job 691: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf6_nexus_3_touch.txt
+
+Submitted job 691 with external jobid 'Submitted batch job 2734070'.
+[Fri Apr  4 09:51:21 2025]
+Finished job 682.
+54 of 291 steps (19%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 700.
+55 of 291 steps (19%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 750.
+56 of 291 steps (19%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 646.
+57 of 291 steps (20%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 816.
+58 of 291 steps (20%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 802.
+59 of 291 steps (20%) done
+[Fri Apr  4 09:51:21 2025]
+Finished job 786.
+60 of 291 steps (21%) done
+[Fri Apr  4 09:51:22 2025]
+Finished job 830.
+61 of 291 steps (21%) done
+[Fri Apr  4 09:51:22 2025]
+Finished job 792.
+62 of 291 steps (21%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:51:22 2025]
+Job 801: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf12_nexus_2_touch.txt
+
+Submitted job 801 with external jobid 'Submitted batch job 2734071'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 749: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_rpb3_nexus_4_touch.txt
+
+Submitted job 749 with external jobid 'Submitted batch job 2734072'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 829: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf5_ap_nexus_2_touch.txt
+
+Submitted job 829 with external jobid 'Submitted batch job 2734073'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 791: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf10_nexus_2_touch.txt
+
+Submitted job 791 with external jobid 'Submitted batch job 2734074'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 681: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf5_ap_nexus_2_touch.txt
+
+Submitted job 681 with external jobid 'Submitted batch job 2734075'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 699: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf7_nexus_spikein_1_touch.txt
+
+Submitted job 699 with external jobid 'Submitted batch job 2734076'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 645: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf12_nexus_1_touch.txt
+
+Submitted job 645 with external jobid 'Submitted batch job 2734077'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 815: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf3_nexus_1_touch.txt
+
+Submitted job 815 with external jobid 'Submitted batch job 2734078'.
+
+[Fri Apr  4 09:51:22 2025]
+Job 785: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf1_p1_nexus_1_touch.txt
+
+Submitted job 785 with external jobid 'Submitted batch job 2734079'.
+Select jobs to execute...
+[Fri Apr  4 09:52:31 2025]
+Finished job 691.
+63 of 291 steps (22%) done
+
+[Fri Apr  4 09:52:31 2025]
+Job 756: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf3_nexus_spikein_1_positive.bw
+
+Submitted job 756 with external jobid 'Submitted batch job 2734080'.
+[Fri Apr  4 09:52:32 2025]
+Finished job 801.
+64 of 291 steps (22%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 749.
+65 of 291 steps (22%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 829.
+66 of 291 steps (23%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 791.
+67 of 291 steps (23%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 681.
+68 of 291 steps (23%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 699.
+69 of 291 steps (24%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 645.
+70 of 291 steps (24%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 815.
+71 of 291 steps (24%) done
+[Fri Apr  4 09:52:32 2025]
+Finished job 785.
+72 of 291 steps (25%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:52:32 2025]
+Job 754: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf2_nexus_spikein_1_positive.bw
+
+Submitted job 754 with external jobid 'Submitted batch job 2734081'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 852: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_3_positive.bw
+
+Submitted job 852 with external jobid 'Submitted batch job 2734082'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 684: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_3_positive.bw
+
+Submitted job 684 with external jobid 'Submitted batch job 2734083'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 740: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_trf2_nexus_1_positive.bw
+
+Submitted job 740 with external jobid 'Submitted batch job 2734084'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 908: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_tbp_nexus_1_touch.txt
+
+Submitted job 908 with external jobid 'Submitted batch job 2734085'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 672: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_spikein_1_positive.bw
+
+Submitted job 672 with external jobid 'Submitted batch job 2734086'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 788: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_p1_nexus_2_positive.bw
+
+Submitted job 788 with external jobid 'Submitted batch job 2734087'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 654: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_3_positive.bw
+
+Submitted job 654 with external jobid 'Submitted batch job 2734088'.
+
+[Fri Apr  4 09:52:32 2025]
+Job 696: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_2_positive.bw
+
+Submitted job 696 with external jobid 'Submitted batch job 2734089'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:53:33 2025]
+Finished job 756.
+73 of 291 steps (25%) done
+
+[Fri Apr  4 09:53:33 2025]
+Job 755: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_taf3_nexus_spikein_1_touch.txt
+
+Submitted job 755 with external jobid 'Submitted batch job 2734091'.
+[Fri Apr  4 09:53:33 2025]
+Finished job 754.
+74 of 291 steps (25%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 852.
+75 of 291 steps (26%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 684.
+76 of 291 steps (26%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 740.
+77 of 291 steps (26%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 908.
+78 of 291 steps (27%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 672.
+79 of 291 steps (27%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 788.
+80 of 291 steps (27%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 654.
+81 of 291 steps (28%) done
+[Fri Apr  4 09:53:33 2025]
+Finished job 696.
+82 of 291 steps (28%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:53:33 2025]
+Job 787: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf1_p1_nexus_2_touch.txt
+
+Submitted job 787 with external jobid 'Submitted batch job 2734092'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 653: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf13_nexus_3_touch.txt
+
+Submitted job 653 with external jobid 'Submitted batch job 2734093'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 695: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf7_nexus_2_touch.txt
+
+Submitted job 695 with external jobid 'Submitted batch job 2734094'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 753: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_taf2_nexus_spikein_1_touch.txt
+
+Submitted job 753 with external jobid 'Submitted batch job 2734095'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 851: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf8_nexus_3_touch.txt
+
+Submitted job 851 with external jobid 'Submitted batch job 2734096'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 683: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf5_ap_nexus_3_touch.txt
+
+Submitted job 683 with external jobid 'Submitted batch job 2734097'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 739: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_trf2_nexus_1_touch.txt
+
+Submitted job 739 with external jobid 'Submitted batch job 2734098'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 907: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_1_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_tbp_nexus_1_touch.txt
+
+Submitted job 907 with external jobid 'Submitted batch job 2734099'.
+
+[Fri Apr  4 09:53:33 2025]
+Job 671: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf3_nexus_spikein_1_touch.txt
+
+Submitted job 671 with external jobid 'Submitted batch job 2734100'.
+Select jobs to execute...
+[Fri Apr  4 09:54:43 2025]
+Finished job 755.
+83 of 291 steps (29%) done
+
+[Fri Apr  4 09:54:43 2025]
+Job 718: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_k_nexus_1_positive.bw
+
+Submitted job 718 with external jobid 'Submitted batch job 2734101'.
+[Fri Apr  4 09:54:43 2025]
+Finished job 787.
+84 of 291 steps (29%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 653.
+85 of 291 steps (29%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 695.
+86 of 291 steps (30%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 753.
+87 of 291 steps (30%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 851.
+88 of 291 steps (30%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 683.
+89 of 291 steps (31%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 739.
+90 of 291 steps (31%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 907.
+91 of 291 steps (31%) done
+[Fri Apr  4 09:54:43 2025]
+Finished job 671.
+92 of 291 steps (32%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:54:43 2025]
+Job 722: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_spikein_1_positive.bw
+
+Submitted job 722 with external jobid 'Submitted batch job 2734102'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 814: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_3_positive.bw
+
+Submitted job 814 with external jobid 'Submitted batch job 2734103'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 670: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_4_positive.bw
+
+Submitted job 670 with external jobid 'Submitted batch job 2734104'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 800: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf12_nexus_1_positive.bw
+
+Submitted job 800 with external jobid 'Submitted batch job 2734105'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 818: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_2_positive.bw
+
+Submitted job 818 with external jobid 'Submitted batch job 2734106'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 874: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiib_nexus_1_positive.bw
+
+Submitted job 874 with external jobid 'Submitted batch job 2734107'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 706: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_3_positive.bw
+
+Submitted job 706 with external jobid 'Submitted batch job 2734108'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 762: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_tbp_nexus_spikein_2_positive.bw
+
+Submitted job 762 with external jobid 'Submitted batch job 2734109'.
+
+[Fri Apr  4 09:54:43 2025]
+Job 820: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_3_positive.bw
+
+Submitted job 820 with external jobid 'Submitted batch job 2734110'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:55:44 2025]
+Finished job 718.
+93 of 291 steps (32%) done
+
+[Fri Apr  4 09:55:44 2025]
+Job 717: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_k_nexus_1_touch.txt
+
+Submitted job 717 with external jobid 'Submitted batch job 2734149'.
+[Fri Apr  4 09:55:44 2025]
+Finished job 722.
+94 of 291 steps (32%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 814.
+95 of 291 steps (33%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 670.
+96 of 291 steps (33%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 800.
+97 of 291 steps (33%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 818.
+98 of 291 steps (34%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 874.
+99 of 291 steps (34%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 706.
+100 of 291 steps (34%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 762.
+101 of 291 steps (35%) done
+[Fri Apr  4 09:55:44 2025]
+Finished job 820.
+102 of 291 steps (35%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:55:44 2025]
+Job 819: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf3_nexus_3_touch.txt
+
+Submitted job 819 with external jobid 'Submitted batch job 2734150'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 873: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiib_nexus_1_touch.txt
+
+Submitted job 873 with external jobid 'Submitted batch job 2734151'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 705: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf8_nexus_3_touch.txt
+
+Submitted job 705 with external jobid 'Submitted batch job 2734152'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 761: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_tbp_nexus_spikein_2_touch.txt
+
+Submitted job 761 with external jobid 'Submitted batch job 2734153'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 721: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_nexus_spikein_1_touch.txt
+
+Submitted job 721 with external jobid 'Submitted batch job 2734154'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 813: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf2_nexus_3_touch.txt
+
+Submitted job 813 with external jobid 'Submitted batch job 2734155'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 669: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf3_nexus_4_touch.txt
+
+Submitted job 669 with external jobid 'Submitted batch job 2734156'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 799: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf12_nexus_1_touch.txt
+
+Submitted job 799 with external jobid 'Submitted batch job 2734157'.
+
+[Fri Apr  4 09:55:44 2025]
+Job 817: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf3_nexus_2_touch.txt
+
+Submitted job 817 with external jobid 'Submitted batch job 2734158'.
+Select jobs to execute...
+[Fri Apr  4 10:33:56 2025]
+Finished job 717.
+103 of 291 steps (35%) done
+
+[Fri Apr  4 10:33:56 2025]
+Job 662: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_spikein_1_positive.bw
+
+Submitted job 662 with external jobid 'Submitted batch job 2734256'.
+[Fri Apr  4 10:34:36 2025]
+Finished job 819.
+104 of 291 steps (36%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:34:36 2025]
+Job 626: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_nexus_2_positive.bw
+
+Submitted job 626 with external jobid 'Submitted batch job 2734261'.
+[Fri Apr  4 10:34:37 2025]
+Finished job 873.
+105 of 291 steps (36%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:34:37 2025]
+Job 896: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_59_nexus_1_touch.txt
+
+Submitted job 896 with external jobid 'Submitted batch job 2734262'.
+[Fri Apr  4 10:35:17 2025]
+Finished job 705.
+106 of 291 steps (36%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:35:17 2025]
+Job 856: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_2_positive.bw
+
+Submitted job 856 with external jobid 'Submitted batch job 2734264'.
+[Fri Apr  4 10:35:17 2025]
+Finished job 761.
+107 of 291 steps (37%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:35:17 2025]
+Job 638: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf10_nexus_2_positive.bw
+
+Submitted job 638 with external jobid 'Submitted batch job 2734265'.
+[Fri Apr  4 10:35:57 2025]
+Finished job 721.
+108 of 291 steps (37%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:35:57 2025]
+Job 826: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_3_positive.bw
+
+Submitted job 826 with external jobid 'Submitted batch job 2734266'.
+[Fri Apr  4 10:35:57 2025]
+Finished job 813.
+109 of 291 steps (37%) done
+[Fri Apr  4 10:35:57 2025]
+Finished job 669.
+110 of 291 steps (38%) done
+[Fri Apr  4 10:35:57 2025]
+Finished job 662.
+111 of 291 steps (38%) done
+[Fri Apr  4 10:35:57 2025]
+Finished job 626.
+112 of 291 steps (38%) done
+[Fri Apr  4 10:35:57 2025]
+Finished job 896.
+113 of 291 steps (39%) done
+[Fri Apr  4 10:35:57 2025]
+Finished job 856.
+114 of 291 steps (39%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:35:57 2025]
+Job 642: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_2_positive.bw
+
+Submitted job 642 with external jobid 'Submitted batch job 2734267'.
+
+[Fri Apr  4 10:35:57 2025]
+Job 661: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf2_nexus_spikein_1_touch.txt
+
+Submitted job 661 with external jobid 'Submitted batch job 2734268'.
+
+[Fri Apr  4 10:35:57 2025]
+Job 855: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf9_nexus_2_touch.txt
+
+Submitted job 855 with external jobid 'Submitted batch job 2734269'.
+
+[Fri Apr  4 10:35:57 2025]
+Job 625: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_nexus_2_touch.txt
+
+Submitted job 625 with external jobid 'Submitted batch job 2734270'.
+
+[Fri Apr  4 10:35:57 2025]
+Job 895: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_59_nexus_1_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_59_nexus_1_touch.txt
+
+Submitted job 895 with external jobid 'Submitted batch job 2734271'.
+
+[Fri Apr  4 10:35:57 2025]
+Job 846: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_3_positive.bw
+
+Submitted job 846 with external jobid 'Submitted batch job 2734272'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:36:28 2025]
+Finished job 826.
+115 of 291 steps (40%) done
+
+[Fri Apr  4 10:36:28 2025]
+Job 825: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf4_nexus_3_touch.txt
+
+Submitted job 825 with external jobid 'Submitted batch job 2734273'.
+[Fri Apr  4 10:36:28 2025]
+Finished job 642.
+116 of 291 steps (40%) done
+[Fri Apr  4 10:36:28 2025]
+Finished job 846.
+117 of 291 steps (40%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:36:28 2025]
+Job 845: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf7_nexus_3_touch.txt
+
+Submitted job 845 with external jobid 'Submitted batch job 2734274'.
+
+[Fri Apr  4 10:36:28 2025]
+Job 641: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf11_nexus_2_touch.txt
+
+Submitted job 641 with external jobid 'Submitted batch job 2734275'.
+Select jobs to execute...
+[Fri Apr  4 10:36:38 2025]
+Finished job 799.
+118 of 291 steps (41%) done
+
+[Fri Apr  4 10:36:38 2025]
+Job 678: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_3_positive.bw
+
+Submitted job 678 with external jobid 'Submitted batch job 2734276'.
+[Fri Apr  4 10:36:38 2025]
+Finished job 817.
+119 of 291 steps (41%) done
+[Fri Apr  4 10:36:38 2025]
+Finished job 638.
+120 of 291 steps (41%) done
+[Fri Apr  4 10:36:38 2025]
+Finished job 661.
+121 of 291 steps (42%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:36:38 2025]
+Job 622: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_rpb3_nexus_2_positive.bw
+
+Submitted job 622 with external jobid 'Submitted batch job 2734277'.
+
+[Fri Apr  4 10:36:38 2025]
+Job 637: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf10_nexus_2_touch.txt
+
+Submitted job 637 with external jobid 'Submitted batch job 2734278'.
+
+[Fri Apr  4 10:36:38 2025]
+Job 808: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_3_positive.bw
+
+Submitted job 808 with external jobid 'Submitted batch job 2734279'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:37:09 2025]
+Finished job 678.
+122 of 291 steps (42%) done
+
+[Fri Apr  4 10:37:09 2025]
+Job 677: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf4_nexus_3_touch.txt
+
+Submitted job 677 with external jobid 'Submitted batch job 2734284'.
+[Fri Apr  4 10:37:09 2025]
+Finished job 622.
+123 of 291 steps (42%) done
+[Fri Apr  4 10:37:09 2025]
+Finished job 808.
+124 of 291 steps (43%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:37:09 2025]
+Job 807: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf13_nexus_3_touch.txt
+
+Submitted job 807 with external jobid 'Submitted batch job 2734285'.
+
+[Fri Apr  4 10:37:09 2025]
+Job 621: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_rpb3_nexus_2_touch.txt
+
+Submitted job 621 with external jobid 'Submitted batch job 2734286'.
+Select jobs to execute...
+[Fri Apr  4 10:37:19 2025]
+Finished job 855.
+125 of 291 steps (43%) done
+
+[Fri Apr  4 10:37:19 2025]
+Job 796: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_2_positive.bw
+
+Submitted job 796 with external jobid 'Submitted batch job 2734287'.
+[Fri Apr  4 10:37:19 2025]
+Finished job 625.
+126 of 291 steps (43%) done
+[Fri Apr  4 10:37:19 2025]
+Finished job 895.
+127 of 291 steps (44%) done
+[Fri Apr  4 10:37:19 2025]
+Finished job 825.
+128 of 291 steps (44%) done
+[Fri Apr  4 10:37:19 2025]
+Finished job 845.
+129 of 291 steps (44%) done
+[Fri Apr  4 10:37:19 2025]
+Finished job 641.
+130 of 291 steps (45%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:37:19 2025]
+Job 850: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_2_positive.bw
+
+Submitted job 850 with external jobid 'Submitted batch job 2734288'.
+
+[Fri Apr  4 10:37:19 2025]
+Job 744: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_1_positive.bw
+
+Submitted job 744 with external jobid 'Submitted batch job 2734289'.
+
+[Fri Apr  4 10:37:19 2025]
+Job 732: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiib_nexus_2_positive.bw
+
+Submitted job 732 with external jobid 'Submitted batch job 2734290'.
+
+[Fri Apr  4 10:37:19 2025]
+Job 824: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_2_positive.bw
+
+Submitted job 824 with external jobid 'Submitted batch job 2734291'.
+
+[Fri Apr  4 10:37:19 2025]
+Job 752: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf1_nexus_spikein_1_positive.bw
+
+Submitted job 752 with external jobid 'Submitted batch job 2734292'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:37:50 2025]
+Finished job 796.
+131 of 291 steps (45%) done
+
+[Fri Apr  4 10:37:50 2025]
+Job 795: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf11_nexus_2_touch.txt
+
+Submitted job 795 with external jobid 'Submitted batch job 2734293'.
+[Fri Apr  4 10:37:50 2025]
+Finished job 850.
+132 of 291 steps (45%) done
+[Fri Apr  4 10:37:50 2025]
+Finished job 744.
+133 of 291 steps (46%) done
+[Fri Apr  4 10:37:50 2025]
+Finished job 732.
+134 of 291 steps (46%) done
+[Fri Apr  4 10:37:50 2025]
+Finished job 824.
+135 of 291 steps (46%) done
+[Fri Apr  4 10:37:50 2025]
+Finished job 752.
+136 of 291 steps (47%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:37:50 2025]
+Job 731: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiib_nexus_2_touch.txt
+
+Submitted job 731 with external jobid 'Submitted batch job 2734294'.
+
+[Fri Apr  4 10:37:50 2025]
+Job 751: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_taf1_nexus_spikein_1_touch.txt
+
+Submitted job 751 with external jobid 'Submitted batch job 2734295'.
+
+[Fri Apr  4 10:37:50 2025]
+Job 823: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf4_nexus_2_touch.txt
+
+Submitted job 823 with external jobid 'Submitted batch job 2734296'.
+
+[Fri Apr  4 10:37:50 2025]
+Job 849: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf8_nexus_2_touch.txt
+
+Submitted job 849 with external jobid 'Submitted batch job 2734297'.
+
+[Fri Apr  4 10:37:50 2025]
+Job 743: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_rpb3_nexus_1_touch.txt
+
+Submitted job 743 with external jobid 'Submitted batch job 2734298'.
+Select jobs to execute...
+[Fri Apr  4 10:38:00 2025]
+Finished job 637.
+137 of 291 steps (47%) done
+
+[Fri Apr  4 10:38:00 2025]
+Job 708: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_1_positive.bw
+
+Submitted job 708 with external jobid 'Submitted batch job 2734299'.
+[Fri Apr  4 10:38:00 2025]
+Finished job 807.
+138 of 291 steps (47%) done
+[Fri Apr  4 10:38:00 2025]
+Finished job 621.
+139 of 291 steps (48%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:38:00 2025]
+Job 872: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiia_nexus_2_positive.bw
+
+Submitted job 872 with external jobid 'Submitted batch job 2734300'.
+
+[Fri Apr  4 10:38:00 2025]
+Job 780: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_rpb3_nexus_2_positive.bw
+
+Submitted job 780 with external jobid 'Submitted batch job 2734301'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:38:31 2025]
+Finished job 708.
+140 of 291 steps (48%) done
+
+[Fri Apr  4 10:38:31 2025]
+Job 707: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_1_touch.txt
+
+Submitted job 707 with external jobid 'Submitted batch job 2734302'.
+[Fri Apr  4 10:38:31 2025]
+Finished job 872.
+141 of 291 steps (48%) done
+[Fri Apr  4 10:38:31 2025]
+Finished job 780.
+142 of 291 steps (49%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:38:31 2025]
+Job 779: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_rpb3_nexus_2_touch.txt
+
+Submitted job 779 with external jobid 'Submitted batch job 2734303'.
+
+[Fri Apr  4 10:38:31 2025]
+Job 871: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiia_nexus_2_touch.txt
+
+Submitted job 871 with external jobid 'Submitted batch job 2734304'.
+Select jobs to execute...
+[Fri Apr  4 10:38:41 2025]
+Finished job 677.
+143 of 291 steps (49%) done
+
+[Fri Apr  4 10:38:41 2025]
+Job 660: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_3_positive.bw
+
+Submitted job 660 with external jobid 'Submitted batch job 2734305'.
+[Fri Apr  4 10:38:41 2025]
+Finished job 795.
+144 of 291 steps (49%) done
+[Fri Apr  4 10:38:41 2025]
+Finished job 731.
+145 of 291 steps (50%) done
+[Fri Apr  4 10:38:41 2025]
+Finished job 751.
+146 of 291 steps (50%) done
+[Fri Apr  4 10:38:41 2025]
+Finished job 823.
+147 of 291 steps (51%) done
+[Fri Apr  4 10:38:41 2025]
+Finished job 849.
+148 of 291 steps (51%) done
+[Fri Apr  4 10:38:41 2025]
+Finished job 743.
+149 of 291 steps (51%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:38:41 2025]
+Job 714: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_1_positive.bw
+
+Submitted job 714 with external jobid 'Submitted batch job 2734306'.
+
+[Fri Apr  4 10:38:41 2025]
+Job 628: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_1_positive.bw
+
+Submitted job 628 with external jobid 'Submitted batch job 2734307'.
+
+[Fri Apr  4 10:38:41 2025]
+Job 748: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_3_positive.bw
+
+Submitted job 748 with external jobid 'Submitted batch job 2734308'.
+
+[Fri Apr  4 10:38:41 2025]
+Job 656: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_1_positive.bw
+
+Submitted job 656 with external jobid 'Submitted batch job 2734309'.
+
+[Fri Apr  4 10:38:41 2025]
+Job 766: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_mot1_60_nexus_1_positive.bw
+
+Submitted job 766 with external jobid 'Submitted batch job 2734310'.
+
+[Fri Apr  4 10:38:41 2025]
+Job 832: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_3_positive.bw
+
+Submitted job 832 with external jobid 'Submitted batch job 2734311'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:39:12 2025]
+Finished job 660.
+150 of 291 steps (52%) done
+
+[Fri Apr  4 10:39:12 2025]
+Job 659: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf2_nexus_3_touch.txt
+
+Submitted job 659 with external jobid 'Submitted batch job 2734312'.
+[Fri Apr  4 10:39:12 2025]
+Finished job 714.
+151 of 291 steps (52%) done
+[Fri Apr  4 10:39:12 2025]
+Finished job 628.
+152 of 291 steps (52%) done
+[Fri Apr  4 10:39:12 2025]
+Finished job 748.
+153 of 291 steps (53%) done
+[Fri Apr  4 10:39:12 2025]
+Finished job 656.
+154 of 291 steps (53%) done
+[Fri Apr  4 10:39:12 2025]
+Finished job 766.
+155 of 291 steps (53%) done
+[Fri Apr  4 10:39:12 2025]
+Finished job 832.
+156 of 291 steps (54%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:39:12 2025]
+Job 747: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_rpb3_nexus_3_touch.txt
+
+Submitted job 747 with external jobid 'Submitted batch job 2734313'.
+
+[Fri Apr  4 10:39:12 2025]
+Job 765: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_mot1_60_nexus_1_touch.txt
+
+Submitted job 765 with external jobid 'Submitted batch job 2734314'.
+
+[Fri Apr  4 10:39:12 2025]
+Job 655: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf2_nexus_1_touch.txt
+
+Submitted job 655 with external jobid 'Submitted batch job 2734315'.
+
+[Fri Apr  4 10:39:12 2025]
+Job 831: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf5_ap_nexus_3_touch.txt
+
+Submitted job 831 with external jobid 'Submitted batch job 2734316'.
+
+[Fri Apr  4 10:39:12 2025]
+Job 713: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_nexus_1_touch.txt
+
+Submitted job 713 with external jobid 'Submitted batch job 2734317'.
+
+[Fri Apr  4 10:39:12 2025]
+Job 627: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_p1_nexus_1_touch.txt
+
+Submitted job 627 with external jobid 'Submitted batch job 2734318'.
+Select jobs to execute...
+[Fri Apr  4 10:39:22 2025]
+Finished job 779.
+157 of 291 steps (54%) done
+
+[Fri Apr  4 10:39:22 2025]
+Job 904: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2b_15_nexus_2_touch.txt
+
+Submitted job 904 with external jobid 'Submitted batch job 2734319'.
+[Fri Apr  4 10:39:22 2025]
+Finished job 871.
+158 of 291 steps (54%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:39:22 2025]
+Job 810: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_1_positive.bw
+
+Submitted job 810 with external jobid 'Submitted batch job 2734320'.
+[Fri Apr  4 10:39:32 2025]
+Finished job 707.
+159 of 291 steps (55%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:39:32 2025]
+Job 906: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2a_40_nexus_1_positive.bw
+
+Submitted job 906 with external jobid 'Submitted batch job 2734321'.
+[Fri Apr  4 10:39:32 2025]
+Finished job 904.
+160 of 291 steps (55%) done
+[Fri Apr  4 10:39:32 2025]
+Finished job 810.
+161 of 291 steps (55%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:39:32 2025]
+Job 903: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2b_15_nexus_2_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2b_15_nexus_2_touch.txt
+
+Submitted job 903 with external jobid 'Submitted batch job 2734322'.
+
+[Fri Apr  4 10:39:32 2025]
+Job 809: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf2_nexus_1_touch.txt
+
+Submitted job 809 with external jobid 'Submitted batch job 2734323'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:40:03 2025]
+Finished job 906.
+162 of 291 steps (56%) done
+
+[Fri Apr  4 10:40:03 2025]
+Job 905: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2a_40_nexus_1_touch.txt
+
+Submitted job 905 with external jobid 'Submitted batch job 2734324'.
+[Fri Apr  4 10:40:03 2025]
+Finished job 659.
+163 of 291 steps (56%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 747.
+164 of 291 steps (56%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 765.
+165 of 291 steps (57%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 655.
+166 of 291 steps (57%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 831.
+167 of 291 steps (57%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 713.
+168 of 291 steps (58%) done
+[Fri Apr  4 10:40:03 2025]
+Finished job 627.
+169 of 291 steps (58%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:40:03 2025]
+Job 666: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_2_positive.bw
+
+Submitted job 666 with external jobid 'Submitted batch job 2734325'.
+
+[Fri Apr  4 10:40:03 2025]
+Job 812: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_2_positive.bw
+
+Submitted job 812 with external jobid 'Submitted batch job 2734326'.
+
+[Fri Apr  4 10:40:03 2025]
+Job 614: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nc2b_15_nexus_1_touch.txt
+
+Submitted job 614 with external jobid 'Submitted batch job 2734327'.
+
+[Fri Apr  4 10:40:04 2025]
+Job 784: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_nexus_2_positive.bw
+
+Submitted job 784 with external jobid 'Submitted batch job 2734328'.
+
+[Fri Apr  4 10:40:04 2025]
+Job 876: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiib_nexus_2_positive.bw
+
+Submitted job 876 with external jobid 'Submitted batch job 2734329'.
+
+[Fri Apr  4 10:40:04 2025]
+Job 694: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_1_positive.bw
+
+Submitted job 694 with external jobid 'Submitted batch job 2734330'.
+
+[Fri Apr  4 10:40:04 2025]
+Job 864: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_k_nexus_3_positive.bw
+
+Submitted job 864 with external jobid 'Submitted batch job 2734331'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:40:34 2025]
+Finished job 666.
+170 of 291 steps (58%) done
+
+[Fri Apr  4 10:40:34 2025]
+Job 665: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf3_nexus_2_touch.txt
+
+Submitted job 665 with external jobid 'Submitted batch job 2734332'.
+[Fri Apr  4 10:40:34 2025]
+Finished job 812.
+171 of 291 steps (59%) done
+[Fri Apr  4 10:40:34 2025]
+Finished job 614.
+172 of 291 steps (59%) done
+[Fri Apr  4 10:40:34 2025]
+Finished job 784.
+173 of 291 steps (59%) done
+[Fri Apr  4 10:40:34 2025]
+Finished job 876.
+174 of 291 steps (60%) done
+[Fri Apr  4 10:40:34 2025]
+Finished job 694.
+175 of 291 steps (60%) done
+[Fri Apr  4 10:40:34 2025]
+Finished job 864.
+176 of 291 steps (60%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:40:34 2025]
+Job 875: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiib_nexus_2_touch.txt
+
+Submitted job 875 with external jobid 'Submitted batch job 2734333'.
+
+[Fri Apr  4 10:40:35 2025]
+Job 693: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf7_nexus_1_touch.txt
+
+Submitted job 693 with external jobid 'Submitted batch job 2734334'.
+
+[Fri Apr  4 10:40:35 2025]
+Job 863: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tbp_k_nexus_3_touch.txt
+
+Submitted job 863 with external jobid 'Submitted batch job 2734335'.
+
+[Fri Apr  4 10:40:35 2025]
+Job 811: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf2_nexus_2_touch.txt
+
+Submitted job 811 with external jobid 'Submitted batch job 2734336'.
+
+[Fri Apr  4 10:40:35 2025]
+Job 613: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nc2b_15_nexus_1_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nc2b_15_nexus_1_touch.txt; Code has changed since last execution
+
+Submitted job 613 with external jobid 'Submitted batch job 2734337'.
+
+[Fri Apr  4 10:40:35 2025]
+Job 783: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf1_nexus_2_touch.txt
+
+Submitted job 783 with external jobid 'Submitted batch job 2734338'.
+Select jobs to execute...
+[Fri Apr  4 10:40:44 2025]
+Finished job 903.
+177 of 291 steps (61%) done
+
+[Fri Apr  4 10:40:44 2025]
+Job 746: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_2_positive.bw
+
+Submitted job 746 with external jobid 'Submitted batch job 2734339'.
+[Fri Apr  4 10:40:44 2025]
+Finished job 809.
+178 of 291 steps (61%) done
+[Fri Apr  4 10:40:44 2025]
+Finished job 905.
+179 of 291 steps (62%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:40:44 2025]
+Job 870: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiia_nexus_1_positive.bw
+
+Submitted job 870 with external jobid 'Submitted batch job 2734340'.
+
+[Fri Apr  4 10:40:45 2025]
+Job 668: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_3_positive.bw
+
+Submitted job 668 with external jobid 'Submitted batch job 2734341'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:41:15 2025]
+Finished job 746.
+180 of 291 steps (62%) done
+
+[Fri Apr  4 10:41:15 2025]
+Job 745: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_drb_rpb3_nexus_2_touch.txt
+
+Submitted job 745 with external jobid 'Submitted batch job 2734343'.
+[Fri Apr  4 10:41:15 2025]
+Finished job 870.
+181 of 291 steps (62%) done
+[Fri Apr  4 10:41:15 2025]
+Finished job 668.
+182 of 291 steps (63%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:41:16 2025]
+Job 667: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf3_nexus_3_touch.txt
+
+Submitted job 667 with external jobid 'Submitted batch job 2734344'.
+
+[Fri Apr  4 10:41:16 2025]
+Job 869: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiia_nexus_1_touch.txt
+
+Submitted job 869 with external jobid 'Submitted batch job 2734345'.
+Select jobs to execute...
+[Fri Apr  4 10:41:25 2025]
+Finished job 665.
+183 of 291 steps (63%) done
+
+[Fri Apr  4 10:41:25 2025]
+Job 844: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_2_positive.bw
+
+Submitted job 844 with external jobid 'Submitted batch job 2734346'.
+[Fri Apr  4 10:41:26 2025]
+Finished job 875.
+184 of 291 steps (63%) done
+[Fri Apr  4 10:41:26 2025]
+Finished job 693.
+185 of 291 steps (64%) done
+[Fri Apr  4 10:41:26 2025]
+Finished job 863.
+186 of 291 steps (64%) done
+[Fri Apr  4 10:41:26 2025]
+Finished job 811.
+187 of 291 steps (64%) done
+[Fri Apr  4 10:41:26 2025]
+Finished job 613.
+188 of 291 steps (65%) done
+[Fri Apr  4 10:41:26 2025]
+Finished job 783.
+189 of 291 steps (65%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:41:26 2025]
+Job 890: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_2_positive.bw
+
+Submitted job 890 with external jobid 'Submitted batch job 2734347'.
+
+[Fri Apr  4 10:41:26 2025]
+Job 794: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_1_positive.bw
+
+Submitted job 794 with external jobid 'Submitted batch job 2734348'.
+
+[Fri Apr  4 10:41:26 2025]
+Job 910: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_tbp_nexus_2_touch.txt
+
+Submitted job 910 with external jobid 'Submitted batch job 2734349'.
+
+[Fri Apr  4 10:41:26 2025]
+Job 618: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nelf_nexus_2_positive.bw
+
+Submitted job 618 with external jobid 'Submitted batch job 2734350'.
+
+[Fri Apr  4 10:41:26 2025]
+Job 690: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_2_positive.bw
+
+Submitted job 690 with external jobid 'Submitted batch job 2734351'.
+
+[Fri Apr  4 10:41:26 2025]
+Job 676: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_2_positive.bw
+
+Submitted job 676 with external jobid 'Submitted batch job 2734352'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:41:57 2025]
+Finished job 844.
+190 of 291 steps (65%) done
+
+[Fri Apr  4 10:41:57 2025]
+Job 843: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf7_nexus_2_touch.txt
+
+Submitted job 843 with external jobid 'Submitted batch job 2734353'.
+[Fri Apr  4 10:41:57 2025]
+Finished job 890.
+191 of 291 steps (66%) done
+[Fri Apr  4 10:41:57 2025]
+Finished job 794.
+192 of 291 steps (66%) done
+[Fri Apr  4 10:41:57 2025]
+Finished job 910.
+193 of 291 steps (66%) done
+[Fri Apr  4 10:41:57 2025]
+Finished job 618.
+194 of 291 steps (67%) done
+[Fri Apr  4 10:41:57 2025]
+Finished job 690.
+195 of 291 steps (67%) done
+[Fri Apr  4 10:41:57 2025]
+Finished job 676.
+196 of 291 steps (67%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:41:57 2025]
+Job 675: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf4_nexus_2_touch.txt
+
+Submitted job 675 with external jobid 'Submitted batch job 2734354'.
+
+[Fri Apr  4 10:41:57 2025]
+Job 689: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf6_nexus_2_touch.txt
+
+Submitted job 689 with external jobid 'Submitted batch job 2734355'.
+
+[Fri Apr  4 10:41:57 2025]
+Job 889: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_xpb_nexus_2_touch.txt
+
+Submitted job 889 with external jobid 'Submitted batch job 2734356'.
+
+[Fri Apr  4 10:41:57 2025]
+Job 793: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf11_nexus_1_touch.txt
+
+Submitted job 793 with external jobid 'Submitted batch job 2734357'.
+
+[Fri Apr  4 10:41:57 2025]
+Job 909: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_2_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_tbp_nexus_2_touch.txt
+
+Submitted job 909 with external jobid 'Submitted batch job 2734358'.
+
+[Fri Apr  4 10:41:57 2025]
+Job 617: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nelf_nexus_2_touch.txt
+
+Submitted job 617 with external jobid 'Submitted batch job 2734359'.
+Select jobs to execute...
+[Fri Apr  4 10:42:07 2025]
+Finished job 745.
+197 of 291 steps (68%) done
+
+[Fri Apr  4 10:42:07 2025]
+Job 842: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_1_positive.bw
+
+Submitted job 842 with external jobid 'Submitted batch job 2734360'.
+[Fri Apr  4 10:42:07 2025]
+Finished job 667.
+198 of 291 steps (68%) done
+[Fri Apr  4 10:42:07 2025]
+Finished job 869.
+199 of 291 steps (68%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:42:07 2025]
+Job 734: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_1_positive.bw
+
+Submitted job 734 with external jobid 'Submitted batch job 2734361'.
+
+[Fri Apr  4 10:42:07 2025]
+Job 650: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_1_positive.bw
+
+Submitted job 650 with external jobid 'Submitted batch job 2734362'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:42:38 2025]
+Finished job 842.
+200 of 291 steps (69%) done
+
+[Fri Apr  4 10:42:38 2025]
+Job 841: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf7_nexus_1_touch.txt
+
+Submitted job 841 with external jobid 'Submitted batch job 2734363'.
+[Fri Apr  4 10:42:38 2025]
+Finished job 734.
+201 of 291 steps (69%) done
+[Fri Apr  4 10:42:38 2025]
+Finished job 650.
+202 of 291 steps (69%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:42:38 2025]
+Job 733: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiif_nexus_1_touch.txt
+
+Submitted job 733 with external jobid 'Submitted batch job 2734364'.
+
+[Fri Apr  4 10:42:38 2025]
+Job 649: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf13_nexus_1_touch.txt
+
+Submitted job 649 with external jobid 'Submitted batch job 2734365'.
+Select jobs to execute...
+[Fri Apr  4 10:42:48 2025]
+Finished job 843.
+203 of 291 steps (70%) done
+
+[Fri Apr  4 10:42:48 2025]
+Job 738: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_3_positive.bw
+
+Submitted job 738 with external jobid 'Submitted batch job 2734369'.
+[Fri Apr  4 10:42:48 2025]
+Finished job 675.
+204 of 291 steps (70%) done
+[Fri Apr  4 10:42:48 2025]
+Finished job 689.
+205 of 291 steps (70%) done
+[Fri Apr  4 10:42:48 2025]
+Finished job 889.
+206 of 291 steps (71%) done
+[Fri Apr  4 10:42:48 2025]
+Finished job 793.
+207 of 291 steps (71%) done
+[Fri Apr  4 10:42:48 2025]
+Finished job 909.
+208 of 291 steps (71%) done
+[Fri Apr  4 10:42:48 2025]
+Finished job 617.
+209 of 291 steps (72%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:42:48 2025]
+Job 770: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nc2b_15_nexus_1_positive.bw
+
+Submitted job 770 with external jobid 'Submitted batch job 2734370'.
+
+[Fri Apr  4 10:42:48 2025]
+Job 612: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nc2a_40_nexus_1_positive.bw
+
+Submitted job 612 with external jobid 'Submitted batch job 2734371'.
+
+[Fri Apr  4 10:42:48 2025]
+Job 624: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_nexus_1_positive.bw
+
+Submitted job 624 with external jobid 'Submitted batch job 2734372'.
+
+[Fri Apr  4 10:42:48 2025]
+Job 838: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_2_positive.bw
+
+Submitted job 838 with external jobid 'Submitted batch job 2734373'.
+
+[Fri Apr  4 10:42:48 2025]
+Job 804: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_1_positive.bw
+
+Submitted job 804 with external jobid 'Submitted batch job 2734374'.
+
+[Fri Apr  4 10:42:48 2025]
+Job 720: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_k_nexus_2_positive.bw
+
+Submitted job 720 with external jobid 'Submitted batch job 2734375'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:43:19 2025]
+Finished job 738.
+210 of 291 steps (72%) done
+
+[Fri Apr  4 10:43:19 2025]
+Job 737: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiif_nexus_3_touch.txt
+
+Submitted job 737 with external jobid 'Submitted batch job 2734376'.
+[Fri Apr  4 10:43:19 2025]
+Finished job 770.
+211 of 291 steps (73%) done
+[Fri Apr  4 10:43:19 2025]
+Finished job 612.
+212 of 291 steps (73%) done
+[Fri Apr  4 10:43:19 2025]
+Finished job 624.
+213 of 291 steps (73%) done
+[Fri Apr  4 10:43:19 2025]
+Finished job 838.
+214 of 291 steps (74%) done
+[Fri Apr  4 10:43:19 2025]
+Finished job 804.
+215 of 291 steps (74%) done
+[Fri Apr  4 10:43:19 2025]
+Finished job 720.
+216 of 291 steps (74%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:43:19 2025]
+Job 803: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf13_nexus_1_touch.txt
+
+Submitted job 803 with external jobid 'Submitted batch job 2734377'.
+
+[Fri Apr  4 10:43:19 2025]
+Job 623: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_nexus_1_touch.txt
+
+Submitted job 623 with external jobid 'Submitted batch job 2734378'.
+
+[Fri Apr  4 10:43:19 2025]
+Job 719: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tbp_k_nexus_2_touch.txt
+
+Submitted job 719 with external jobid 'Submitted batch job 2734379'.
+
+[Fri Apr  4 10:43:19 2025]
+Job 769: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nc2b_15_nexus_1_touch.txt
+
+Submitted job 769 with external jobid 'Submitted batch job 2734380'.
+
+[Fri Apr  4 10:43:19 2025]
+Job 611: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nc2a_40_nexus_1_touch.txt
+
+Submitted job 611 with external jobid 'Submitted batch job 2734381'.
+
+[Fri Apr  4 10:43:19 2025]
+Job 837: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf6_nexus_2_touch.txt
+
+Submitted job 837 with external jobid 'Submitted batch job 2734382'.
+Select jobs to execute...
+[Fri Apr  4 10:43:29 2025]
+Finished job 841.
+217 of 291 steps (75%) done
+
+[Fri Apr  4 10:43:29 2025]
+Job 854: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_1_positive.bw
+
+Submitted job 854 with external jobid 'Submitted batch job 2734384'.
+[Fri Apr  4 10:43:29 2025]
+Finished job 733.
+218 of 291 steps (75%) done
+[Fri Apr  4 10:43:29 2025]
+Finished job 649.
+219 of 291 steps (75%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:43:29 2025]
+Job 736: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_2_positive.bw
+
+Submitted job 736 with external jobid 'Submitted batch job 2734385'.
+
+[Fri Apr  4 10:43:29 2025]
+Job 836: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_1_positive.bw
+
+Submitted job 836 with external jobid 'Submitted batch job 2734386'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:44:00 2025]
+Finished job 854.
+220 of 291 steps (76%) done
+
+[Fri Apr  4 10:44:00 2025]
+Job 853: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf9_nexus_1_touch.txt
+
+Submitted job 853 with external jobid 'Submitted batch job 2734468'.
+[Fri Apr  4 10:44:00 2025]
+Finished job 736.
+221 of 291 steps (76%) done
+[Fri Apr  4 10:44:00 2025]
+Finished job 836.
+222 of 291 steps (76%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:44:00 2025]
+Job 735: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiif_nexus_2_touch.txt
+
+Submitted job 735 with external jobid 'Submitted batch job 2734469'.
+
+[Fri Apr  4 10:44:00 2025]
+Job 835: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf6_nexus_1_touch.txt
+
+Submitted job 835 with external jobid 'Submitted batch job 2734470'.
+Select jobs to execute...
+[Fri Apr  4 10:44:10 2025]
+Finished job 737.
+223 of 291 steps (77%) done
+
+[Fri Apr  4 10:44:10 2025]
+Job 894: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_4_positive.bw
+
+Submitted job 894 with external jobid 'Submitted batch job 2734471'.
+[Fri Apr  4 10:44:10 2025]
+Finished job 803.
+224 of 291 steps (77%) done
+[Fri Apr  4 10:44:10 2025]
+Finished job 623.
+225 of 291 steps (77%) done
+[Fri Apr  4 10:44:10 2025]
+Finished job 719.
+226 of 291 steps (78%) done
+[Fri Apr  4 10:44:10 2025]
+Finished job 769.
+227 of 291 steps (78%) done
+[Fri Apr  4 10:44:10 2025]
+Finished job 611.
+228 of 291 steps (78%) done
+[Fri Apr  4 10:44:10 2025]
+Finished job 837.
+229 of 291 steps (79%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:44:10 2025]
+Job 882: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_3_positive.bw
+
+Submitted job 882 with external jobid 'Submitted batch job 2734472'.
+
+[Fri Apr  4 10:44:10 2025]
+Job 688: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_1_positive.bw
+
+Submitted job 688 with external jobid 'Submitted batch job 2734473'.
+
+[Fri Apr  4 10:44:10 2025]
+Job 828: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_1_positive.bw
+
+Submitted job 828 with external jobid 'Submitted batch job 2734474'.
+
+[Fri Apr  4 10:44:10 2025]
+Job 862: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_k_nexus_1_positive.bw
+
+Submitted job 862 with external jobid 'Submitted batch job 2734475'.
+
+[Fri Apr  4 10:44:10 2025]
+Job 620: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_rpb3_nexus_1_positive.bw
+
+Submitted job 620 with external jobid 'Submitted batch job 2734476'.
+
+[Fri Apr  4 10:44:10 2025]
+Job 680: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_1_positive.bw
+
+Submitted job 680 with external jobid 'Submitted batch job 2734477'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:44:41 2025]
+Finished job 894.
+230 of 291 steps (79%) done
+
+[Fri Apr  4 10:44:41 2025]
+Job 893: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_xpb_nexus_4_touch.txt
+
+Submitted job 893 with external jobid 'Submitted batch job 2734478'.
+[Fri Apr  4 10:44:41 2025]
+Finished job 882.
+231 of 291 steps (79%) done
+[Fri Apr  4 10:44:41 2025]
+Finished job 688.
+232 of 291 steps (80%) done
+[Fri Apr  4 10:44:41 2025]
+Finished job 828.
+233 of 291 steps (80%) done
+[Fri Apr  4 10:44:41 2025]
+Finished job 862.
+234 of 291 steps (80%) done
+[Fri Apr  4 10:44:41 2025]
+Finished job 620.
+235 of 291 steps (81%) done
+[Fri Apr  4 10:44:41 2025]
+Finished job 680.
+236 of 291 steps (81%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:44:41 2025]
+Job 619: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_rpb3_nexus_1_touch.txt
+
+Submitted job 619 with external jobid 'Submitted batch job 2734479'.
+
+[Fri Apr  4 10:44:41 2025]
+Job 861: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tbp_k_nexus_1_touch.txt
+
+Submitted job 861 with external jobid 'Submitted batch job 2734480'.
+
+[Fri Apr  4 10:44:41 2025]
+Job 679: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf5_ap_nexus_1_touch.txt
+
+Submitted job 679 with external jobid 'Submitted batch job 2734481'.
+
+[Fri Apr  4 10:44:41 2025]
+Job 881: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiif_nexus_3_touch.txt
+
+Submitted job 881 with external jobid 'Submitted batch job 2734482'.
+
+[Fri Apr  4 10:44:41 2025]
+Job 827: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf5_ap_nexus_1_touch.txt
+
+Submitted job 827 with external jobid 'Submitted batch job 2734483'.
+
+[Fri Apr  4 10:44:41 2025]
+Job 687: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf6_nexus_1_touch.txt
+
+Submitted job 687 with external jobid 'Submitted batch job 2734484'.
+Select jobs to execute...
+[Fri Apr  4 10:44:51 2025]
+Finished job 853.
+237 of 291 steps (81%) done
+
+[Fri Apr  4 10:44:51 2025]
+Job 886: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_trf2_nexus_2_positive.bw
+
+Submitted job 886 with external jobid 'Submitted batch job 2734485'.
+[Fri Apr  4 10:44:51 2025]
+Finished job 735.
+238 of 291 steps (82%) done
+[Fri Apr  4 10:44:51 2025]
+Finished job 835.
+239 of 291 steps (82%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:44:51 2025]
+Job 674: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_1_positive.bw
+
+Submitted job 674 with external jobid 'Submitted batch job 2734486'.
+
+[Fri Apr  4 10:44:51 2025]
+Job 880: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_2_positive.bw
+
+Submitted job 880 with external jobid 'Submitted batch job 2734487'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:45:22 2025]
+Finished job 886.
+240 of 291 steps (82%) done
+
+[Fri Apr  4 10:45:22 2025]
+Job 885: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_trf2_nexus_2_touch.txt
+
+Submitted job 885 with external jobid 'Submitted batch job 2734488'.
+[Fri Apr  4 10:45:22 2025]
+Finished job 674.
+241 of 291 steps (83%) done
+[Fri Apr  4 10:45:22 2025]
+Finished job 880.
+242 of 291 steps (83%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:45:22 2025]
+Job 879: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiif_nexus_2_touch.txt
+
+Submitted job 879 with external jobid 'Submitted batch job 2734489'.
+
+[Fri Apr  4 10:45:22 2025]
+Job 673: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf4_nexus_1_touch.txt
+
+Submitted job 673 with external jobid 'Submitted batch job 2734490'.
+Select jobs to execute...
+[Fri Apr  4 10:45:32 2025]
+Finished job 893.
+243 of 291 steps (84%) done
+
+[Fri Apr  4 10:45:32 2025]
+Job 664: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_1_positive.bw
+
+Submitted job 664 with external jobid 'Submitted batch job 2734491'.
+[Fri Apr  4 10:45:32 2025]
+Finished job 619.
+244 of 291 steps (84%) done
+[Fri Apr  4 10:45:32 2025]
+Finished job 861.
+245 of 291 steps (84%) done
+[Fri Apr  4 10:45:32 2025]
+Finished job 679.
+246 of 291 steps (85%) done
+[Fri Apr  4 10:45:32 2025]
+Finished job 881.
+247 of 291 steps (85%) done
+[Fri Apr  4 10:45:32 2025]
+Finished job 827.
+248 of 291 steps (85%) done
+[Fri Apr  4 10:45:32 2025]
+Finished job 687.
+249 of 291 steps (86%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:45:32 2025]
+Job 610: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_mot1_60_nexus_1_touch.txt
+
+Submitted job 610 with external jobid 'Submitted batch job 2734492'.
+
+[Fri Apr  4 10:45:32 2025]
+Job 892: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_3_positive.bw
+
+Submitted job 892 with external jobid 'Submitted batch job 2734493'.
+
+[Fri Apr  4 10:45:32 2025]
+Job 782: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_nexus_1_positive.bw
+
+Submitted job 782 with external jobid 'Submitted batch job 2734494'.
+
+[Fri Apr  4 10:45:32 2025]
+Job 884: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_trf2_nexus_1_positive.bw
+
+Submitted job 884 with external jobid 'Submitted batch job 2734495'.
+
+[Fri Apr  4 10:45:32 2025]
+Job 652: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_2_positive.bw
+
+Submitted job 652 with external jobid 'Submitted batch job 2734496'.
+
+[Fri Apr  4 10:45:32 2025]
+Job 848: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_1_positive.bw
+
+Submitted job 848 with external jobid 'Submitted batch job 2734497'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:46:03 2025]
+Finished job 664.
+250 of 291 steps (86%) done
+
+[Fri Apr  4 10:46:03 2025]
+Job 663: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf3_nexus_1_touch.txt
+
+Submitted job 663 with external jobid 'Submitted batch job 2734498'.
+[Fri Apr  4 10:46:03 2025]
+Finished job 610.
+251 of 291 steps (86%) done
+[Fri Apr  4 10:46:03 2025]
+Finished job 892.
+252 of 291 steps (87%) done
+[Fri Apr  4 10:46:03 2025]
+Finished job 782.
+253 of 291 steps (87%) done
+[Fri Apr  4 10:46:03 2025]
+Finished job 884.
+254 of 291 steps (87%) done
+[Fri Apr  4 10:46:03 2025]
+Finished job 652.
+255 of 291 steps (88%) done
+[Fri Apr  4 10:46:03 2025]
+Finished job 848.
+256 of 291 steps (88%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:46:03 2025]
+Job 651: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf13_nexus_2_touch.txt
+
+Submitted job 651 with external jobid 'Submitted batch job 2734499'.
+
+[Fri Apr  4 10:46:03 2025]
+Job 847: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf8_nexus_1_touch.txt
+
+Submitted job 847 with external jobid 'Submitted batch job 2734500'.
+
+[Fri Apr  4 10:46:03 2025]
+Job 891: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_xpb_nexus_3_touch.txt
+
+Submitted job 891 with external jobid 'Submitted batch job 2734501'.
+
+[Fri Apr  4 10:46:03 2025]
+Job 883: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_trf2_nexus_1_touch.txt
+
+Submitted job 883 with external jobid 'Submitted batch job 2734502'.
+
+[Fri Apr  4 10:46:03 2025]
+Job 781: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf1_nexus_1_touch.txt
+
+Submitted job 781 with external jobid 'Submitted batch job 2734503'.
+
+[Fri Apr  4 10:46:03 2025]
+Job 609: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_mot1_60_nexus_1_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_mot1_60_nexus_1_touch.txt; Code has changed since last execution
+
+Submitted job 609 with external jobid 'Submitted batch job 2734504'.
+Select jobs to execute...
+[Fri Apr  4 10:46:13 2025]
+Finished job 885.
+257 of 291 steps (88%) done
+
+[Fri Apr  4 10:46:13 2025]
+Job 822: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_1_positive.bw
+
+Submitted job 822 with external jobid 'Submitted batch job 2734505'.
+[Fri Apr  4 10:46:13 2025]
+Finished job 879.
+258 of 291 steps (89%) done
+[Fri Apr  4 10:46:13 2025]
+Finished job 673.
+259 of 291 steps (89%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:46:13 2025]
+Job 686: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_s_nexus_1_positive.bw
+
+Submitted job 686 with external jobid 'Submitted batch job 2734506'.
+
+[Fri Apr  4 10:46:13 2025]
+Job 640: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_1_positive.bw
+
+Submitted job 640 with external jobid 'Submitted batch job 2734507'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:46:44 2025]
+Finished job 822.
+260 of 291 steps (89%) done
+
+[Fri Apr  4 10:46:44 2025]
+Job 821: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf4_nexus_1_touch.txt
+
+Submitted job 821 with external jobid 'Submitted batch job 2734508'.
+[Fri Apr  4 10:46:44 2025]
+Finished job 686.
+261 of 291 steps (90%) done
+[Fri Apr  4 10:46:44 2025]
+Finished job 640.
+262 of 291 steps (90%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:46:44 2025]
+Job 639: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf11_nexus_1_touch.txt
+
+Submitted job 639 with external jobid 'Submitted batch job 2734509'.
+
+[Fri Apr  4 10:46:44 2025]
+Job 685: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf5_s_nexus_1_touch.txt
+
+Submitted job 685 with external jobid 'Submitted batch job 2734510'.
+Select jobs to execute...
+[Fri Apr  4 10:46:54 2025]
+Finished job 663.
+263 of 291 steps (90%) done
+
+[Fri Apr  4 10:46:54 2025]
+Job 778: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_rpb3_nexus_1_positive.bw
+
+Submitted job 778 with external jobid 'Submitted batch job 2734511'.
+[Fri Apr  4 10:46:54 2025]
+Finished job 651.
+264 of 291 steps (91%) done
+[Fri Apr  4 10:46:54 2025]
+Finished job 847.
+265 of 291 steps (91%) done
+[Fri Apr  4 10:46:54 2025]
+Finished job 891.
+266 of 291 steps (91%) done
+[Fri Apr  4 10:46:54 2025]
+Finished job 883.
+267 of 291 steps (92%) done
+[Fri Apr  4 10:46:54 2025]
+Finished job 781.
+268 of 291 steps (92%) done
+[Fri Apr  4 10:46:54 2025]
+Finished job 609.
+269 of 291 steps (92%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:46:54 2025]
+Job 702: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_1_positive.bw
+
+Submitted job 702 with external jobid 'Submitted batch job 2734512'.
+
+[Fri Apr  4 10:46:54 2025]
+Job 704: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_2_positive.bw
+
+Submitted job 704 with external jobid 'Submitted batch job 2734513'.
+
+[Fri Apr  4 10:46:55 2025]
+Job 898: Transitioning to uploading metrics...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_60_nexus_2_touch.txt
+
+Submitted job 898 with external jobid 'Submitted batch job 2734514'.
+
+[Fri Apr  4 10:46:55 2025]
+Job 878: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_1_positive.bw
+
+Submitted job 878 with external jobid 'Submitted batch job 2734515'.
+
+[Fri Apr  4 10:46:55 2025]
+Job 888: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_1_positive.bw
+
+Submitted job 888 with external jobid 'Submitted batch job 2734516'.
+
+[Fri Apr  4 10:46:55 2025]
+Job 768: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nc2a_40_nexus_1_positive.bw
+
+Submitted job 768 with external jobid 'Submitted batch job 2734517'.
+Select jobs to execute...
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:47:25 2025]
+Finished job 778.
+270 of 291 steps (93%) done
+
+[Fri Apr  4 10:47:25 2025]
+Job 777: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_rpb3_nexus_1_touch.txt
+
+Submitted job 777 with external jobid 'Submitted batch job 2734518'.
+[Fri Apr  4 10:47:25 2025]
+Finished job 702.
+271 of 291 steps (93%) done
+[Fri Apr  4 10:47:25 2025]
+Finished job 704.
+272 of 291 steps (93%) done
+[Fri Apr  4 10:47:25 2025]
+Finished job 898.
+273 of 291 steps (94%) done
+[Fri Apr  4 10:47:25 2025]
+Finished job 878.
+274 of 291 steps (94%) done
+[Fri Apr  4 10:47:25 2025]
+Finished job 888.
+275 of 291 steps (95%) done
+[Fri Apr  4 10:47:26 2025]
+Finished job 768.
+276 of 291 steps (95%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:47:26 2025]
+Job 877: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_tfiif_nexus_1_touch.txt
+
+Submitted job 877 with external jobid 'Submitted batch job 2734519'.
+
+[Fri Apr  4 10:47:26 2025]
+Job 887: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_xpb_nexus_1_touch.txt
+
+Submitted job 887 with external jobid 'Submitted batch job 2734520'.
+
+[Fri Apr  4 10:47:26 2025]
+Job 767: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nc2a_40_nexus_1_touch.txt
+
+Submitted job 767 with external jobid 'Submitted batch job 2734521'.
+
+[Fri Apr  4 10:47:26 2025]
+Job 701: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf8_nexus_1_touch.txt
+
+Submitted job 701 with external jobid 'Submitted batch job 2734522'.
+
+[Fri Apr  4 10:47:26 2025]
+Job 703: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf8_nexus_2_touch.txt
+
+Submitted job 703 with external jobid 'Submitted batch job 2734523'.
+
+[Fri Apr  4 10:47:26 2025]
+Job 897: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_2_metrics.tsv; Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_mot1_60_nexus_2_touch.txt
+
+Submitted job 897 with external jobid 'Submitted batch job 2734524'.
+Select jobs to execute...
+[Fri Apr  4 10:47:35 2025]
+Finished job 821.
+277 of 291 steps (95%) done
+
+[Fri Apr  4 10:47:35 2025]
+Job 806: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_2_positive.bw
+
+Submitted job 806 with external jobid 'Submitted batch job 2734525'.
+[Fri Apr  4 10:47:35 2025]
+Finished job 639.
+278 of 291 steps (96%) done
+[Fri Apr  4 10:47:36 2025]
+Finished job 685.
+279 of 291 steps (96%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:47:36 2025]
+Job 834: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_nexus_4_positive.bw
+
+Submitted job 834 with external jobid 'Submitted batch job 2734526'.
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 10:48:06 2025]
+Finished job 806.
+280 of 291 steps (96%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:48:06 2025]
+Job 805: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf13_nexus_2_touch.txt
+
+Submitted job 805 with external jobid 'Submitted batch job 2734527'.
+[Fri Apr  4 10:48:07 2025]
+Finished job 834.
+281 of 291 steps (97%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:48:07 2025]
+Job 833: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf5_nexus_4_touch.txt
+
+Submitted job 833 with external jobid 'Submitted batch job 2734528'.
+[Fri Apr  4 10:48:17 2025]
+Finished job 777.
+282 of 291 steps (97%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 877.
+283 of 291 steps (97%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 887.
+284 of 291 steps (98%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 767.
+285 of 291 steps (98%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 701.
+286 of 291 steps (98%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 703.
+287 of 291 steps (99%) done
+[Fri Apr  4 10:48:17 2025]
+Finished job 897.
+288 of 291 steps (99%) done
+[Fri Apr  4 10:48:47 2025]
+Finished job 805.
+289 of 291 steps (99%) done
+[Fri Apr  4 10:48:47 2025]
+Finished job 833.
+290 of 291 steps (99.7%) done
+Select jobs to execute...
+
+[Fri Apr  4 10:48:47 2025]
+localrule all:
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_1.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_cage_2.bam, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_mot1_60_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nc2a_40_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nc2b_15_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nelf_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_nelf_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_rpb3_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_rpb3_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf10_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf10_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf11_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf12_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf12_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf13_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf2_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_4_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf3_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf4_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_ap_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf5_s_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf6_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf7_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf8_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf9_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_k_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_k_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tbp_nexus_spikein_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiia_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiia_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiib_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiib_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_tfiif_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_trf2_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_trf2_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_rpb3_nexus_4_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf1_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf2_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf3_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_taf7_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_tbp_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_drb_tbp_nexus_spikein_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_cdk9_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_mot1_60_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nc2a_40_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nc2b_15_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_nelf_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_rpb3_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_rpb3_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_p1_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf1_p1_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf10_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf10_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf11_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf12_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf12_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf13_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf2_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf3_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf4_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_ap_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf5_nexus_4_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf6_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf7_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf8_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_taf9_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_k_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_k_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_spikein_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tbp_nexus_spikein_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiia_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiia_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiib_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiib_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_tfiif_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_trf2_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_trf2_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_xpb_nexus_4_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_59_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_60_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_mot1_60_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2a_40_nexus_3_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2b_15_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_nc2a_40_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_tbp_nexus_1_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_nt_tbp_nexus_2_positive.bw, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_mot1_60_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_nc2a_40_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_nc2b_15_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_nelf_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_nelf_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_rpb3_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_rpb3_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_p1_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_p1_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_p1_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf1_p1_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf10_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf10_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf11_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf11_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf11_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf12_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf12_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf13_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf13_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf13_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf2_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf2_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf2_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf2_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf3_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf3_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf3_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf3_nexus_4_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf3_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf4_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf4_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf4_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf5_ap_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf5_ap_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf5_ap_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf5_s_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf6_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf6_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf6_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf7_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf7_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf7_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf7_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf8_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf8_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf8_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf9_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf9_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_taf9_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_k_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_k_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tbp_nexus_spikein_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiia_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiia_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiib_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiib_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiif_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiif_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_tfiif_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_trf2_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_dmso_trf2_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_rpb3_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_rpb3_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_rpb3_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_rpb3_nexus_4_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_taf1_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_taf2_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_taf3_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_taf7_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_tbp_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_drb_tbp_nexus_spikein_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_cdk9_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_mot1_60_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_nc2a_40_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_nc2b_15_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_nelf_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_nelf_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_nelf_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_rpb3_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_rpb3_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf1_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf1_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf1_p1_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf1_p1_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf10_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf10_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf11_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf11_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf11_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf12_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf12_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf13_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf13_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf13_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf2_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf2_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf2_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf3_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf3_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf3_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf4_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf4_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf4_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf5_ap_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf5_ap_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf5_ap_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf5_nexus_4_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf6_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf6_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf6_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf7_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf7_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf7_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf8_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf8_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf8_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf9_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf9_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_taf9_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tbp_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tbp_k_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tbp_k_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tbp_nexus_spikein_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tbp_nexus_spikein_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiia_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiia_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiib_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiib_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiif_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiif_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_tfiif_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_trf2_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_trf2_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_xpb_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_xpb_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_xpb_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_triptolide_xpb_nexus_4_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_59_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_60_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_mot1_60_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_nc2a_40_nexus_3_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_nc2b_15_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_nc2a_40_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_tbp_nexus_1_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/peaks/kc167_nt_tbp_nexus_2_peaks.narrowPeak, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_mot1_60_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nc2b_15_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf10_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf10_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf12_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf12_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_s_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_k_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_k_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiib_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiib_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_trf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_trf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf1_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf2_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf3_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf7_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_cdk9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_mot1_60_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nc2b_15_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_p1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_p1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf10_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf10_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf12_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf12_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_k_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_k_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiia_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiia_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiib_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiib_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_trf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_trf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_59_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2b_15_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_2_metrics.tsv
+    jobid: 0
+    reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_k_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_k_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_p1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2b_15_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf12_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_ap_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_trf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_tbp_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf10_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_rpb3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf10_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf5_s_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf11_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiib_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nc2b_15_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_mot1_60_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_p1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf1_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_mot1_60_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiif_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_k_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiia_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf4_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf12_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf10_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_4_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf7_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_tbp_nexus_spikein_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf10_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_trf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf8_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf4_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiif_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_59_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiib_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_k_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_cdk9_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf3_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf6_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tbp_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_mot1_60_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nc2b_15_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf2_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_trf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tbp_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf7_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf12_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf7_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf12_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf6_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiib_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf13_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf5_ap_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_tfiia_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_rpb3_nexus_2_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiib_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_xpb_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf8_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_drb_taf3_nexus_spikein_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_trf2_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf13_nexus_1_metrics.tsv, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf3_nexus_3_metrics.tsv
+    resources: mem_mb=500000, mem_mib=476838, disk_mb=500000, disk_mib=476838, tmpdir=/tmp, cpus_per_task=16, runtime=7000
+
+[Fri Apr  4 10:48:47 2025]
+Finished job 0.
+291 of 291 steps (100%) done
+Complete log: .snakemake/log/2025-04-04T094342.249212.snakemake.log

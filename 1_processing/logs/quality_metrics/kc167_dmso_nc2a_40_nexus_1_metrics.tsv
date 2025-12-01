@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_dmso_nc2a_40_nexus_1	75264489	120454708	5340112	10352127	NA	NA	69.5	NA

@@ -1,0 +1,167 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cluster nodes: 10
+Provided resources: disk_mb=500000
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+placeholder_transition         140
+summarize_quality_metrics      149
+total                          290
+
+Select jobs to execute...
+
+[Fri Apr  4 09:03:51 2025]
+Job 727: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv
+
+Submitted job 727 with external jobid 'Submitted batch job 2733824'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 773: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv
+
+Submitted job 773 with external jobid 'Submitted batch job 2733825'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 901: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv
+
+Submitted job 901 with external jobid 'Submitted batch job 2733826'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 709: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv
+
+Submitted job 709 with external jobid 'Submitted batch job 2733827'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 711: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv
+
+Submitted job 711 with external jobid 'Submitted batch job 2733828'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 630: Transitioning to uploading metrics...
+Reason: Updated input files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_taf1_p1_nexus_2_positive.bw
+
+Submitted job 630 with external jobid 'Submitted batch job 2733829'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 643: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv
+
+Submitted job 643 with external jobid 'Submitted batch job 2733830'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 725: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv
+
+Submitted job 725 with external jobid 'Submitted batch job 2733831'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 615: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv
+
+Submitted job 615 with external jobid 'Submitted batch job 2733832'.
+
+[Fri Apr  4 09:03:51 2025]
+Job 857: Summarizing quality metrics and performing database upload...
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv
+
+Submitted job 857 with external jobid 'Submitted batch job 2733833'.
+Waiting at most 120 seconds for missing files.
+[Fri Apr  4 09:04:22 2025]
+Finished job 630.
+1 of 290 steps (0.3%) done
+Select jobs to execute...
+
+[Fri Apr  4 09:04:22 2025]
+Job 629: Summarizing quality metrics and performing database upload...
+Reason: Input files updated by another job: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_p1_nexus_2_touch.txt
+
+Submitted job 629 with external jobid 'Submitted batch job 2733834'.
+[Fri Apr  4 09:15:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 773
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_nelf_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_nelf_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_nelf_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2733825
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 773, external: Submitted batch job 2733825, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.773.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:15:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 901
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_nt_nc2a_40_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_nt_nc2a_40_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_nt_nc2a_40_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2733826
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 901, external: Submitted batch job 2733826, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.901.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:15:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 709
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2733827
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 709, external: Submitted batch job 2733827, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.709.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:15:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 711
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf9_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf9_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf9_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2733828
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 711, external: Submitted batch job 2733828, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.711.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:15:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 629
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf1_p1_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf1_p1_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf1_p1_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2733834
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 629, external: Submitted batch job 2733834, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.629.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:16:31 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 727
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_2_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_2_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_2_metrics.tsv
+    cluster_jobid: Submitted batch job 2733824
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 727, external: Submitted batch job 2733824, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.727.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:16:31 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 643
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_taf11_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_taf11_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_taf11_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2733830
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 643, external: Submitted batch job 2733830, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.643.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:17:01 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 615
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_nelf_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_nelf_nexus_1_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_nelf_nexus_1_metrics.tsv
+    cluster_jobid: Submitted batch job 2733832
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 615, external: Submitted batch job 2733832, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.615.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:17:32 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 857
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_taf9_nexus_3_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_triptolide_taf9_nexus_3_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_triptolide_taf9_nexus_3_metrics.tsv
+    cluster_jobid: Submitted batch job 2733833
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 857, external: Submitted batch job 2733833, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.857.sh). For error details see the cluster log and the log files of the involved rule(s).
+[Fri Apr  4 09:20:02 2025]
+Error in rule summarize_quality_metrics:
+    jobid: 725
+    input: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_tfiia_nexus_1_raw_reads.txt, /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/pipeline_transition/kc167_dmso_tfiia_nexus_1_touch.txt
+    output: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/quality_metrics/kc167_dmso_tfiia_nexus_1_metrics.tsv
+    cluster_jobid: Submitted batch job 2733831
+
+Error executing rule summarize_quality_metrics on cluster (jobid: 725, external: Submitted batch job 2733831, jobscript: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/.snakemake/tmp.feiopdve/snakejob.summarize_quality_metrics.725.sh). For error details see the cluster log and the log files of the involved rule(s).
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2025-04-04T090344.581438.snakemake.log

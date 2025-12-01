@@ -1,0 +1,192 @@
+---
+title: "Figure S3"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=FALSE}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figS3/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2", "tidyr",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "matrixStats",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
+lapply(packages, library, character.only = TRUE)
+
+source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
+source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
+source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+
+# Load kc167 TSS data
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData"))
+
+```
+
+# Analysis
+
+## Figure S3A.
+
+```{r fig 3sa, fig.width=6, fig.height=8, warning=F, message=F}
+
+cage_bw <- list(pos="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_positive.bw",
+                neg="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_negative.bw")
+
+tss <- tss %>%
+  plyranges::arrange(interquantile_width)
+
+cage_exo_mat <- exo_metapeak_matrix(resize(tss, 1, "center"), cage_bw, 150, 151)
+
+matrix_norm_quantile <- function(mat_list, p_low=0.01, p_high=0.99) {
+  norm_one <- function(mat) {
+    lg <- log2(mat + 1)
+    lo <- rowQuantiles(lg, probs=p_low)
+    hi <- rowQuantiles(lg, probs=p_high)
+    lg2 <- sweep(lg,    1, lo, "-")
+    lg2 <- sweep(lg2, 1, hi - lo, "/")
+    lg2[lg2 < 0] <- 0
+    lg2[lg2 > 1] <- 1
+    return(lg2)
+  }
+  
+  list(
+    pos = norm_one(mat_list$pos),
+    neg = norm_one(mat_list$neg)
+  )
+}
+
+matrix_norm_quantile_gamma <- function(mat_list, p_low=0.01, p_high=0.99, gamma=0.5) {
+  tmp <- matrix_norm_quantile(mat_list, p_low, p_high)
+  tmp$pos <- tmp$pos ^ gamma
+  tmp$neg <- tmp$neg ^ gamma
+  tmp
+}
+
+matrix_norm <- matrix_norm_quantile_gamma(cage_exo_mat, 0.01, 0.99, gamma=0.6)
+
+iqw <- tss$interquantile_width
+boundary_idx <- which(iqw > 11)[1]
+n_rows <- nrow(matrix_norm$pos)
+boundary_idx_plot <- n_rows - boundary_idx + 1
+
+pos.colors <- colorRampPalette(c("white", "grey"))(100)
+neg.colors <- paste0(colorRampPalette(c("white", "blue"))(100), "10")
+
+draw_heatmap <- function(matrix, title = "", pos_col = pos.colors, neg_col = neg.colors) {
+  par(mar = c(4, 4, 4, 2), bg = "white")
+
+  n_rows <- nrow(matrix$pos)
+  n_cols <- ncol(matrix$pos)
+
+  pos_mat <- t(matrix$pos[n_rows:1, ])
+  neg_mat <- t(matrix$neg[n_rows:1, ])
+
+  x_axis <- seq(-150, 150, length.out = n_cols)
+  y_axis <- 1:n_rows
+
+  image(x = x_axis,
+        y = y_axis,
+        z = pos_mat,
+        col = pos_col,
+        useRaster = TRUE,
+        axes = FALSE,
+        xlab = "Posición relativa al TSS",
+        ylab = "Genes ordenados",
+        main = title)
+
+    image(x = x_axis,
+        y = y_axis,
+        z = neg_mat,
+        col = neg_col,
+        useRaster = TRUE,
+        add = TRUE)
+
+  axis(1, at = seq(-150, 150, 75), col = "black", col.axis = "black")
+  axis(2, at = seq(1, n_rows, length.out = 5),
+       labels = round(seq(n_rows, 1, length.out = 5)),
+       col = "black", col.axis = "black")
+
+  abline(h = boundary_idx_plot, col = "darkgreen", lty = 2, lwd = 0.5)
+
+  box()
+}
+
+draw_heatmap(matrix_norm, "Heatmap CAGE-Exo Normalizado")
+
+```
+
+## Figure S3B.
+
+```{r fig 3sb, fig.height=7, fig.width=6, warning=F, message=F}
+
+r_tss <- tss %>%
+  resize(width = 1, fix = "center") %>%
+  mutate(type = ifelse(interquantile_width <= 11, "narrow", "broad"))
+
+exo_df <- split(r_tss, r_tss$type) %>%
+  lapply(function(gr) exo_metapeak(gr, cage_bw, upstream = 101, downstream = 100, sample_name = "", smooth = NA)) %>%
+  bind_rows(.id = "type")
+
+ggplot(exo_df, aes(x = tss_distance, y = reads, fill = strand)) +
+  geom_col(width = 1, alpha = 0.8, position = "identity") + 
+  facet_wrap(~type, scales = "free_y", ncol = 1) +
+  theme_cowplot() +
+  labs(
+    title = "CAGE-Exo metapeaks at Narrow vs. Broad Promoters",
+    x = "Distance from TSS (bp)",
+    y = "Average Reads",
+    fill = "Strand"
+  ) +
+  scale_fill_manual(values = c("+" = "#E12027", "-" = "#1B9E77")) +
+  theme(
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
+    axis.text = element_text(size = 10),
+    strip.text = element_text(face = "bold"),
+    panel.grid = element_blank()
+  )
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

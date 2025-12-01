@@ -1,0 +1,60 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 32
+Rules claiming more threads will be scaled down.
+Job stats:
+job                              count
+-----------------------------  -------
+all                                  1
+processed_fastq_to_sorted_bam       11
+raw_fastq_to_processed_fastq         8
+total                               20
+
+Select jobs to execute...
+
+[Fri Aug  1 14:04:53 2025]
+Job 4: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_c646_totalRNA_1_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 22: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_triptolide_totalRNA_2_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 19: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_triptolide_totalRNA_1_1.bam
+
+[Fri Aug  1 14:04:53 2025]
+Job 10: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_dmso_totalRNA_2_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 18: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_jq1_totalRNA_2_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 7: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_dmso_totalRNA_1_1.bam
+
+[Fri Aug  1 14:04:53 2025]
+Job 14: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_flavopiridol_totalRNA_2_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 6: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_c646_totalRNA_2_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 16: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_jq1_totalRNA_1_1_processed_reads.txt
+
+[Fri Aug  1 14:04:53 2025]
+Job 1: Aligning FASTQ to BAM
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bam/kc167_rnaseq_published.bam
+
+[Fri Aug  1 14:04:53 2025]
+Job 12: Processing FASTQ
+Reason: Missing output files: /l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/logs/fastq_counts/kc167_flavopiridol_totalRNA_1_1_processed_reads.txt
+
+Terminating processes on user request, this might take some time.
+Cancelling snakemake on user request.

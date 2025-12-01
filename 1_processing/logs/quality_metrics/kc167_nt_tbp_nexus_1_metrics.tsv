@@ -1,0 +1,2 @@
+sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
+kc167_nt_tbp_nexus_1	44660783	34100287	1287183	30543435	NA	NA	88.6	NA
