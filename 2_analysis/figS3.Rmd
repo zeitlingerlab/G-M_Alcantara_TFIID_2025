@@ -52,12 +52,15 @@ packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshap
               "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
 lapply(packages, library, character.only = TRUE)
 
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData"))
 
 ```
 
@@ -67,8 +70,8 @@ tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analys
 
 ```{r fig 3sa, fig.width=6, fig.height=8, warning=F, message=F}
 
-cage_bw <- list(pos="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_positive.bw",
-                neg="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_negative.bw")
+cage_bw <- list(pos="merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
+                neg="merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
 
 tss <- tss %>%
   plyranges::arrange(interquantile_width)

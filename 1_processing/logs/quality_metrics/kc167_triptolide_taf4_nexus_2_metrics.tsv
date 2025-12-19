@@ -1,2 +1,0 @@
-sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
-kc167_triptolide_taf4_nexus_2	39280937	52164042	1868624	19629053	NA	NA	82	NA

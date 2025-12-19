@@ -1,4 +1,0 @@
-kc167_dmso_taf9_nexus_2_negative.bw
-kc167_dmso_taf9_nexus_2_positive.bw
-kc167_dmso_taf9_nexus_3_negative.bw
-kc167_dmso_taf9_nexus_3_positive.bw

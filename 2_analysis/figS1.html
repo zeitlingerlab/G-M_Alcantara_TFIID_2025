@@ -11,7 +11,7 @@
 
 <meta name="author" content="Sergio (1028-01444-003-001)" />
 
-<meta name="date" content="2025-11-07" />
+<meta name="date" content="2025-12-17" />
 
 <title>Figure S1</title>
 
@@ -2858,11 +2858,13 @@ font-size: 0.95em;
 
 <h1 class="title toc-ignore">Figure S1</h1>
 <h4 class="author">Sergio (1028-01444-003-001)</h4>
-<h4 class="date">November 07, 2025</h4>
+<h4 class="date">December 17, 2025</h4>
 
 </div>
 
 
+<p><strong>Author:</strong> <a href="mailto:sga@stowers.org">Sergio
+Garcia-Moreno</a></p>
 <p>Figure S1.</p>
 <div id="environment-setup" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Environment Setup</h1>
@@ -2879,25 +2881,23 @@ necessary data sets</h2>
 <h2><span class="header-section-number">2.2</span> Figure S1A</h2>
 <pre class="r"><code>replicate_info &lt;- list(
   tbp  = c(&quot;tbp_k_nexus_1&quot;, &quot;tbp_k_nexus_2&quot;),
-  taf1 = c(&quot;taf1_p1_nexus_1&quot;, &quot;taf1_p1_nexus_2&quot;),
-  taf2 = c(&quot;taf2_nexus_2&quot;, &quot;taf2_nexus_3&quot;),
-  taf3 = c(&quot;taf3_nexus_1&quot;, &quot;taf3_nexus_2&quot;),
+  taf1 = c(&quot;taf1_p1_nexus_2&quot;, &quot;taf1_p1_nexus_3&quot;),
+  taf2 = c(&quot;taf2_nexus_1&quot;, &quot;taf2_nexus_3&quot;),
+  taf3 = c(&quot;taf3_nexus_2&quot;, &quot;taf3_nexus_3&quot;),
   taf4 = c(&quot;taf4_nexus_1&quot;, &quot;taf4_nexus_3&quot;),
   taf5 = c(&quot;taf5_ap_nexus_1&quot;, &quot;taf5_ap_nexus_3&quot;),
-  taf6 = c(&quot;taf6_nexus_2&quot;, &quot;taf6_nexus_3&quot;),
+  taf6 = c(&quot;taf6_nexus_1&quot;, &quot;taf6_nexus_2&quot;),
   taf7 = c(&quot;taf7_nexus_2&quot;, &quot;taf7_nexus_3&quot;),
   taf8 = c(&quot;taf8_nexus_2&quot;, &quot;taf8_nexus_3&quot;),
-  taf9 = c(&quot;taf9_nexus_1&quot;, &quot;taf9_nexus_2&quot;),
+  taf9 = c(&quot;taf9_nexus_1&quot;, &quot;taf9_nexus_3&quot;),
   taf10 = c(&quot;taf10_nexus_1&quot;, &quot;taf10_nexus_2&quot;),
   taf11 = c(&quot;taf11_nexus_2&quot;, &quot;taf11_nexus_3&quot;),
   taf12 = c(&quot;taf12_nexus_1&quot;, &quot;taf12_nexus_2&quot;),
-  taf13 = c(&quot;taf13_nexus_2&quot;, &quot;taf13_nexus_3&quot;)
+  taf13 = c(&quot;taf13_nexus_1&quot;, &quot;taf13_nexus_3&quot;)
 )
 
-# Base path
 base_path &lt;- &quot;/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_dmso_&quot;
 
-# Function to generate data frames from paths
 load_replicate_df &lt;- function(protein, tags) {
   rep1 &lt;- list(
     pos = paste0(base_path, tags[1], &quot;_positive.bw&quot;),
@@ -2914,7 +2914,6 @@ load_replicate_df &lt;- function(protein, tags) {
   )
 }
 
-# Load all replicate data frames into a list
 df_list &lt;- mclapply(names(replicate_info), function(protein) {
   load_replicate_df(protein, replicate_info[[protein]])
 }, mc.cores = 20)
@@ -2943,20 +2942,18 @@ plot_correlation &lt;- function(df, name){
     )
 }
 
-# Plot all correlations
 cor_plots &lt;- lapply(names(df_list), function(name) {
   plot_correlation(df_list[[name]], name)
 })
 
-# Combine plots into one figure
 figS1 &lt;- plot_grid(plotlist = cor_plots)
 
 ggsave(
   filename = &quot;figures/figS1/figS1.pdf&quot;,
   plot = figS1,
-  width = 14,            # smaller physical size prevents re-scaling
-  height = 14,         # ~A4 ratio fits well
-  dpi = 600,            # sweet spot between 300 and 600 for Docs
+  width = 14,            
+  height = 14,        
+  dpi = 600,          
   bg = &quot;white&quot;,
 )</code></pre>
 </div>
@@ -2987,21 +2984,22 @@ ggsave(
 ## [8] methods   base     
 ## 
 ## other attached packages:
-##  [1] pander_0.6.6                          digest_0.6.37                        
-##  [3] data.table_1.16.2                     lattice_0.22-6                       
-##  [5] showtext_0.9-7                        showtextdb_3.0                       
-##  [7] sysfonts_0.8.9                        ggrepel_0.9.6                        
-##  [9] gridExtra_2.3                         cowplot_1.1.3                        
-## [11] ggseqlogo_0.2                         ggpubr_0.6.1                         
-## [13] ggplot2_3.5.2                         purrr_1.0.2                          
-## [15] dplyr_1.1.4                           plyr_1.8.9                           
-## [17] DEGreport_1.40.1                      BSgenome.Dmelanogaster.UCSC.dm6_1.4.1
-## [19] BSgenome_1.72.0                       BiocIO_1.14.0                        
-## [21] reshape2_1.4.4                        Biostrings_2.72.1                    
-## [23] XVector_0.44.0                        magrittr_2.0.3                       
-## [25] rtracklayer_1.64.0                    GenomicRanges_1.56.2                 
-## [27] GenomeInfoDb_1.40.1                   IRanges_2.38.1                       
-## [29] S4Vectors_0.42.1                      BiocGenerics_0.50.0                  
+##  [1] multiClust_1.34.0                     amap_0.8-20                          
+##  [3] pander_0.6.6                          digest_0.6.37                        
+##  [5] data.table_1.16.2                     lattice_0.22-6                       
+##  [7] showtext_0.9-7                        showtextdb_3.0                       
+##  [9] sysfonts_0.8.9                        ggrepel_0.9.6                        
+## [11] gridExtra_2.3                         cowplot_1.1.3                        
+## [13] ggseqlogo_0.2                         ggpubr_0.6.1                         
+## [15] ggplot2_3.5.2                         purrr_1.0.2                          
+## [17] dplyr_1.1.4                           plyr_1.8.9                           
+## [19] DEGreport_1.40.1                      BSgenome.Dmelanogaster.UCSC.dm6_1.4.1
+## [21] BSgenome_1.72.0                       BiocIO_1.14.0                        
+## [23] reshape2_1.4.4                        Biostrings_2.72.1                    
+## [25] XVector_0.44.0                        magrittr_2.0.3                       
+## [27] rtracklayer_1.64.0                    GenomicRanges_1.56.2                 
+## [29] GenomeInfoDb_1.40.1                   IRanges_2.38.1                       
+## [31] S4Vectors_0.42.1                      BiocGenerics_0.50.0                  
 ## 
 ## loaded via a namespace (and not attached):
 ##   [1] RColorBrewer_1.1-3          ggdendro_0.2.0             
@@ -3023,38 +3021,41 @@ ggsave(
 ##  [33] clue_0.3-65                 colorspace_2.1-1           
 ##  [35] reshape_0.8.10              DESeq2_1.44.0              
 ##  [37] textshaping_0.4.0           labeling_0.4.3             
-##  [39] fansi_1.0.6                 httr_1.4.7                 
-##  [41] abind_1.4-8                 mgcv_1.9-1                 
+##  [39] fansi_1.0.6                 mgcv_1.9-1                 
+##  [41] httr_1.4.7                  abind_1.4-8                
 ##  [43] compiler_4.4.1              withr_3.0.1                
 ##  [45] doParallel_1.0.17           ConsensusClusterPlus_1.68.0
 ##  [47] backports_1.5.0             BiocParallel_1.38.0        
-##  [49] carData_3.0-5               psych_2.5.6                
-##  [51] ggsignif_0.6.4              MASS_7.3-60.2              
-##  [53] DelayedArray_0.30.1         rjson_0.2.23               
-##  [55] tools_4.4.1                 glue_1.8.0                 
-##  [57] restfulr_0.0.15             nlme_3.1-164               
-##  [59] grid_4.4.1                  cluster_2.1.6              
-##  [61] generics_0.1.3              gtable_0.3.5               
-##  [63] tidyr_1.3.1                 car_3.1-3                  
-##  [65] utf8_1.2.4                  foreach_1.5.2              
-##  [67] pillar_1.9.0                stringr_1.5.1              
-##  [69] limma_3.60.6                logging_0.10-108           
-##  [71] circlize_0.4.16             splines_4.4.1              
-##  [73] tidyselect_1.2.1            ComplexHeatmap_2.20.0      
-##  [75] locfit_1.5-9.10             knitr_1.48                 
-##  [77] edgeR_4.2.2                 SummarizedExperiment_1.34.0
-##  [79] xfun_0.52                   Biobase_2.64.0             
-##  [81] statmod_1.5.0               matrixStats_1.4.1          
-##  [83] stringi_1.8.4               UCSC.utils_1.0.0           
-##  [85] yaml_2.3.10                 evaluate_1.0.1             
-##  [87] codetools_0.2-20            tibble_3.2.1               
-##  [89] cli_3.6.3                   systemfonts_1.2.3          
-##  [91] munsell_0.5.1               jquerylib_0.1.4            
-##  [93] Rcpp_1.0.13                 png_0.1-8                  
-##  [95] XML_3.99-0.17               bitops_1.0-9               
-##  [97] scales_1.3.0                crayon_1.5.3               
-##  [99] GetoptLong_1.0.5            rlang_1.1.4                
-## [101] mnormt_2.1.1</code></pre>
+##  [49] viridis_0.6.5               carData_3.0-5              
+##  [51] psych_2.5.6                 dendextend_1.19.1          
+##  [53] ggsignif_0.6.4              MASS_7.3-60.2              
+##  [55] DelayedArray_0.30.1         rjson_0.2.23               
+##  [57] tools_4.4.1                 glue_1.8.0                 
+##  [59] restfulr_0.0.15             nlme_3.1-164               
+##  [61] grid_4.4.1                  cluster_2.1.6              
+##  [63] generics_0.1.3              gtable_0.3.5               
+##  [65] tidyr_1.3.1                 car_3.1-3                  
+##  [67] utf8_1.2.4                  foreach_1.5.2              
+##  [69] pillar_1.9.0                stringr_1.5.1              
+##  [71] limma_3.60.6                splines_4.4.1              
+##  [73] logging_0.10-108            circlize_0.4.16            
+##  [75] survival_3.6-4              tidyselect_1.2.1           
+##  [77] ComplexHeatmap_2.20.0       locfit_1.5-9.10            
+##  [79] knitr_1.48                  edgeR_4.2.2                
+##  [81] SummarizedExperiment_1.34.0 xfun_0.52                  
+##  [83] ctc_1.78.0                  Biobase_2.64.0             
+##  [85] statmod_1.5.0               matrixStats_1.4.1          
+##  [87] stringi_1.8.4               UCSC.utils_1.0.0           
+##  [89] yaml_2.3.10                 evaluate_1.0.1             
+##  [91] codetools_0.2-20            tibble_3.2.1               
+##  [93] cli_3.6.3                   systemfonts_1.2.3          
+##  [95] munsell_0.5.1               jquerylib_0.1.4            
+##  [97] Rcpp_1.0.13                 png_0.1-8                  
+##  [99] XML_3.99-0.17               mclust_6.1.1               
+## [101] bitops_1.0-9                viridisLite_0.4.2          
+## [103] scales_1.3.0                crayon_1.5.3               
+## [105] GetoptLong_1.0.5            rlang_1.1.4                
+## [107] mnormt_2.1.1</code></pre>
 </div>
 
 

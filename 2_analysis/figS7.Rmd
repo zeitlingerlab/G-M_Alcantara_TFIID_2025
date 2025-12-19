@@ -51,12 +51,12 @@ packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshap
 lapply(packages, library, character.only = TRUE)
 
 # Load lab functions
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/n/projects/sga/analysis/shared_code/caching.r")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
-
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 ```
 
 # Analysis
@@ -68,15 +68,16 @@ source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/script
 ## Load TFIID bigwig files
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-selected_factors <- c("tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "taf9", "taf10", "taf11", "taf12", "taf13")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
-motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
@@ -105,15 +106,15 @@ signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
                       }, mc.cores = 20)
                   }, mc.cores = 20) %>% do.call(c, .) %>% bind_rows()
 
-selected_factors <- rev(c(
-  "tbp_k",
+selected_factors <- c(
+  "tbp",
   "taf10", "taf12",
   "taf4", "taf5",
   "taf9", "taf13",
   "taf11", "taf6", "taf8",
   "taf2", "taf1",
   "taf7", "taf3"
-))
+)
 
 melted_df_dmso <- signal_df_dmso %>%
   reshape2::melt() %>%
@@ -292,7 +293,7 @@ single_gene_dmso_norm_exo_df <- single_gene_dmso_norm_exo_df %>%
 motif_levels <- names(motif_exo_dmso_mat_norm)
 
 factor_colors <- c(
-  "tbp_k"       = "#E12027",
+  "tbp"       = "#E12027",
   "taf10"       = "#893348",
   "taf12"       = "#AA3F70",
   "taf4"    = "#7B317A",

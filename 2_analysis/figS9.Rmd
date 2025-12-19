@@ -54,11 +54,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 #Lab sources
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 ```
 
 # Analysis
@@ -69,16 +70,16 @@ source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
 
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp_k", "taf10", "taf4", "taf12", "taf5", "taf9", "taf13", "taf11", "taf6", "taf8", "taf1", "taf2", "taf7", "taf3", "rpb3", "nelf")
+selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp", "taf10", "taf4", "taf12", "taf5", "taf9", "taf13", "taf11", "taf6", "taf8", "taf1", "taf2", "taf7", "taf3", "rpb3", "nelf")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 
-half_life_df <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")) 
+half_life_df <- get(load("rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")) 
 nrow(half_life_df)
 
 ```
@@ -107,12 +108,12 @@ exo_df <- mclapply(names(bigwig_list_dmso), function(x){
 
 
 filtered_df <- exo_df %>%
-  filter(factor %in% c("tfiib", "tbp_k", "taf4_", "taf6", "taf2", "nelf") & quantile %in% c("q1", "q5"))
+  filter(factor %in% c("tfiib", "tbp", "taf4_", "taf6", "taf2", "nelf") & quantile %in% c("q1", "q5"))
 filtered_df <- filtered_df %>%
   mutate(mod_name = paste0(quantile, strand))
 
 plot_df <- function(df) {
-  df$factor <- factor(df$factor, levels = c("tfiib", "tbp_k", "taf4", "taf6", "taf2", "rpb3", "nelf"))
+  df$factor <- factor(df$factor, levels = c("tfiib", "tbp", "taf4", "taf6", "taf2", "rpb3", "nelf"))
 
   ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
     geom_area(position = "identity", alpha = 0.7, size = 0.3, show.legend = FALSE) +
@@ -129,7 +130,7 @@ plot_df <- function(df) {
       plot.title = element_text(size = 8, hjust = 0.5)
     ) +
     xlab("Distance from TSS (bp)") +
-    ylab("Average RPM") +
+    ylab("Average signal") +
     ggtitle("TBP, TAF2, and RPB3 occupancy at Q1 and Q5 promoters")
 }
 
@@ -154,8 +155,8 @@ sig_df <- mclapply(quantile, function(q) {
     bw <- bigwig_list_dmso[[y]]
     sample_name <- sub("^[^_]+_", "", y)
     
-    if (sample_name %in% c("tbp_k", "rpb3", "nelf")) {
-      sig <- nexus_regionSums(resize(gr, 61, "start"), bw)
+    if (sample_name %in% c("tbp", "rpb3", "nelf")) {
+      sig <- nexus_regionSums(resize(gr, 51, "start"), bw)
     } else {
       sig <- nexus_regionSums(resize(gr, 101, "center"), bw)
     }
@@ -208,7 +209,7 @@ boxplot <- ggplot(sig_df,
   
   scale_fill_manual(values = c("q1" = "indianred3", "q5" = "#2C699B")) +
   theme_cowplot() +
-  ylab("RPM (log2)") +
+  ylab("Signal (log2 + 1)") +
   theme(
     plot.title  = element_text(size = 15, face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1)

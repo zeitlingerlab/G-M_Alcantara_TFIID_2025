@@ -36,6 +36,7 @@ Set working directory and load required libraries and lab functions
 ```{r, warning=F, message=F}
 
 setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+
 options(knitr.figure_dir = "figures/fig3/")
 knitr::opts_chunk$set(
   echo = TRUE,
@@ -54,11 +55,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 #Lab sources
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 
 ```
 
@@ -70,16 +72,15 @@ source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
 
 ## Load TFIID bigwig files
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
-selected_factors <- c("tbp_k", "taf1", "taf2", "taf7")
+selected_factors <- c("tbp", "taf1", "taf2", "taf7")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
-
-motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
@@ -87,7 +88,7 @@ motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analys
 
 ```{r fig 3b, fig.height=4, fig.width=8, warning=F, message=F}
 
-sample_levels <- c("tbp_k", "taf1", "taf2", "taf7")
+sample_levels <- c("tbp", "taf1", "taf2", "taf7")
 
 motif_exo <- mclapply(names(motif_tss_list), function(x){
   motif <- motif_tss_list[[x]]
@@ -109,11 +110,11 @@ motif_exo_df <- do.call(c, motif_exo) %>% bind_rows()
 motif_exo_df <- mutate(motif_exo_df, mod_name=paste0(factor,strand))
 
 combined_df <- motif_exo_df %>%
-  filter(factor %in% c("tbp_k", "taf1", "taf2", "taf7"))
+  filter(factor %in% c("tbp", "taf1", "taf2", "taf7"))
 
 combined_df$factor <- factor(
   combined_df$factor,
-  levels = c("tbp_k", "taf1", "taf2", "taf7")
+  levels = c("tbp", "taf1", "taf2", "taf7")
 )
 combined_df$motif <- factor(
   combined_df$motif,
@@ -121,7 +122,7 @@ combined_df$motif <- factor(
 )
 
 combined_df$plot_group <- ifelse(
-  combined_df$factor == "tbp_k",
+  combined_df$factor == "tbp",
   "TBP",
   "TAFs"
 )
@@ -137,7 +138,7 @@ plot_exo_metapeak <- function(df, title = "") {
   ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
     geom_area(position = "identity", alpha = 0.5) +
     scale_fill_manual(values = c(
-      "tbp_k+"       = "#E12027", "tbp_k-"       = "#E12027",
+      "tbp+"       = "#E12027", "tbp-"       = "#E12027",
       "taf1+" = "#918163", "taf1-" = "#918163",
       "taf2+"        = "#B65933", "taf2-"        = "#B65933",
       "taf7+"        = "#FFD700", "taf7-"        = "#FFD700"
@@ -145,7 +146,7 @@ plot_exo_metapeak <- function(df, title = "") {
     geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
     ggtitle(title) +
     xlab("Distance from TSS (bp)") +
-    ylab("Average RPM") +
+    ylab("Average signal") +
     facet_grid(
       plot_group ~ motif,
       scales = "free_y",
@@ -181,10 +182,10 @@ print(metapeak_plot)
 
 ```{r fig 3c, fig.height=2, fig.width=10, warning=F, message=F}
 
-tbp_bw <- list(pos = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bw_simon_short_R/kc167_nt_tbp_rpm_combined_positive.bw",
-               neg = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bw_simon_short_R/kc167_nt_tbp_rpm_combined_negative.bw")
+tbp_bw <- list(pos = "merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
+               neg = "merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
 
-narrow_tss$tbp <- nexus_regionSums(resize(narrow_tss, 101, "center"), tbp_bw)
+narrow_tss$tbp <- nexus_regionSums(resize(narrow_tss, 81, "center"), tbp_bw)
 narrow_tss <- narrow_tss[order(narrow_tss$tbp, decreasing = T)]
 threshold <- quantile(narrow_tss$tbp, probs = 0.1)
 high_tss <- narrow_tss[narrow_tss$tbp > threshold]
@@ -198,9 +199,6 @@ norm_matrix <- t(apply(combined_matrix, 1, function(v) {
   rank(v) / length(v)
 }))
 
-smooth_rows <- function(v, k = 1) zoo::rollapply(v, k, mean, fill = "extend", align = "center")
-norm_matrix <- t(apply(norm_matrix, 1, smooth_rows, k = 5))
-
 clustered <- kmeans(norm_matrix, centers = 4, nstart = 100, iter.max = 60)
 clusters <- as.character(1:4)
   
@@ -213,7 +211,7 @@ cluster_df <- lapply(clusters,  function(x){
 cluster_exo <- 
   mclapply(clusters, function(y){
   gr <- tss[tss$fb_t_id %in% subset(cluster_df, type == y)$fb_t_id,]
-  exo_df <- exo_metapeak(gr, bigwig_list_dmso$dmso_tbp_k, 150, 151, paste("tbp at",y), 5)
+  exo_df <- exo_metapeak(gr, bigwig_list_dmso$dmso_tbp, 150, 151, paste("tbp at",y), 5)
   exo_df <- dplyr::mutate(exo_df, factor="tbp",
                                   cluster=y)
   return(exo_df)
@@ -235,7 +233,7 @@ plot_exo_metapeak <- function(df, pos.col, neg.col, name){
          theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
                panel.background = element_blank(), axis.line.x = element_line(colour = "black"),
                axis.line.y = element_line(colour = "black")) +
-         xlab("Distance from TSS (bp)") + ylab("Average RPM") +
+         xlab("Distance from TSS (bp)") + ylab("Average signal") +
          facet_grid(factor~cluster, scales = "free_y")
          
          x
@@ -247,7 +245,7 @@ tbp_metapeak <- plot_exo_metapeak(dplyr::filter(cluster_exo, factor == "tbp"), "
 
 ## Figure 3D. 
 
-```{r fig 3d, fig.height=3, fig.width=3, warning=F, message=F}
+```{r fig 3d, fig.height=3, fig.width=3, warning=F, message=F, include=FALSE}
 
 matrix_list <- mclapply(1:4, function(x){
   gr <- tss[tss$fb_t_id %in% subset(cluster_df, type == x)$fb_t_id,]
@@ -292,7 +290,7 @@ tbp_hmps <- grid.arrange(tbp_1, tbp_2, tbp_3, tbp_4, ncol=4)
 ```{r fig 3e, fig.height=10, fig.width=10, warning=F, message=F}
 
 cage_valid_tss <- narrow_tss
-promoter_table <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/promoter_elements.txt", header = T, stringsAsFactors = T)
+promoter_table <- read.table("rdata/promoter_elements.txt", header = T, stringsAsFactors = T)
 
 find_motif <- function(motif_name, fb_t_id, group_name, mismatch=0) {
   
@@ -396,7 +394,6 @@ get_motif_enrichment <- function(test_tx,control_tx, group, motif, mismatch =0){
 
 clean_motif_table <- function(results.df, pval_cutoff = 0.05) {
   
-  # Safely coerce to numeric
   results.df$pvalue <- suppressWarnings(as.numeric(results.df$pvalue))
   results.df$pvalue[is.na(results.df$pvalue)] <- 1
   
@@ -407,13 +404,11 @@ clean_motif_table <- function(results.df, pval_cutoff = 0.05) {
   
   results.df$star <- ifelse(results.df$padj < pval_cutoff, "*", "")
   
-  # Clean up enrichment
   results.df$enrichment <- suppressWarnings(as.numeric(results.df$enrichment))
   results.df$enrichment[results.df$test_type == "depletion"] <- 
     -1 * results.df$enrichment[results.df$test_type == "depletion"]
   results.df$enrichment[is.infinite(results.df$enrichment)] <- NA
   
-  # Replace NA enrichment values with min/max if significant
   min_enr <- min(results.df$enrichment, na.rm = TRUE)
   max_enr <- max(results.df$enrichment, na.rm = TRUE)
   
@@ -441,7 +436,7 @@ enrichment_heatmap <- function(data.frame){
               coord_fixed()
   }
 
-promoters <- read.table("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/promoter_elements.txt", header = T, stringsAsFactors = T)  # <- loading core promoter elements information
+promoters <- read.table("rdata/promoter_elements.txt", header = T, stringsAsFactors = T)  # <- loading core promoter elements information
 motifs <- promoters$name
 print(promoters)
 
@@ -566,7 +561,7 @@ get_logo <- function(tss){
                         cols=c("indianred3", "#FDCC4E", "#2C699B", "black"))
   seq <- as.vector(getSeq(Dmelanogaster, resize(tss, 81, "center")))
   ggseqlogo(seq, col_scheme=cs2) +
-    ylim(0, 1) +   # <<--- FIXED MAX = 1
+    ylim(0, 1) +  
     theme(
       axis.text.x = element_text(size = 6),
       axis.ticks.x = element_line()

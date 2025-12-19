@@ -1,2 +1,0 @@
-sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
-kc167_triptolide_nc2a_40_nexus_1	43941779	58290838	2560636	5410026	NA	NA	53	NA

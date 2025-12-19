@@ -1,2 +1,0 @@
-sample_name	original_fastq_count	processed_fastq_count	unaligned_read_count	deduplicated_read_count	duplicated_read_count	uniqueness	genome_coverage	percent_sequenced
-kc167_triptolide_mot1_60_nexus_1	36701499	51908488	2119212	14366506	NA	NA	81.1	NA

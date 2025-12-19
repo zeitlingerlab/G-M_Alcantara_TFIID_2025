@@ -53,11 +53,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 #Lab sources
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 ```
 
 # Analysis
@@ -67,16 +68,15 @@ source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
 ```{r load info, warning=FALSE, message=FALSE}
 
 ## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-bw_df <- read.csv("rdata/bigwig_file_paths_simon.csv")
-
-selected_factors <- c("tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 ```
@@ -131,7 +131,7 @@ plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
     geom_area(position = "identity", show.legend = FALSE) +
     scale_fill_manual(values = c(pos.col, neg.col)) +
     ggtitle(name) +
-    xlab("Distance from TSS (bp)") + ylab("Reads per million") +
+    xlab("Distance from TSS (bp)") + ylab("Average signal") +
     ylim(-1 * (ymax + ymax / 10), ymax + ymax / 10) +
     geom_point(aes(x = tss_distance, y = position), size = 0.5) +
     geom_text_repel(aes(x = tss_distance, y = label_position, label = label), size = 3) +
@@ -140,9 +140,9 @@ plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
           axis.line = element_line(colour = "black"))
 }
 
-factors <- c("tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
 
-colors <- c("tbp_k" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+colors <- c("tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
             "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
             "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
             "taf12" = "#AA3F70", "taf13" = "#B65933")
@@ -166,7 +166,7 @@ plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
     facet_wrap(~factor, ncol = 1, scales = "free_y") +
     ggtitle(name) +
     xlab("Distance from TSS (bp)") +
-    ylab("Reads per million") +
+    ylab("Average signal") +
     theme_minimal(base_size = 8) +
 theme(
   panel.grid = element_blank(),
@@ -199,19 +199,13 @@ print(combined_exo_plot)
 ```{r fig 2b, fig.height=5, fig.width=7, warning=F, message=F}
 
 desired_order <- c(
-  "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7",
+  "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7",
   "taf8", "taf9", "taf10", "taf11", "taf12", "taf13"
 )
 
 reorder_bigwig_list <- function(lst, order_vec) {
-
-  # strip condition prefix in names
   clean_names <- sub("^(dmso_|nt_|triptolide_|dmso_nt_)", "", names(lst))
-
-  # determine index according to desired order
   idx <- match(order_vec, clean_names)
-
-  # keep only those that exist and reorder
   lst[idx[!is.na(idx)]]
 }
 

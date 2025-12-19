@@ -1,0 +1,209 @@
+---
+title: "Figure S4"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=F}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+options(knitr.figure_dir = "figures/figS4/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
+lapply(packages, library, character.only = TRUE)
+
+#Lab sources
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, warning=FALSE, message=FALSE}
+
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
+
+selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+# Load kc167 TSS data
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+
+```
+
+## Figure S4.
+
+```{r fig s4, fig.height=15, fig.width=10, warning=F, message=F}
+
+exo_list <- mclapply(names(bigwig_list_tri), function(x) {
+  bw <- bigwig_list_tri[[x]]
+  new_df <- exo_metapeak(narrow_tss, bw, 200, 201, x, smooth = 5)
+  factor_name <- sub("^[^_]+_", "", x)
+  condition_name <- sub("_.*", "", x)
+
+  dplyr::mutate(new_df,
+                factor = factor_name,
+                condition = condition_name)
+}, mc.cores = 20)
+
+exo_df <- bind_rows(exo_list) %>%
+  dplyr::mutate(mod_name = paste0(sample_name, strand))
+
+local_maxima <- function(x) {
+  y <- diff(c(-Inf, x)) > 0
+  which(diff(c(y, FALSE)) < 0)
+}
+
+top_n_peaks_per_strand <- function(df, n = 5) {
+
+  peak_idx <- local_maxima(abs(df$reads))
+  peaks <- df[peak_idx, , drop = FALSE]
+
+  peaks %>%
+    dplyr::group_by(strand) %>%
+    dplyr::slice_max(
+      order_by = abs(reads),
+      n = n,
+      with_ties = FALSE
+    ) %>%
+    dplyr::ungroup()
+}
+
+plot_exo_metapeak <- function(metapeak,
+                              pos.col,
+                              neg.col,
+                              name,
+                              n_peaks = 5,
+                              label_peaks = TRUE) {
+
+  metapeak$strand <- factor(metapeak$strand, levels = c("+", "-"))
+
+  peak_df <- top_n_peaks_per_strand(metapeak, n = n_peaks)
+
+  ymax <- max(abs(metapeak$reads), na.rm = TRUE)
+  peak_df$label_y <- ifelse(
+    peak_df$strand == "+",
+    peak_df$reads + ymax * 0.06,
+    peak_df$reads - ymax * 0.06
+  )
+
+  p <- ggplot(metapeak, aes(x = tss_distance, y = reads)) +
+    geom_area(
+      aes(fill = strand),
+      position = "identity",
+      show.legend = FALSE
+    ) +
+    scale_fill_manual(values = c("+" = pos.col, "-" = neg.col)) +
+    geom_vline(xintercept = 0, linetype = "dashed", color = "black") +
+
+    geom_point(
+      data = peak_df,
+      aes(x = tss_distance, y = reads),
+      size = 0.7,
+      color = "black"
+    ) +
+
+    { if (label_peaks)
+        ggrepel::geom_text_repel(
+          data = peak_df,
+          aes(x = tss_distance, y = label_y, label = tss_distance),
+          size = 2.2,
+          segment.size = 0.25,
+          max.overlaps = Inf
+        )
+    } +
+
+    facet_wrap(~factor, ncol = 1, scales = "free_y") +
+    ggtitle(name) +
+    xlab("Distance from TSS (bp)") +
+    ylab("Average signal") +
+    theme_minimal(base_size = 8) +
+    theme(
+      panel.grid = element_blank(),
+      axis.line = element_line(colour = "black", linewidth = 0.4),
+      axis.ticks = element_line(color = "black", linewidth = 0.3),
+      axis.ticks.length = unit(2, "pt"),
+      axis.title = element_text(size = 8),
+      axis.text.x = element_text(size = 8, color = "black", margin = margin(t = 2)),
+      axis.text.y = element_text(size = 8, color = "black", margin = margin(r = 2)),
+      strip.text = element_text(size = 8, face = "bold"),
+      plot.title = element_text(size = 8),
+      legend.position = "none"
+    )
+
+  return(p)
+}
+
+factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+
+colors <- c("tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+            "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
+            "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
+            "taf12" = "#AA3F70", "taf13" = "#B65933")
+
+metapeak_plots <- lapply(factors, function(fac) {
+  df <- dplyr::filter(exo_df, factor == fac)
+  plot_exo_metapeak(df, colors[[fac]], colors[[fac]], fac)
+})
+
+combined_exo_plot <- cowplot::plot_grid(plotlist = metapeak_plots, ncol = 2)
+print(combined_exo_plot)
+
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

@@ -53,11 +53,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 # Load lab functions
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/n/projects/sga/analysis/shared_code/caching.r")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 ```
 
 # Analysis
@@ -67,9 +68,9 @@ source("/n/projects/sga/analysis/shared_code/knitr_common.r")
 ```{r load info, warning=FALSE}
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
-motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
@@ -77,7 +78,7 @@ motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analys
 
 ```{r s5a, fig.height=3.5, fig.width=8, warning=F, message=F}
 
-motif_tss_list <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData"))
+motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 get_heatmap <- function(tss, window, name) {
   seq <- getSeq(Dmelanogaster, resize(tss, window, "center"))
@@ -216,10 +217,10 @@ print(expression_plot)
 
 ```{r fig S5d, fig.height=3, fig.width=7, warning=F, message=F}
 
-cage_bw <- list(pos="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_positive.bw",
-                neg="/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/merge_bamfiles/kc167_cage_sga_rpm_combined_negative.bw")
+cage_bw <- list(pos="merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
+                neg="merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
 
-r_tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData")) %>% resize(., 1, "center")
+r_tss <- get(load("rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData")) %>% resize(., 1, "center")
 
 new_list <- list(tata=r_tss[r_tss$fb_t_id %in% motif_tss_list$tata$fb_t_id],
                  dpr=r_tss[r_tss$fb_t_id %in% motif_tss_list$dpr$fb_t_id],
@@ -244,7 +245,7 @@ plot_exo <- function(df) {
     facet_wrap(~motif, scales = "fixed", ncol = 4) +
     scale_color_manual(values = c("+" = "#4281C3", "-" = "#A81F24")) +
     xlab("Distance from TSS (bp)") + 
-    ylab("Average RPM") +
+    ylab("Average signal") +
     theme_cowplot(font_size = 8) +
     theme(
       axis.text = element_text(size = 8),

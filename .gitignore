@@ -16,6 +16,7 @@
 2_analysis/merge_bw_sga
 2_analysis/merge_bw_sga_before
 2_analysis/merge_test
+2_analysis/merged_bw
 2_analysis/scripts/kc167_triptolide_taf1_rpm_merged_positive.bw
 2_analysis/scripts/kc167_triptolide_taf1_rpm_merged_negative.bw
 2_analysis/scripts/kc167_dmso_taf1_rpm_merged_positive.bw
@@ -28,3 +29,6 @@ public
 2_analysis/merge_bw_simon_short_final
 2_analysis/merge_bw_simon_short_R
 2_analysis/old_scripts
+1_processing/GEO_submission_2
+1_processing/GEO_submission_3
+0_setup/misc

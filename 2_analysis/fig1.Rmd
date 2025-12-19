@@ -53,12 +53,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 # Load lab functions
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/n/projects/sga/analysis/shared_code/caching.r")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
-source("/n/projects/sga/analysis/shared_code/one_layer_heatmap.r")
-source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/scripts/load_bigwig.R")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 
 ```
 
@@ -69,17 +69,17 @@ source("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/script
 ```{r load info, warning=FALSE}
 
 ## Load TFIID bigwig files
-bw_df <- read.csv("rdata/bigwig_file_paths_simon.csv")
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
 selected_factors <- c(
-  "tfiia", "tfiib", "tfiif", "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "tfiia", "tfiib", "tfiif", "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
   "taf9", "taf10", "taf11", "taf12", "taf13", "rpb3")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 ```
@@ -90,7 +90,7 @@ narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 Trf2_tss <- tss[tss$gene_name == "Trf2"]
 
-Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp_k", "triptolide_taf2")]), function(x){
+Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp", "triptolide_taf2")]), function(x){
   bw <- bigwig_list_tri[[x]]
   new_df <- exo_metapeak(Trf2_tss, bw, 150, 151, x, smooth = 5)
                       
@@ -109,7 +109,9 @@ Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp_k", "triptolide_
 
 Trf2_plot <- ggplot(Trf2_exo_df, aes(tss_distance, reads, fill=strand)) + geom_col() +
   scale_fill_manual(values = c("#4281C3", "#A81F24")) +
-   facet_wrap(~factor, scales = "free_y", ncol = 1) + theme_cowplot()
+   facet_wrap(~factor, scales = "free_y", ncol = 1) +         
+   xlab("Distance from TSS (bp)") + ylab("Normalized signal") +
+   theme_cowplot() 
 
 Trf2_plot
 
@@ -148,10 +150,10 @@ exo_matrix_norm_pergene <- lapply(exo_matrix_list, normalize_exo_matrix)
 names(exo_matrix_norm_pergene) <- sub("^dmso_", "", names(exo_matrix_norm_pergene))
 
 factors <- c(
-  "tbp_k", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
   "taf9", "taf10", "taf11", "taf12", "taf13")
 
-colors <- c("tbp_k" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+colors <- c("tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
             "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
             "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
             "taf12" = "#AA3F70", "taf13" = "#B65933")
@@ -191,34 +193,44 @@ pic_sig_tri <- mclapply(names(bigwig_list_tri), function(x){
 tfiid_norm_df_tri <- pic_sig_tri[c(1:19)]
 tfiid_norm_df_tri[,2:19] <- log2(tfiid_norm_df_tri[,2:19]+1)
 pic_cor_tri <- cor(tfiid_norm_df_tri[,2:19], method = "pearson") 
-pic_cor_tri
-
 tfiid_cor_tri <- cor(tfiid_norm_df_tri[,6:19], method = "pearson") 
-tfiid_cor_tri
 
-#Median
 round(median(pic_cor_tri), 2)
-round(min(pic_cor_tri), 2)
 round(median(tfiid_cor_tri), 2)
-round(min(tfiid_cor_tri), 2)
 
-tfiid_d_tri <- hclust(as.dist(1-pic_cor_tri), method="ward.D") # -> Cluster
+tfiid_d_tri <- hclust(as.dist(1 - pic_cor_tri), method = "ward.D")
 ord_tri <- tfiid_d_tri$order
 pic_cor_tri_ordered <- pic_cor_tri[ord_tri, ord_tri]
 
-get_lower_tri <- function(cormat){
-  cormat[upper.tri(cormat)] <- NA
-  return(cormat)
-}
-lower_tri <- get_lower_tri(pic_cor_tri_ordered)
+# -------------------------------------------------------------------
+# 3. Keep only the upper triangle
+# -------------------------------------------------------------------
+pic_cor_tri_upper <- pic_cor_tri_ordered
+pic_cor_tri_upper[lower.tri(pic_cor_tri_upper)] <- NA
 
-# 6. Melt and reorder factor levels
-tfiid_melt_tri <- reshape2::melt(lower_tri, na.rm = TRUE)
-tfiid_melt_tri$Var1 <- factor(tfiid_melt_tri$Var1, levels = rownames(pic_cor_tri_ordered))
-tfiid_melt_tri$Var2 <- factor(tfiid_melt_tri$Var2, levels = colnames(pic_cor_tri_ordered))
+# -------------------------------------------------------------------
+# 4. Melt for ggplot
+# -------------------------------------------------------------------
+tfiid_melt_tri <- melt(pic_cor_tri_upper, na.rm = TRUE)
 
-# 7. Plot heatmap aligned to dendrogram
-tfiid_cor_plot_tri <- ggplot(data = tfiid_melt_tri, aes(Var2, Var1, fill = value)) +
+# -------------------------------------------------------------------
+# 5. Reverse factor levels on both axes 
+#    → This makes the triangle oriented like your example figure
+# -------------------------------------------------------------------
+tfiid_melt_tri$Var1 <- factor(
+  tfiid_melt_tri$Var1,
+  levels = rev(rownames(pic_cor_tri_ordered))
+)
+
+tfiid_melt_tri$Var2 <- factor(
+  tfiid_melt_tri$Var2,
+  levels = rev(colnames(pic_cor_tri_ordered))
+)
+
+# -------------------------------------------------------------------
+# 6. Plot the correlation heatmap
+# -------------------------------------------------------------------
+tfiid_cor_plot_tri <- ggplot(tfiid_melt_tri, aes(Var2, Var1, fill = value)) +
   geom_tile(color = "black") +
   scale_fill_gradient(
     low = "yellow",
@@ -235,16 +247,11 @@ tfiid_cor_plot_tri <- ggplot(data = tfiid_melt_tri, aes(Var2, Var1, fill = value
   coord_fixed() +
   labs(x = "Others", y = "TFIID")
 
+# Print heatmap
 tfiid_cor_plot_tri
 
-# Simple dendrogram
 plot(tfiid_d_tri, 
-     main = "Hierarchical Clustering (Triptolide)", 
-     xlab = "", 
-     sub = "", 
-     cex = 0.8)
-
-
+     main = "Hierarchical Clustering (Triptolide)", xlab = "", sub = "", cex = 0.8)
 ```
 
 # Session Info

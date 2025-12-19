@@ -49,10 +49,12 @@ packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape
 lapply(packages, library, character.only = TRUE)
 
 # Load lab functions
-source("/n/projects/mw2098/shared_code/rscripts/granges_common.r")
-source("/n/projects/mw2098/shared_code/rscripts/metapeak_common.r")
-source("/n/projects/sga/analysis/shared_code/caching.r")
-source("/n/projects/sga/analysis/shared_code/knitr_common.r")
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
 
 ```
 
@@ -63,7 +65,7 @@ source("/n/projects/sga/analysis/shared_code/knitr_common.r")
 ```{r}
 
 # Parameters
-base_path <- "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/bw_was/"
+base_path <- "bw_was/"
 conditions <- c("dmso", "triptolide")
 types <- c("control", "5min", "10min", "20min", "30min")
 reps <- c("1", "2")
@@ -95,7 +97,7 @@ build_polii_bw_list <- function(conditions, types, reps, base_path) {
 # Run
 polii_bw_list <- build_polii_bw_list(conditions, types, reps, base_path)
 
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
 tss <- tss[tss$interquantile_width <= 11,]
 
 polii_dmso <- list(control1=polii_bw_list$dmso_control_1, control2=polii_bw_list$dmso_control_2)
@@ -133,7 +135,7 @@ mcols(tss) <- cbind(mcols(tss), sig_df_info, pol_dis_info)
 
 threshold <- quantile(mcols(tss)$avg_sig, probs = 0.3, na.rm = TRUE)
 
-selected_tss <- tss[with(mcols(tss), avg_sig >= 30 & dis >= 20 & dis <= 100 & polii_width > 0 & polii_width <= 80)]
+selected_tss <- tss[with(mcols(tss), avg_sig >= 20 & dis >= 15 & dis <= 100 & polii_width > 0 & polii_width <= 60)]
 
 polii_mid <- GRanges(ranges = IRanges(start = selected_tss$polii_mid, end = selected_tss$polii_mid),
                      seqnames = seqnames(selected_tss), strand = strand(selected_tss), 
@@ -240,10 +242,10 @@ half_life_df$quantile[half_life_df$rank > as.numeric(quantile(half_life_df$rank,
 half_life_df$quantile[half_life_df$rank > as.numeric(quantile(half_life_df$rank, 0.8))] <- "q5"
 
 half_life_df$half_life <- ifelse(half_life_df$half_life > 60 | half_life_df$half_life < 0, 60, half_life_df$half_life)
-save(half_life_df, file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")
+save(half_life_df, file = "rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData")
 write.csv(
   half_life_df[, c("gene_name", "fb_g_id", "fb_t_id", "half_life", "quantile", "dominant_ctss.pos")],
-  file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/kc167_paused_polii_half_life_dm6_with_quantile.csv",
+  file = "rdata/kc167_paused_polii_half_life_dm6_with_quantile.csv",
   row.names = FALSE
 )
 
