@@ -32,3 +32,7 @@ public
 1_processing/GEO_submission_2
 1_processing/GEO_submission_3
 0_setup/misc
+2_analysis/bigwigs
+2_analysis/half_life_pol2_bw/
+2_analysis/rdata
+2_analysis/cage_bam

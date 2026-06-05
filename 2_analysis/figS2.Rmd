@@ -26,16 +26,13 @@ header-includes:
 editor_options:
   chunk_output_type: console
 ---
-
 **Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
-
-Figure S2. 
 
 # Environment Setup
 
 Set working directory and load required libraries and lab functions
 
-```{r setup, warning=FALSE, message=FALSE, include=FALSE}
+```{r, warning=F, message=F, include=FALSE}
 
 setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
 options(knitr.figure_dir = "figures/figS2/")
@@ -49,30 +46,11 @@ knitr::opts_chunk$set(
 )
 
 # Load libraries
-packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
-              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
+packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2", "tidyr",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "matrixStats",
               "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
-              "gridExtra", "ggrepel", "showtext", "sysfonts")
+              "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
 lapply(packages, library, character.only = TRUE)
-
-
-# Detect system sans font (Arial equivalent)
-possible_fonts <- c(
-  "/usr/share/fonts/urw-base35/NimbusSans-Regular.otf",
-  "/usr/share/fonts/google-droid/DroidSans.ttf"
-)
-font_path <- possible_fonts[file.exists(possible_fonts)][1]
-
-if (!is.na(font_path) && file.exists(font_path)) {
-  sysfonts::font_add("Arial", regular = font_path)
-  message(paste("Using font:", font_path))
-} else {
-  warning("No Arial-like font found. Using default sans font instead.")
-}
-
-# Enable smooth, high-DPI text rendering
-showtext_opts(dpi = 600)
-showtext_auto(enable = TRUE)
 
 source("scripts/granges_common.r")
 source("scripts/metapeak_common.r")
@@ -80,103 +58,302 @@ source("scripts/caching.r")
 source("scripts/knitr_common.r")
 source("scripts/load_bigwig.R")
 source("scripts/one_layer_heatmap.r")
+
+# Load kc167 TSS data
+tss <- get(load("rdata/cage_tss_no_resized.RData"))
+
 ```
 
 # Analysis
 
-## Loading samples and necessary data sets
+## Figure S2A.
 
-```{r load info, message=FALSE, warning=FALSE, include=F}
+```{r fig s2a, fig.width=6, fig.height=8, warning=F, message=F}
 
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
-narrow_tss <- tss[tss$interquantile_width <= 11,]
+cage_bw <- list(pos="merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
+                neg="merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
+
+tss <- tss %>%
+  plyranges::arrange(interquantile_width)
+
+cage_exo_mat <- exo_metapeak_matrix(resize(tss, 1, "center"), cage_bw, 150, 151)
+
+matrix_norm_quantile <- function(mat_list, p_low=0.01, p_high=0.99) {
+  norm_one <- function(mat) {
+    lg <- log2(mat + 1)
+    lo <- rowQuantiles(lg, probs=p_low)
+    hi <- rowQuantiles(lg, probs=p_high)
+    lg2 <- sweep(lg,    1, lo, "-")
+    lg2 <- sweep(lg2, 1, hi - lo, "/")
+    lg2[lg2 < 0] <- 0
+    lg2[lg2 > 1] <- 1
+    return(lg2)
+  }
+  
+  list(
+    pos = norm_one(mat_list$pos),
+    neg = norm_one(mat_list$neg)
+  )
+}
+
+matrix_norm_quantile_gamma <- function(mat_list, p_low=0.01, p_high=0.99, gamma=0.5) {
+  tmp <- matrix_norm_quantile(mat_list, p_low, p_high)
+  tmp$pos <- tmp$pos ^ gamma
+  tmp$neg <- tmp$neg ^ gamma
+  tmp
+}
+
+matrix_norm <- matrix_norm_quantile_gamma(cage_exo_mat, 0.01, 0.99, gamma=0.6)
+
+iqw <- tss$interquantile_width
+boundary_idx <- which(iqw > 11)[1]
+n_rows <- nrow(matrix_norm$pos)
+boundary_idx_plot <- n_rows - boundary_idx + 1
+
+pos.colors <- colorRampPalette(c("white", "grey"))(100)
+neg.colors <- paste0(colorRampPalette(c("white", "blue"))(100), "10")
+
+draw_heatmap <- function(matrix, title = "", pos_col = pos.colors, neg_col = neg.colors) {
+  par(mar = c(4, 4, 4, 2), bg = "white")
+
+  n_rows <- nrow(matrix$pos)
+  n_cols <- ncol(matrix$pos)
+
+  pos_mat <- t(matrix$pos[n_rows:1, ])
+  neg_mat <- t(matrix$neg[n_rows:1, ])
+
+  x_axis <- seq(-150, 150, length.out = n_cols)
+  y_axis <- 1:n_rows
+
+  image(x = x_axis,
+        y = y_axis,
+        z = pos_mat,
+        col = pos_col,
+        useRaster = TRUE,
+        axes = FALSE,
+        xlab = "Posición relativa al TSS",
+        ylab = "Genes ordenados",
+        main = title)
+
+    image(x = x_axis,
+        y = y_axis,
+        z = neg_mat,
+        col = neg_col,
+        useRaster = TRUE,
+        add = TRUE)
+
+  axis(1, at = seq(-150, 150, 75), col = "black", col.axis = "black")
+  axis(2, at = seq(1, n_rows, length.out = 5),
+       labels = round(seq(n_rows, 1, length.out = 5)),
+       col = "black", col.axis = "black")
+
+  abline(h = boundary_idx_plot, col = "darkgreen", lty = 2, lwd = 0.5)
+
+  box()
+}
+
+draw_heatmap(matrix_norm, "Heatmap CAGE-Exo Normalizado")
 
 ```
 
-## Figure S1B.
+## Figure S2B.
 
-```{r figS1b, fig.height=12, fig.width=12, warning=F, message=F}
+```{r fig s2b, fig.height=7, fig.width=6, warning=F, message=F}
 
-replicate_info <- list(
-  tbp  = c("tbp_k_nexus_1", "tbp_k_nexus_3"),
-  taf1 = c("taf1_p1_nexus_1", "taf1_p1_nexus_2"),
-  taf2 = c("taf2_nexus_1", "taf2_nexus_3"),
-  taf3 = c("taf3_nexus_2", "taf3_nexus_3"),
-  taf4 = c("taf4_nexus_1", "taf4_nexus_3"),
-  taf5 = c("taf5_ap_nexus_2", "taf5_ap_nexus_3"),
-  taf6 = c("taf6_nexus_1", "taf6_nexus_3"),
-  taf7 = c("taf7_nexus_1", "taf7_nexus_3"),
-  taf8 = c("taf8_nexus_2", "taf8_nexus_3"),
-  taf9 = c("taf9_nexus_1", "taf9_nexus_3"),
-  taf10 = c("taf10_nexus_1", "taf10_nexus_2"),
-  taf11 = c("taf11_nexus_2", "taf11_nexus_3"),
-  taf12 = c("taf12_nexus_1", "taf12_nexus_2"),
-  taf13 = c("taf13_nexus_1", "taf13_nexus_3")
-)
+r_tss <- tss %>%
+  resize(width = 1, fix = "center") %>%
+  mutate(type = ifelse(interquantile_width <= 11, "narrow", "broad"))
 
-# Base path
-base_path <- "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/1_processing/bw/kc167_triptolide_"
+exo_df <- split(r_tss, r_tss$type) %>%
+  lapply(function(gr) exo_metapeak(gr, cage_bw, upstream = 101, downstream = 100, sample_name = "", smooth = NA)) %>%
+  bind_rows(.id = "type")
 
-load_replicate_df <- function(protein, tags) {
-  rep1 <- list(
-    pos = paste0(base_path, tags[1], "_positive.bw"),
-    neg = paste0(base_path, tags[1], "_negative.bw")
+ggplot(exo_df, aes(x = tss_distance, y = reads, fill = strand)) +
+  geom_col(width = 1, alpha = 0.8, position = "identity") + 
+  facet_wrap(~type, scales = "free_y", ncol = 1) +
+  theme_cowplot() +
+  labs(
+    title = "CAGE-Exo metapeaks at Narrow vs. Broad Promoters",
+    x = "Distance from TSS (bp)",
+    y = "Average Reads",
+    fill = "Strand"
+  ) +
+  scale_fill_manual(values = c("+" = "#E12027", "-" = "#1B9E77")) +
+  theme(
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
+    axis.text = element_text(size = 10),
+    strip.text = element_text(face = "bold"),
+    panel.grid = element_blank()
   )
-  rep2 <- list(
-    pos = paste0(base_path, tags[2], "_positive.bw"),
-    neg = paste0(base_path, tags[2], "_negative.bw")
-  )
-  data.frame(
-    fb_t_id = tss$fb_t_id,
-    rep1 = nexus_regionSums(resize(tss, 101, "center"), rep1),
-    rep2 = nexus_regionSums(resize(tss, 101, "center"), rep2)
-  )
+
+```
+
+## Figure S2C.
+
+```{r fig 2Sc}
+
+tss <- get(load("rdata/cage_tss.RData"))
+
+promoter_table <- read.table("rdata/promoter_elements.txt", header = T, stringsAsFactors = T)
+
+narrow_tss <- tss[tss$interquantile_width <= 11] %>% dplyr::mutate(type="narrow")
+broad_tss <- tss[tss$interquantile_width > 11] %>% dplyr::mutate(type="broad")
+
+new_cluster_gr <- c(narrow_tss, broad_tss)
+
+types <- c("narrow", "broad")
+motifs <- promoter_table$name
+print(motifs)
+
+motif_levels <- c("TATA","Inr", "MTE", "DPE", "PB", "TCT", "DRE", "Motif1", "Motif6", "Motif7")
+
+find_motif <- function(motif_name, gene_name, group_name, mismatch=0) {
+  
+  motif_info <- subset(promoter_table, name == motif_name)
+  motif <- DNAString(motif_info$motif)
+  up_dis <- motif_info$window_start
+  down_dis <- motif_info$window_end
+  
+  gene_tss <- tss[tss$gene_name %in% gene_name]
+  
+  if(up_dis >= 0 & down_dis >=0){
+    tss_r <- resize(gene_tss, down_dis, "start") %>%
+      resize(., down_dis - up_dis, "end")
+  }
+  if(up_dis < 0 & down_dis >=0){
+    tss_r <- resize(gene_tss, down_dis, "start") %>%
+      resize(., abs(up_dis)+down_dis, "end")
+  }
+  if(up_dis < 0 & down_dis <0){
+    tss_r <- resize(gene_tss, abs(up_dis), "end") %>%
+      resize(., abs(up_dis)-abs(down_dis), "start")
+  }
+  
+  promoter_seq <- getSeq(Dmelanogaster, tss_r)
+  names(promoter_seq) <- tss_r$gene_name
+  
+  count_df <- vcountPattern(motif, promoter_seq, fixed = FALSE, min.mismatch = 0, max.mismatch = mismatch) %>%
+    data.frame(gene_name = gene_name, count =., motif_name=motif_name, group=group_name) 
+  
+  motif_enrich <- ddply(count_df, .(motif_name, group), plyr::summarize, with_motif = sum(count != 0), without_motif = sum(count == 0))
+  motif_enrich
 }
 
-# Load all replicate data frames into a list
-df_list <- mclapply(names(replicate_info), function(protein) {
-  load_replicate_df(protein, replicate_info[[protein]])
-}, mc.cores = 20)
-names(df_list) <- names(replicate_info)
+proportion_test <- function(values, enrichment = TRUE) {
+  stopifnot(is.logical(enrichment))
+  m <- matrix(values, nrow = 2, byrow = TRUE)
+  alt.test <- ifelse(enrichment, "greater", "less")
+  fisher.test(m, alternative = alt.test)$p.value
+}
 
-plot_correlation <- function(df, name){
-  ggplot(df, aes(x = log2(rep1 + 1), y = log2(rep2 + 1))) + 
-    geom_point(size = 0.3) +
-    stat_smooth(method = lm, se = TRUE, color = "blue", size = 0.4, fill = "blue") +
-    ggpubr::stat_cor(method = "pearson", size = 5, aes(label = ..r.label..)) +  # FIXED
-    ggtitle(name) +
+single_motif_test <- function(row.df, enrichment) {
+  proportion_test(as.numeric(c(row.df$s1_W, row.df$s1_WO, row.df$s2_W, row.df$s2_WO)), 
+                  enrichment)
+}
+
+motif_count_comparison <- function(set1, set2) {
+  set1_df <- set1[, -2]
+  set2_df <- set2[, -2]
+  
+  names(set1_df)[2:3] <- c("s1_W", "s1_WO")
+  names(set2_df)[2:3] <- c("s2_W", "s2_WO")
+  
+  set_df <- merge(set1_df, set2_df)
+  
+  test_df <- subset(set_df, s1_W > 0 | s2_W > 0)
+  
+  e_set_test.df <- test_df
+  e_set_test.df$test_type <- "enrichment"
+  
+  e_set_test.df$pvalue <- as.vector(by(e_set_test.df, 1:nrow(e_set_test.df), 
+                                       single_motif_test, enrichment = TRUE))
+  
+  d_set_test.df <- test_df
+  d_set_test.df$test_type <- "depletion"
+  
+  d_set_test.df$pvalue <- as.vector(by(d_set_test.df, 1:nrow(d_set_test.df), 
+                                       single_motif_test, enrichment = FALSE))
+  
+  set_test.df <- rbind(e_set_test.df, d_set_test.df)
+  
+  set_notest.df <- subset(set_df, s1_W == 0 & s2_W == 0)
+  if(nrow(set_notest.df) > 0) {
+    set_notest.df$pvalue <- 1
+    e_set_notest.df <- set_notest.df
+    e_set_notest.df$test_type <- "enrichment"
+    
+    d_set_notest.df <- set_notest.df
+    d_set_notest.df$pvalue <- 1
+    d_set_notest.df$test_type <- "depletion"
+    
+    set.df <- rbind(set_test.df, e_set_notest.df, d_set_notest.df)
+  } else {
+    set.df <- set_test.df
+  }
+  
+  set.df <- transform(set.df, enrichment = (s1_W/(s1_W + s1_WO))/(s2_W/(s2_W + s2_WO)))
+  set.df <- transform(set.df, enrichment = ifelse(test_type == "enrichment", enrichment, 1/enrichment))
+  set.df
+  
+  set.df$group <- set1$group
+  set.df$enrichment <- ifelse(set.df$test_type == "enrichment", log2(set.df$enrichment), log2(set.df$enrichment))
+  set.df
+}
+
+get_motif_enrichment <- function(test_tx,control_tx, group, motif, mismatch =0){
+  test_motif <- find_motif(motif_name = motif,gene_name = test_tx,  group_name = group, mismatch = mismatch)
+  control_motif <- find_motif(motif_name = motif,gene_name = control_tx,  group_name = group, mismatch = mismatch)
+  motif_enrich_df <- motif_count_comparison(test_motif, control_motif) 
+  motif_enrich_df
+}
+
+clean_motif_table <- function(results.df,pval_cutoff = 0.05){
+  
+  results.df$padj <- p.adjust(results.df$pvalue, method = "BH", n = nrow(results.df))
+  
+  results.df <- results.df[order(results.df$padj), ] %>%
+    .[!duplicated(paste(.$group, .$motif_name)),]
+  
+  results.df$star <- with(results.df, ifelse(padj < pval_cutoff, "*", ""))
+  results.df$enrichment <- ifelse(results.df$test_type == "enrichment",results.df$enrichment, -1 * results.df$enrichment)
+  results.df$enrichment <- ifelse(is.infinite(results.df$enrichment), NA, results.df$enrichment)
+  
+  results.df$enrichment[is.na(results.df$enrichment) & results.df$padj < pval_cutoff & 
+                          results.df$test_type == "depletion"] <- min(results.df$enrichment, na.rm = TRUE)
+  
+  results.df$enrichment[is.na(results.df$enrichment) & results.df$padj < pval_cutoff & 
+                          results.df$test_type == "enrichment"] <- max(results.df$enrichment, na.rm = TRUE)
+  
+  results.df
+}
+
+enrichment_heatmap <- function(data.frame){
+  ggplot(data.frame, aes(x = motif_name, y = group, fill = enrichment)) +
+    geom_tile(color = "black") + 
+    geom_text(aes(label = star), color="black", size = 8) +
+    scale_fill_gradient2(low = "dodgerblue4", high = "#C72A36", mid = "white",  
+                         name="Enrichment (log2)") +
+    ggtitle("Enrichment heatmap") +
     theme_cowplot() +
-    labs(
-      x = expression("Replicate 1 (log"[2]*"+1)"),
-      y = expression("Replicate 2 (log"[2]*"+1)")
-    ) +
-    theme(
-      text = element_text(family = "Arial", size = 12),
-      axis.text = element_text(size = 11),
-      axis.title.x = element_text(size = 12, vjust = -0.5),
-      axis.title.y = element_text(size = 12, vjust = 1.5),
-      strip.text = element_text(size = 12),
-      plot.title = element_text(size = 15, hjust = 0.5),
-      legend.position = "none"
-    )
+    theme(axis.text.x = element_text(angle = 45, vjust = 1, 
+                                     size = 12, hjust = 1)) +
+    coord_fixed()
 }
 
-# Plot all correlations
-cor_plots <- lapply(names(df_list), function(name) {
-  plot_correlation(df_list[[name]], name)
+motif_enrichment <- lapply(types, function(x){
+  test_tx_id <- subset(new_cluster_gr, type == x)$gene_name
+  control_tx_id <- subset(new_cluster_gr, type != x)$gene_name
+  results <- mclapply(motifs, function(y)get_motif_enrichment(test_tx_id, control_tx_id, motif = y, group = x, mismatch = 0), mc.cores = 1) %>%
+    do.call(rbind, .)
+  results
 })
 
-# Combine plots into one figure
-figS2 <- plot_grid(plotlist = cor_plots)
+enrichment_df <- bind_rows(motif_enrichment)
+enrichment_df <- clean_motif_table(enrichment_df)
+enrichment_df$motif_name <- factor(enrichment_df$motif_name, levels = c(motif_levels))
 
-ggsave(
-  filename = "figures/figS2/figS2.pdf",
-  plot = figS2,
-  width = 14,            # smaller physical size prevents re-scaling
-  height = 14,         # ~A4 ratio fits well
-  dpi = 600,            # sweet spot between 300 and 600 for Docs
-  bg = "white",
-)
+enrichment_plot <- enrichment_heatmap(enrichment_df)
+enrichment_plot
 
 ```
 

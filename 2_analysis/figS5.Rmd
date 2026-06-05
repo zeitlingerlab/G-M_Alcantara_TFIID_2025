@@ -68,7 +68,7 @@ source("scripts/one_layer_heatmap.r")
 ```{r load info, warning=FALSE}
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 motif_tss_list <- get(load("rdata/motif_list.RData"))
 
@@ -220,7 +220,7 @@ print(expression_plot)
 cage_bw <- list(pos="merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
                 neg="merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
 
-r_tss <- get(load("rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData")) %>% resize(., 1, "center")
+r_tss <- get(load("rdata/cage_tss_no_resized.RData")) %>% resize(., 1, "center")
 
 new_list <- list(tata=r_tss[r_tss$fb_t_id %in% motif_tss_list$tata$fb_t_id],
                  dpr=r_tss[r_tss$fb_t_id %in% motif_tss_list$dpr$fb_t_id],

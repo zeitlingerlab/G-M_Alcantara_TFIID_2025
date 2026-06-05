@@ -70,71 +70,336 @@ source("scripts/one_layer_heatmap.r")
 ## Load TFIID bigwig files
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
-  "taf9", "taf10", "taf11", "taf12", "taf13")
+selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+  "taf9", "taf10", "taf11", "taf12", "taf13", "nc2a", "nc2b","mot1", "trf2")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
-## Figure S6.
+## Figure S6A
 
-```{r fig s6a, fig.height=10, fig.width=9, warning=F, message=F}
-
-exo_dmso <- mclapply(names(motif_tss_list), function(x){
-  motif <- motif_tss_list[[x]]
-  mclapply(names(bigwig_list_dmso), function(y){
-  bw <- bigwig_list_dmso[[y]]
-  exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y,"at",x), 5)
-  
-  factor_name <- sub("^[^_]+_", "", y)
-  condition_name <- sub("_.*", "", y)
-  
-  exo_df <- dplyr::mutate(exo_df, factor=factor_name,
-                                  condition=condition_name,
-                                  motif=x)
-  return(exo_df)
-}, mc.cores = 10)
-  }, mc.cores = 10)
-  
-exo_dmso_df <- do.call(c, exo_dmso) %>% bind_rows()
-exo_dmso_df <- mutate(exo_dmso_df, mod_name=paste0(factor,strand))
+```{r fig6a all center, fig.height=3, fig.width=10, message=FALSE, warning=FALSE}
 
 selected_factors <- c(
-  "tbp",
+  "tbp", "tfiia", "tfiib", "tfiif",
   "taf10", "taf12",
   "taf4", "taf5",
   "taf9", "taf13",
   "taf11", "taf6", "taf8",
   "taf2", "taf1",
-  "taf7", "taf3"
+  "taf7", "taf3",
+  "nc2a", "nc2b", "mot1", "trf2"
 )
 
-exo_dmso_df <- exo_dmso_df %>% filter(factor %in% selected_factors)
+tafs <- setdiff(selected_factors, "tbp")
+
+safe_wilcox_2sample <- function(value, group) {
+  keep <- is.finite(value) & !is.na(group)
+  value <- value[keep]
+  group <- droplevels(as.factor(group[keep]))
+
+  if (length(value) < 2 || nlevels(group) != 2) return(NA_real_)
+  if (any(table(group) < 1)) return(NA_real_)
+
+  wilcox.test(value ~ group)$p.value
+}
+
+get_signal_df <- function(bigwig_list, treatment_label, outer_cores = 20, inner_cores = 20) {
+
+  mclapply(names(motif_tss_list), function(x) {
+
+    gr <- motif_tss_list[[x]]
+
+    gr_downstream <- resize(gr, 51, "start")
+    gr_upstream   <- resize(gr, 51, "end")
+    gr_center     <- resize(gr, 101, "center")
+
+    signal_list <- mclapply(names(bigwig_list), function(y) {
+
+      bw <- bigwig_list[[y]]
+      factor_name <- sub("^[^_]+_", "", y)
+
+      if (is.null(bw)) {
+        warning(paste("Skipping NULL bigwig:", y))
+        return(NULL)
+      }
+
+      signal_gr <- if (factor_name %in% c(
+        "taf4", "taf10", "taf12", "taf5", "nc2a", "nc2b",
+        "taf9", "taf13", "tfiia", "tfiib", "tfiif"
+      )) {
+        gr_center
+      } else if (factor_name %in% c("taf11", "taf8", "taf6", "mot1", "tbp")) {
+        gr_center
+      } else {
+        gr_center
+      }
+
+      signal <- nexus_regionSums(signal_gr, bw)
+
+      data.frame(
+        fb_t_id   = gr$fb_t_id,
+        signal    = signal,
+        factor    = factor_name,
+        treatment = treatment_label,
+        type      = x
+      )
+
+    }, mc.cores = inner_cores)
+
+    bind_rows(Filter(Negate(is.null), signal_list))
+
+  }, mc.cores = outer_cores) %>%
+    bind_rows()
+}
+
+get_taf_tbp_ratio_long <- function(signal_df) {
+
+  df <- signal_df %>%
+    dplyr::filter(factor %in% selected_factors) %>%
+    dplyr::filter(type %in% c("tata", "dpr")) %>%
+    dplyr::select(fb_t_id, factor, treatment, type, signal) %>%
+    dplyr::group_by(fb_t_id, factor, treatment, type) %>%
+    dplyr::summarise(
+      signal = mean(signal, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  wide_df <- df %>%
+    tidyr::pivot_wider(
+      names_from = factor,
+      values_from = signal
+    )
+
+  available_tafs <- intersect(tafs, names(wide_df))
+
+  ratio_long <- wide_df %>%
+    tidyr::pivot_longer(
+      cols = dplyr::all_of(available_tafs),
+      names_to = "factor",
+      values_to = "taf_signal"
+    ) %>%
+    dplyr::mutate(
+      log2_ratio_raw = log2((taf_signal + 1) / (tbp + 1))
+    ) %>%
+    dplyr::filter(is.finite(log2_ratio_raw)) %>%
+
+    dplyr::group_by(factor, treatment) %>%
+    dplyr::mutate(
+      median_all_regions = median(log2_ratio_raw, na.rm = TRUE),
+      log2_ratio_norm = log2_ratio_raw - median_all_regions
+    ) %>%
+    dplyr::ungroup()
+
+  ratio_long
+}
+
+dmso_df <- get_signal_df(
+  bigwig_list_dmso,
+  "DMSO",
+  outer_cores = 20,
+  inner_cores = 20
+)
+
+tri_df <- get_signal_df(
+  bigwig_list_tri,
+  "TRI",
+  outer_cores = 20,
+  inner_cores = 20
+)
+
+ratio_long <- bind_rows(
+  get_taf_tbp_ratio_long(dmso_df),
+  get_taf_tbp_ratio_long(tri_df)
+)
+
+factor_order <- ratio_long %>%
+  dplyr::group_by(factor, treatment, type) %>%
+  dplyr::summarise(
+    median_norm = median(log2_ratio_norm, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_wider(
+    names_from = type,
+    values_from = median_norm
+  ) %>%
+  dplyr::mutate(
+    dpr_minus_tata = dpr - tata
+  ) %>%
+  dplyr::group_by(factor) %>%
+  dplyr::summarise(
+    mean_dpr_minus_tata = mean(dpr_minus_tata, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(mean_dpr_minus_tata) %>%
+  dplyr::pull(factor)
+
+boxplot_df <- ratio_long %>%
+  dplyr::mutate(
+    factor = factor(factor, levels = factor_order),
+    treatment = factor(treatment, levels = c("DMSO", "TRI")),
+    type = factor(type, levels = c("tata", "dpr"))
+  )
+
+
+pvals_boxplot <- ratio_long %>%
+  dplyr::group_by(factor, treatment) %>%
+  dplyr::summarise(
+    p = safe_wilcox_2sample(log2_ratio_raw, type),
+    .groups = "drop"
+  ) %>%
+  dplyr::group_by(treatment) %>%
+  dplyr::mutate(
+    p.adj = p.adjust(p, method = "BH"),
+    p.label = dplyr::case_when(
+      is.na(p.adj)  ~ "",
+      p.adj < 0.001 ~ "***",
+      p.adj < 0.01  ~ "**",
+      p.adj < 0.05  ~ "*",
+      TRUE ~ ""
+    )
+  ) %>%
+  dplyr::ungroup()
+
+pvals_raw_signal <- bind_rows(dmso_df, tri_df) %>%
+  dplyr::filter(factor %in% selected_factors) %>%
+  dplyr::filter(type %in% c("tata", "dpr")) %>%
+  dplyr::select(fb_t_id, factor, treatment, type, signal) %>%
+  dplyr::group_by(fb_t_id, factor, treatment, type) %>%
+  dplyr::summarise(
+    signal = mean(signal, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  dplyr::group_by(factor, treatment) %>%
+  dplyr::summarise(
+    p = safe_wilcox_2sample(signal, type),
+    .groups = "drop"
+  ) %>%
+  dplyr::group_by(treatment) %>%
+  dplyr::mutate(
+    p.adj = p.adjust(p, method = "BH"),
+    p.label = dplyr::case_when(
+      is.na(p.adj)  ~ "",
+      p.adj < 0.001 ~ "***",
+      p.adj < 0.01  ~ "**",
+      p.adj < 0.05  ~ "*",
+      TRUE ~ ""
+    )
+  ) %>%
+  dplyr::ungroup()
+
+ggplot(
+  boxplot_df,
+  aes(x = factor, y = log2_ratio_norm, fill = type)
+) +
+  geom_boxplot(
+    width = 0.6,
+    notch = TRUE,
+    alpha = 0.95,
+    color = "black",
+    linewidth = 0.3,
+    fatten = 0.5,
+    outlier.shape = NA,
+    position = position_dodge(width = 0.8)
+  ) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed",
+    color = "black",
+    linewidth = 0.3
+  ) +
+  facet_wrap(~treatment, ncol = 2, scales = "free_x") +
+  scale_y_continuous(
+    limits = c(-5, 3),
+    breaks = c(-5, 0, 3),
+    labels = c("-5", "0", "3")
+  ) +
+  scale_fill_manual(
+    values = c("tata" = "#B2182B", "dpr" = "#2166AC"),
+    labels = c("TATA", "DPR")
+  ) +
+  theme_cowplot() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold"),
+    legend.position = "right"
+  ) +
+  labs(
+    title = "DPR promoters have higher relative TAF/TBP than TATA promoters",
+    subtitle = "Each factor is median-centered separately within DMSO and TRI",
+    x = NULL,
+    y = "Relative log2(TAF/TBP)",
+    fill = "Promoter type"
+  )
+
+```
+
+## Figure S6B
+
+```{r fig s6b, fig.height=10, fig.width=9, warning=F, message=F}
+
+get_exo_df <- function(bigwig_list, condition_label) {
+  out <- mclapply(names(motif_tss_list), function(x) {
+    motif <- motif_tss_list[[x]]
+    
+    mclapply(names(bigwig_list), function(y) {
+      bw <- bigwig_list[[y]]
+      exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y, "at", x), 5)
+      
+      factor_name <- sub("^[^_]+_", "", y)
+      
+      exo_df %>%
+        dplyr::mutate(
+          factor = factor_name,
+          condition = condition_label,
+          motif = x
+        )
+    }, mc.cores = 10)
+  }, mc.cores = 10)
+  
+  do.call(c, out) %>% bind_rows()
+}
+
+exo_dmso_df <- get_exo_df(bigwig_list_dmso, "DMSO")
+exo_tri_df  <- get_exo_df(bigwig_list_tri, "TRI")
+
+selected_factors <- c(
+  "tfiia", "tfiib", "tfiif", "tbp",
+  "taf10", "taf12",
+  "taf4", "taf5",
+  "taf9", "taf13",
+  "taf11", "taf6", "taf8",
+  "taf2", "taf1",
+  "taf7", "taf3", "trf2"
+)
 
 factor_colors <- c(
-  "tbp"       = "#E12027",
-  "taf10"       = "#893348",
-  "taf12"       = "#AA3F70",
-  "taf4"    = "#7B317A",
-  "taf5"     = "#EE962B",
-  "taf9"        = "#EF833A",
-  "taf13"   = "#B65933",
-  "taf11"   = "#918163",
-  "taf6"        = "#93932C",
-  "taf8"        = "#FED977",
-  "taf2"        = "#207AAF",
-  "taf1" = "#40B6C4",
-  "taf7"        = "#9AD1A0",
-  "taf3"        = "#207AAF"
+  "tfiia" = "#E95B5D", 
+  "tfiib" = "#52AE32",
+  "tfiif" = "#FAE900",
+  "tbp"   = "#DB1319",
+  "taf10" = "#C23352",
+  "taf12" = "#E574AB",
+  "taf4"  = "#832775",
+  "taf5"  = "#F9B25A",
+  "taf9"  = "#F18635",
+  "taf13" = "#DA6940",
+  "taf11" = "#7E8C35",
+  "taf6"  = "#FFD97A",
+  "taf8"  = "#B6AE1C",
+  "taf2"  = "#559260",
+  "taf1"  = "#4190CE",
+  "taf7"  = "#75CAE9",
+  "taf3"  = "#5658A3",
+  "trf2"  = "#CE4A66"
 )
-
 
 factor_colors_modname <- setNames(
   rep(factor_colors, each = 2),
@@ -144,25 +409,26 @@ factor_colors_modname <- setNames(
   ))
 )
 
-exo_dmso_df$factor <- factor(
-  exo_dmso_df$factor,
-  levels = selected_factors
-)
-exo_dmso_df$motif <- factor(
-  exo_dmso_df$motif,
-  levels = c("tata", "dpr", "tct", "hk")
-)
+exo_all_df <- bind_rows(exo_dmso_df, exo_tri_df) %>%
+  mutate(
+    mod_name = paste0(factor, strand)
+  ) %>%
+  filter(factor %in% selected_factors)
+
+exo_all_df$factor <- factor(exo_all_df$factor, levels = selected_factors)
+exo_all_df$motif <- factor(exo_all_df$motif, levels = c("tata", "dpr", "tct", "hk"))
+exo_all_df$condition <- factor(exo_all_df$condition, levels = c("DMSO", "TRI"))
 
 plot_exo_metapeak <- function(df) {
   ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
-    geom_area(position = "identity", show.legend = F, linewidth = 0) +
+    geom_area(position = "identity", show.legend = FALSE, linewidth = 0) +
     scale_fill_manual(values = factor_colors_modname, drop = FALSE) +
     facet_grid(
-  rows = vars(factor),
-  cols = vars(motif),
-  scales = "free_y",
-  switch = "y"
-) +
+      rows = vars(factor),
+      cols = vars(condition, motif),
+      scales = "free_y",
+      switch = "y"
+    ) +
     scale_x_continuous(
       breaks = seq(-150, 150, 75),
       labels = seq(-150, 150, 75),
@@ -170,80 +436,30 @@ plot_exo_metapeak <- function(df) {
     ) +
     theme_cowplot(font_size = 7) +
     theme(
-  panel.grid = element_blank(),
-  panel.background = element_blank(),
-  panel.spacing = unit(0.05, "lines"),
-  strip.text.y.left = element_text(size = 6, face = "bold"),
-  strip.text.x = element_text(size = 6, face = "bold"),
-  axis.text.x = element_text(size = 5, color = "black"),
-  axis.title.x = element_blank(),
-  axis.text.y = element_blank(),
-  axis.ticks.y = element_blank(),
-  axis.title.y = element_blank(),
-  plot.margin = margin(1, 1, 1, 1, "mm")
-) +
+      panel.grid = element_blank(),
+      panel.background = element_blank(),
+      panel.spacing = unit(0.05, "lines"),
+      strip.text.y.left = element_text(size = 6, face = "bold"),
+      strip.text.x = element_text(size = 6, face = "bold"),
+      axis.text.x = element_text(size = 5, color = "black"),
+      axis.title.x = element_blank(),
+      #axis.text.y = element_blank(),
+      #axis.ticks.y = element_blank(),
+      axis.text.y = element_text(size = 5, color = "black"),
+      axis.ticks.y = element_line(color = "black"),
+      axis.title.y = element_blank(),
+      plot.margin = margin(1, 1, 1, 1, "mm")
+    ) +
     guides(x = guide_axis(check.overlap = TRUE))
 }
 
-dmso <- plot_exo_metapeak(exo_dmso_df)
-
-```
-
-```{r fig s6b, fig.height=10, fig.width=9, warning=F, message=F}
-
-exo_tri <- mclapply(names(motif_tss_list), function(x){
-  motif <- motif_tss_list[[x]]
-  mclapply(names(bigwig_list_tri), function(y){
-  bw <- bigwig_list_tri[[y]]
-  exo_df <- exo_metapeak(motif, bw, 150, 151, paste(y,"at",x), 5)
-  
-  factor_name <- sub("^[^_]+_", "", y)
-  condition_name <- sub("_.*", "", y)
-  
-  exo_df <- dplyr::mutate(exo_df, factor=factor_name,
-                                  condition=condition_name,
-                                  motif=x)
-  return(exo_df)
-}, mc.cores = 10)
-  }, mc.cores = 10)
-  
-exo_tri_df <- do.call(c, exo_tri) %>% bind_rows()
-exo_tri_df <- mutate(exo_tri_df, mod_name=paste0(factor,strand))
-
-exo_tri_df <- exo_tri_df %>% filter(factor %in% selected_factors)
-
-exo_tri_df$factor <- factor(
-  exo_tri_df$factor,
-  levels = selected_factors
-)
-exo_tri_df$motif <- factor(
-  exo_tri_df$motif,
-  levels = c("tata", "dpr", "tct", "hk")
-)
-
-tri <- plot_exo_metapeak(exo_tri_df)
-```
-
-```{r s6 plot, fig.height=10, fig.width=10, warning=F, message=F}
-
-dmso_labeled <- ggdraw() +
-  draw_label("DMSO", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
-  draw_plot(dmso, x = 0, y = 0, width = 1, height = 0.95)
-
-tri_labeled <- ggdraw() +
-  draw_label("TRI", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
-  draw_plot(tri, x = 0, y = 0, width = 1, height = 0.95)
-
-figure_s6 <- plot_grid(
-  dmso_labeled, tri_labeled,
-  nrow = 1,
-  rel_widths = c(1,1),
-  align = "h"
-)
-
+figure_s6 <- plot_exo_metapeak(exo_all_df)
 figure_s6
 
 ```
+
+
+
 
 # Session Info
 

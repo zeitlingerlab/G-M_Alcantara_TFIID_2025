@@ -49,7 +49,7 @@ knitr::opts_chunk$set(
 packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
               "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
               "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
-              "gridExtra", "ggrepel", "RColorBrewer", "colorspace", "extrafont")
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
 lapply(packages, library, character.only = TRUE)
 
 # Load lab functions
@@ -79,14 +79,14 @@ bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 ```
 
 ## Figure 1B.
 
-```{r fig 1b, fig.height=3, fig.width=4, warning=F, message=F}
+```{r fig 1b, fig.height=3.5, fig.width=4, warning=F, message=F}
 
 Trf2_tss <- tss[tss$gene_name == "Trf2"]
 
@@ -109,7 +109,7 @@ Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp", "triptolide_ta
 
 Trf2_plot <- ggplot(Trf2_exo_df, aes(tss_distance, reads, fill=strand)) + geom_col() +
   scale_fill_manual(values = c("#4281C3", "#A81F24")) +
-   facet_wrap(~factor, scales = "free_y", ncol = 1) +         
+   facet_wrap(~factor, scales = "free_y", ncol = 1) +   
    xlab("Distance from TSS (bp)") + ylab("Normalized signal") +
    theme_cowplot() 
 
@@ -154,8 +154,8 @@ factors <- c(
   "taf9", "taf10", "taf11", "taf12", "taf13")
 
 colors <- c("tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
-            "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
-            "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
+            "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#F2B705", "taf7" = "#40B6C4",
+            "taf8" = "#5A8F2C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#6F6448",
             "taf12" = "#AA3F70", "taf13" = "#B65933")
 
 heatmap_list <- mapply(function(fac, label, color) {
@@ -164,15 +164,40 @@ heatmap_list <- mapply(function(fac, label, color) {
   png(tempfile(), width = 1, height = 1)  
   p <- value_to_colors(matrix, color, color,
                        saturation_adj = 2, brightness_adj = 0.98) %>%
-       plot_heatmap(label, "Distance to the TSS", "Genes", 501)
+     plot_heatmap(label, "Distance to the TSS", "Genes", 501)
   dev.off()                         
 
   p
 }, fac = factors, label = factors, color = colors, SIMPLIFY = FALSE)
 
+pos_col <- "#D62728"  
+neg_col <- "#1F77B4"  
+
+heatmap_list <- mapply(function(fac, label) {
+
+  matrix <- exo_matrix_norm_pergene[[fac]]
+
+  png(tempfile(), width = 1, height = 1)
+  p <- value_to_colors(matrix,
+                       pos_col,
+                       neg_col,
+                       saturation_adj = 2,
+                       brightness_adj = 0.98) %>%
+       plot_heatmap(label,
+                    "Distance to the TSS",
+                    "Genes",
+                    501)
+  dev.off()
+
+  p
+
+}, fac = factors,
+   label = factors,
+   SIMPLIFY = FALSE)
+
 ```
 
-```{r fig 1cb, fig.height=20, fig.width=35, warning=F, message=F}
+```{r fig 1cb, fig.height=10, fig.width=20, warning=F, message=F}
 
 heatmaps <- do.call(grid.arrange, c(heatmap_list, ncol = 7))
 heatmaps
@@ -198,60 +223,40 @@ tfiid_cor_tri <- cor(tfiid_norm_df_tri[,6:19], method = "pearson")
 round(median(pic_cor_tri), 2)
 round(median(tfiid_cor_tri), 2)
 
-tfiid_d_tri <- hclust(as.dist(1 - pic_cor_tri), method = "ward.D")
-ord_tri <- tfiid_d_tri$order
-pic_cor_tri_ordered <- pic_cor_tri[ord_tri, ord_tri]
+tfiid_d_tri <- hclust(as.dist(1 - abs(pic_cor_tri)), method = "ward.D")
+plot(tfiid_d_tri, 
+     main = "Hierarchical Clustering (Triptolide)", xlab = "", sub = "", cex = 0.8)
 
-# -------------------------------------------------------------------
-# 3. Keep only the upper triangle
-# -------------------------------------------------------------------
-pic_cor_tri_upper <- pic_cor_tri_ordered
-pic_cor_tri_upper[lower.tri(pic_cor_tri_upper)] <- NA
+order <- c(
+  "tfiib", "tfiif", "rpb3", "tbp", "tfiia", "taf11", "taf13", "taf6", "taf9", "taf8", "taf3", "taf2",
+  "taf1", "taf7", "taf5", "taf12", "taf4", "taf10")
 
-# -------------------------------------------------------------------
-# 4. Melt for ggplot
-# -------------------------------------------------------------------
-tfiid_melt_tri <- melt(pic_cor_tri_upper, na.rm = TRUE)
+pic_cor_tri_ordered <- pic_cor_tri[order, order]
 
-# -------------------------------------------------------------------
-# 5. Reverse factor levels on both axes 
-#    → This makes the triangle oriented like your example figure
-# -------------------------------------------------------------------
-tfiid_melt_tri$Var1 <- factor(
-  tfiid_melt_tri$Var1,
-  levels = rev(rownames(pic_cor_tri_ordered))
-)
+df <- reshape2::melt(pic_cor_tri_ordered)
+# keep upper triangle
+df <- df[as.numeric(df$Var1) <= as.numeric(df$Var2), ]
 
-tfiid_melt_tri$Var2 <- factor(
-  tfiid_melt_tri$Var2,
-  levels = rev(colnames(pic_cor_tri_ordered))
-)
+df$Var1 <- factor(df$Var1, levels = rev(order))
+df$Var2 <- factor(df$Var2, levels = rev(order))
 
-# -------------------------------------------------------------------
-# 6. Plot the correlation heatmap
-# -------------------------------------------------------------------
-tfiid_cor_plot_tri <- ggplot(tfiid_melt_tri, aes(Var2, Var1, fill = value)) +
+ggplot(df, aes(Var2, Var1, fill = value)) +
   geom_tile(color = "black") +
+  geom_text(aes(label = sprintf("%.1f", value)), size = 3) +
   scale_fill_gradient(
     low = "yellow",
     high = "#C72A36",
-    name = "Correlation coefficient\n(Pearson)",
-    limits = range(tfiid_melt_tri$value, na.rm = TRUE)
+    name = "Correlation coefficient\n(Pearson)"
   ) +
+  coord_fixed() +
   theme_minimal() +
   theme_cowplot() +
   theme(
-    axis.text.x = element_text(angle = 45, vjust = 1, hjust = 1, size = 12),
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 12),
     axis.text.y = element_text(size = 12)
   ) +
-  coord_fixed() +
   labs(x = "Others", y = "TFIID")
 
-# Print heatmap
-tfiid_cor_plot_tri
-
-plot(tfiid_d_tri, 
-     main = "Hierarchical Clustering (Triptolide)", xlab = "", sub = "", cex = 0.8)
 ```
 
 # Session Info

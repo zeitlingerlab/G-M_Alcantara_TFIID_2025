@@ -65,7 +65,7 @@ source("scripts/one_layer_heatmap.r")
 ```{r}
 
 # Parameters
-base_path <- "bw_was/"
+base_path <- "half_life_pol2_bw//"
 conditions <- c("dmso", "triptolide")
 types <- c("control", "5min", "10min", "20min", "30min")
 reps <- c("1", "2")
@@ -97,7 +97,7 @@ build_polii_bw_list <- function(conditions, types, reps, base_path) {
 # Run
 polii_bw_list <- build_polii_bw_list(conditions, types, reps, base_path)
 
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 tss <- tss[tss$interquantile_width <= 11,]
 
 polii_dmso <- list(control1=polii_bw_list$dmso_control_1, control2=polii_bw_list$dmso_control_2)
@@ -135,7 +135,7 @@ mcols(tss) <- cbind(mcols(tss), sig_df_info, pol_dis_info)
 
 threshold <- quantile(mcols(tss)$avg_sig, probs = 0.3, na.rm = TRUE)
 
-selected_tss <- tss[with(mcols(tss), avg_sig >= 20 & dis >= 15 & dis <= 100 & polii_width > 0 & polii_width <= 60)]
+selected_tss <- tss[with(mcols(tss), avg_sig >= 20 & dis >= 0 & dis <= 80 & polii_width > 0 & polii_width <= 80)]
 
 polii_mid <- GRanges(ranges = IRanges(start = selected_tss$polii_mid, end = selected_tss$polii_mid),
                      seqnames = seqnames(selected_tss), strand = strand(selected_tss), 

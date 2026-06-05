@@ -70,13 +70,13 @@ source("scripts/one_layer_heatmap.r")
 ## Load TFIID bigwig files
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+selected_factors <- c("tbp", "tfiia", "tfiib", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 ```
@@ -140,21 +140,17 @@ plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
           axis.line = element_line(colour = "black"))
 }
 
-factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
+factors <- c("tfiia", "tfiib", "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
 
-colors <- c("tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
+colors <- c("tfiia" = "indianred2", "tfiib" = "limegreen", "tbp" = "#E12027", "taf1" = "#207AAF", "taf2" = "#3D8F7A", "taf3" = "#9AD1A0",
             "taf4" = "#7B317A", "taf5" = "#EE962B", "taf6" = "#FED977", "taf7" = "#40B6C4",
             "taf8" = "#93932C", "taf9" = "#EF833A", "taf10" = "#893348", "taf11" = "#918163",
             "taf12" = "#AA3F70", "taf13" = "#B65933")
 
-metapeak_plots <- lapply(factors, function(fac) {
-  df <- dplyr::filter(exo_df, factor == fac)
-  plot_exo_metapeak(df, colors[[fac]], colors[[fac]], fac)
-})
-metapeak_plots
+
 ```
 
-```{r fig 2a1, fig.width=9, fig.height=12, dpi=300, out.width="100%", fig.align="center", warning=F, message=F}
+```{r fig 2a1, fig.width=9, fig.height=13, dpi=300, out.width="100%", fig.align="center", warning=F, message=F}
 
 plot_exo_metapeak <- function(metapeak, pos.col, neg.col, name) {
   metapeak$strand <- factor(metapeak$strand, levels = c("+", "-"))
@@ -198,7 +194,7 @@ print(combined_exo_plot)
 
 ```{r fig 2b, fig.height=5, fig.width=7, warning=F, message=F}
 
-desired_order <- c(
+desired_order <- c("tfiia", "tfiib",
   "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7",
   "taf8", "taf9", "taf10", "taf11", "taf12", "taf13"
 )
@@ -211,7 +207,7 @@ reorder_bigwig_list <- function(lst, order_vec) {
 
 bigwig_list_tri <- reorder_bigwig_list(bigwig_list_tri, desired_order)
 
-exo_list_tri <- mclapply(bigwig_list_tri, function(x)exo_metapeak(narrow_tss, x, 50, 51, sample_name = "", NA), mc.cores = 20)
+exo_list_tri <- mclapply(bigwig_list_tri, function(x)exo_metapeak(narrow_tss, x, 75, 76, sample_name = "", NA), mc.cores = 20)
 
 exo_for_matrix <- function(exo_list){
                         lapply(names(exo_list), function(x){ 
@@ -223,18 +219,20 @@ exo_for_matrix <- function(exo_list){
 
 reads_tri <- exo_for_matrix(exo_list_tri)
 
-matrix_tri <- matrix(unlist(reads_tri), ncol = 202, byrow = TRUE)
-matrix_tri <- t(apply(matrix_tri, 1, function(x)nor.min.max(x)))
+matrix_tri <- matrix(unlist(reads_tri), ncol = 302, byrow = TRUE)
+matrix_tri <- t(apply(matrix_tri, 1, function(x) {
+  (x - min(x)) / (max(x) - min(x))
+}))
 rownames(matrix_tri) <- names(bigwig_list_tri)
-colnames(matrix_tri) <- 1:202
+colnames(matrix_tri) <- 1:302
 
 tfiid_pca_tri <- prcomp(matrix_tri, center = TRUE, scale = FALSE)
 
-groups <- c("Upstream (narrow)","Downstream","Downstream","Downstream","Upstream (broad)","Upstream (narrow)","Middle","Downstream","Middle","Upstream (narrow)","Upstream (broad)","Middle", "Upstream (broad)","Upstream (narrow)")
+groups <- c("Upstream (PIC)", "Upstream (PIC)", "Upstream (narrow)", "Downstream","Downstream","Downstream","Upstream (broad)","Upstream (narrow)","Middle","Downstream","Middle","Upstream (narrow)","Upstream (broad)","Middle", "Upstream (broad)","Upstream (narrow)")
 
 fviz_pca_ind(tfiid_pca_tri,
              col.ind = groups, # color by groups
-             palette = c("#00AFBB","goldenrod","purple", "red"),
+             palette = c( "#00AFBB","goldenrod","purple", "red", "grey"),
              addEllipses = TRUE, # Concentration ellipses
              ellipse.type = "confidence",
              legend.title = "Groups",

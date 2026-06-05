@@ -33,7 +33,7 @@ editor_options:
 
 Set working directory and load required libraries and lab functions
 
-```{r, warning=F, message=F}
+```{r, warning=F, message=F, include=F}
 
 setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
 
@@ -78,7 +78,7 @@ bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 motif_tss_list <- get(load("rdata/motif_list.RData"))
 
@@ -182,8 +182,8 @@ print(metapeak_plot)
 
 ```{r fig 3c, fig.height=2, fig.width=10, warning=F, message=F}
 
-tbp_bw <- list(pos = "merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
-               neg = "merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
+tbp_bw <- list(pos = "merged_bw/kc167_nt_tbp_r1_2_normalized_combined_positive.bw",
+               neg = "merged_bw/kc167_nt_tbp_r1_2_normalized_combined_negative.bw")
 
 narrow_tss$tbp <- nexus_regionSums(resize(narrow_tss, 81, "center"), tbp_bw)
 narrow_tss <- narrow_tss[order(narrow_tss$tbp, decreasing = T)]
@@ -460,9 +460,9 @@ enrichment_plot
 
 ```
 
-## Figure 3F.
+## Figure S5D.
 
-```{r figure 3f, fig.height=3, fig.width=7, warning=F, message=F}
+```{r figure s5d, fig.height=3, fig.width=7, warning=F, message=F}
 
 rna_df <- lapply(clusters, function(x) {
   narrow_tss %>%

@@ -37,8 +37,8 @@ Set working directory and load required libraries and lab functions
 setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
 options(knitr.figure_dir = "figures/figs7/")
 knitr::opts_chunk$set(
-  fig.width = 20,   # ← very important
-  fig.height = 25,  # ← very important
+  fig.width = 20, 
+  fig.height = 25,  
   dpi = 600,
   out.width = "100%"
 )
@@ -68,46 +68,25 @@ source("scripts/one_layer_heatmap.r")
 ## Load TFIID bigwig files
 bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-selected_factors <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
+selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6", "taf7", "taf8",
   "taf9", "taf10", "taf11", "taf12", "taf13")
 
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
 # Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
-## Calculate signal DMSO
+## Calculate signal at DMSO and TRI
 
-```{r fig s7a, fig.height=9, fig.width=5, message=FALSE, warning=FALSE}
-
-signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
-                      
-                      gr <- motif_tss_list[[x]]
-                      mclapply(names(bigwig_list_dmso), function(y){
-                      bw <- bigwig_list_dmso[[y]]
-                      
-                      signal <- nexus_regionSums(resize(gr, 101, "center"), bw)
-                      
-                      factor_name <- sub("^[^_]+_", "", y)
-                      condition_name <- sub("_.*", "", y)
-                      
-                      df <- data.frame(fb_t_id=gr$fb_t_id, 
-                                       signal=signal,
-                                       cage_levels = gr$score,
-                                       norm_sig=signal/gr$score,
-                                       factor = factor_name,
-                                       condition = condition_name,
-                                       type = x)          
-                      }, mc.cores = 20)
-                  }, mc.cores = 20) %>% do.call(c, .) %>% bind_rows()
+```{r fig s7, fig.height=3, fig.width=9, message=FALSE, warning=FALSE}
 
 selected_factors <- c(
-  "tbp",
+  "tbp", "tfiia", "tfiib", "tfiif",
   "taf10", "taf12",
   "taf4", "taf5",
   "taf9", "taf13",
@@ -116,34 +95,88 @@ selected_factors <- c(
   "taf7", "taf3"
 )
 
-melted_df_dmso <- signal_df_dmso %>%
-  reshape2::melt() %>%
-  dplyr::filter(factor %in% selected_factors)
-
 motif_levels <- c("tata", "dpr", "tct", "hk")
 
-levels_df_dmso <- melted_df_dmso %>%
-  filter(variable == "norm_sig") %>%
-  mutate(
-    type = factor(type, levels = motif_levels),
-    factor = factor(factor, levels = selected_factors),
-    value = log2(value + 1),
-    #value = value
-  )
+comparisons <- list(c("tata", "dpr"))
 
-df <- levels_df_dmso
+get_signal_df <- function(bigwig_list, treatment_label) {
+  mclapply(names(motif_tss_list), function(x) {
 
-get_pval <- function(fact) {
-  sub <- df %>%
-    filter(factor == fact, type %in% c("tata","dpr"))
-  test <- wilcox.test(value ~ type, data = sub)
-  tibble(factor = fact, p_value = test$p.value)
+    gr <- motif_tss_list[[x]]
+
+    gr_downstream <- resize(gr, 51, "start")
+    gr_upstream   <- resize(gr, 51, "end")
+    gr_center     <- resize(gr, 101, "center")
+
+    signal_list <- mclapply(names(bigwig_list), function(y) {
+
+      bw <- bigwig_list[[y]]
+      factor_name <- sub("^[^_]+_", "", y)
+
+      signal_gr <- if (factor_name %in% c("tbp", "taf4", "taf10", "taf12", "taf5", "taf9", "taf13", "tfiia", "tfiib", "tfiif")) {
+        gr_upstream
+      } else if (factor_name %in% c("taf11", "taf8", "taf6")) {
+        gr_center
+      } else {
+        gr_downstream
+      }
+
+      signal <- nexus_regionSums(signal_gr, bw)
+
+      data.frame(
+        fb_t_id   = gr$fb_t_id,
+        signal    = signal,
+        cage_levels = gr$score,
+        norm_sig=signal/gr$score,
+        factor    = factor_name,
+        treatment = treatment_label,
+        type      = x
+      )
+    }, mc.cores = 20)
+
+    bind_rows(signal_list)
+
+  }, mc.cores = 20) %>% bind_rows()
 }
 
-pvals <- purrr::map_dfr(selected_factors, get_pval)
-print(pvals)
+prepare_clean_df <- function(signal_df) {
+  signal_df %>%
+    dplyr::filter(factor %in% selected_factors) %>%
+    dplyr::mutate(
+      type   = factor(type, levels = motif_levels),
+      factor = factor(factor, levels = selected_factors),
+      value  = log2(norm_sig + 1)
+    ) %>%
+    dplyr::select(factor, treatment, type, value) %>%
+    dplyr::filter(type %in% c("tata", "dpr", "hk")) %>%
+    droplevels()
+}
 
-summary_df <- levels_df_dmso %>%
+get_pval <- function(df, fact_name, grp1, grp2) {
+  sub <- df %>%
+    dplyr::filter(factor == fact_name, type %in% c(grp1, grp2)) %>%
+    droplevels()
+
+  if (length(unique(sub$type)) < 2) {
+    return(tibble(factor = fact_name, comparison = paste(grp1, "vs", grp2), p_value = NA_real_))
+  }
+
+  test <- wilcox.test(value ~ type, data = sub)
+
+  tibble(
+    factor     = fact_name,
+    comparison = paste(grp1, "vs", grp2),
+    p_value    = test$p.value
+  )
+}
+
+analyze_condition <- function(bigwig_list, treatment_label) {
+
+  signal_df <- get_signal_df(bigwig_list, treatment_label)
+  df_clean  <- prepare_clean_df(signal_df)
+  
+
+summary_df <- df_clean %>%
   group_by(factor, type) %>%
   summarize(
     min = min(value, na.rm = TRUE),
@@ -151,17 +184,23 @@ summary_df <- levels_df_dmso %>%
     median = median(value, na.rm = TRUE),
     max = max(value, na.rm = TRUE),
     sd = sd(value, na.rm = TRUE),
-    upper_limit = quantile(value, 0.75) + 1.5 * IQR(value),
-    lower_limit = quantile(value, 0.25) - 1.5 * IQR(value),
+    upper_limit = quantile(value, 0.75, na.rm = TRUE) + 1.5 * IQR(value, na.rm = TRUE),
+    lower_limit = quantile(value, 0.25, na.rm = TRUE) - 1.5 * IQR(value, na.rm = TRUE),
     n = sum(!is.na(value)),
     .groups = "drop"
-  ) %>% print(n=39)
+  )
 
-filtered_data_dmso <- levels_df_dmso %>%
+cat("\nRaw summary stats for", treatment_label, "\n")
+print(summary_df)
+
+filtered_data <- df_clean %>%
   left_join(summary_df, by = c("factor", "type")) %>%
   filter(value <= upper_limit, value >= lower_limit)
 
-summary_filtered_df <- filtered_data_dmso %>%
+cat("\nCounts AFTER outlier removal for", treatment_label, "\n")
+print(dplyr::count(filtered_data, factor, type))
+
+summary_filtered_df <- filtered_data %>%
   group_by(factor, type) %>%
   summarise(
     mean = mean(value, na.rm = TRUE),
@@ -169,68 +208,144 @@ summary_filtered_df <- filtered_data_dmso %>%
     min = min(value, na.rm = TRUE),
     max = max(value, na.rm = TRUE),
     sd = sd(value, na.rm = TRUE),
-    
+    n = sum(!is.na(value)),
     .groups = "drop"
-  ) %>% print(n=39)
+  )
+
+cat("\nFiltered summary stats for", treatment_label, "\n")
+print(summary_filtered_df)
+
+  cat("\nCounts for", treatment_label, "\n")
+  print(dplyr::count(df_clean, factor, type))
+
+  pvals <- purrr::map_dfr(unique(as.character(df_clean$factor)), function(fct) {
+    purrr::map_dfr(comparisons, function(comp) {
+      get_pval(df_clean, fct, comp[1], comp[2])
+    })
+  }) %>%
+    dplyr::group_by(comparison) %>%
+    dplyr::mutate(
+      p_adj = p.adjust(p_value, method = "BH"),
+      stars = dplyr::case_when(
+  is.na(p_adj)   ~ "",
+  p_adj < 0.0001 ~ "****",
+  p_adj < 0.001  ~ "***",
+  p_adj < 0.01   ~ "**",
+  p_adj < 0.05   ~ "*",
+  TRUE           ~ ""
+)
+    ) %>%
+    dplyr::ungroup()
+
+  cat("\nP-values for", treatment_label, "\n")
+  print(pvals)
+
+  effect_df <- df_clean %>%
+    dplyr::group_by(factor, treatment, type) %>%
+    dplyr::summarise(
+      median = median(value, na.rm = TRUE),
+      mean   = mean(value, na.rm = TRUE),
+      .groups = "drop"
+    ) %>%
+    tidyr::pivot_wider(
+      names_from = type,
+      values_from = c(median, mean)
+    ) %>%
+    dplyr::mutate(
+      diff_tata_dpr_median = median_tata - median_dpr,
+      diff_tata_dpr_mean   = mean_tata - mean_dpr
+    )
+
+  effect_long <- effect_df %>%
+    dplyr::select(
+      factor,
+      treatment,
+      diff_tata_dpr_median,
+      diff_tata_dpr_mean
+    ) %>%
+    tidyr::pivot_longer(
+      cols = -c(factor, treatment),
+      names_to = "metric",
+      values_to = "value"
+    ) %>%
+    dplyr::mutate(
+      stat = ifelse(grepl("median", metric), "median", "mean")
+    )
+
+return(list(
+  df_clean = df_clean,
+  filtered_data = filtered_data,
+  summary_raw = summary_df,
+  summary_filtered = summary_filtered_df,
+  effect_long = effect_long
+))}
+
+dmso_res <- analyze_condition(bigwig_list_dmso, "DMSO")
+tri_res  <- analyze_condition(bigwig_list_tri,  "TRI")
+
+dmso_effect <- dmso_res$effect_long
+tri_effect  <- tri_res$effect_long
+
+dmso_df_clean <- dmso_res$df_clean
+tri_df_clean  <- tri_res$df_clean
 
 ```
 
-## Generate filtered Metapeak DMSO
+```{r fig s71, fig.height=2.5, fig.width=10, message=FALSE, warning=FALSE}
 
-```{r fig s7b, fig.height=12, fig.width=8, message=FALSE, warning=FALSE}
+plot_df <- bind_rows(
+  dmso_res$df_clean,
+  tri_res$df_clean
+) %>%
+  dplyr::mutate(
+    factor = factor(factor, levels = selected_factors),
+    treatment = factor(treatment, levels = c("DMSO", "TRI")),
+    type = factor(type, levels = c("tata", "dpr"))
+  ) %>%
+  dplyr::filter(type %in% c("tata", "dpr"))
 
-motif_exo_dmso_mat <- mclapply(names(motif_tss_list), function(motif_name) {
-  motif <- motif_tss_list[[motif_name]]
-  mclapply(names(bigwig_list_dmso), function(bw_name) {
-    bw <- bigwig_list_dmso[[bw_name]]
-    exo_metapeak_matrix(motif, bw, 150, 151)
-  }, mc.cores = 10)
-}, mc.cores = 10)
 
-names(motif_exo_dmso_mat) <- c("tata", "dpr", "tct", "hk")
-motif_exo_dmso_mat_norm <- motif_exo_dmso_mat
+ggplot(
+  plot_df,
+  aes(
+    x = factor,
+    y = value,
+    fill = type
+  )
+) +
+  geom_boxplot(
+    linewidth = 0.3, notch = T,
+    outlier.size = 0.5,
+    outliers = F,
+    position = position_dodge(width = 0.8)
+  ) +
+  facet_wrap(~ treatment, ncol = 2) +
+  scale_fill_manual(
+    values = c(
+      "tata" = "#2166AC",
+      "dpr"  = "#B2182B"
+    )
+  ) +
+  theme_cowplot() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold")
+  ) +
+  labs(
+    x = NULL,
+    y = "log2(normalized occupancy + 1)",
+    fill = "Promoter type"
+  )
+```
 
-gene_expression_df <- list(
-  tata = data.frame(fb_t_id = motif_tss_list$tata$fb_t_id, cage = motif_tss_list$tata$score),
-  dpr  = data.frame(fb_t_id = motif_tss_list$dpr$fb_t_id,  cage = motif_tss_list$dpr$score),
-  tct  = data.frame(fb_t_id = motif_tss_list$tct$fb_t_id,  cage = motif_tss_list$tct$score),
-  hk   = data.frame(fb_t_id = motif_tss_list$hk$fb_t_id,   cage = motif_tss_list$hk$score)
-)
 
-for (promoter_type in names(motif_exo_dmso_mat_norm)) {
-  names(motif_exo_dmso_mat_norm[[promoter_type]]) <- names(bigwig_list_dmso)
-}
+## Generate Metapeak DMSO and TRI
 
-divide_by_expression <- function(matrix, expression_vector) {
-  expression_vector[expression_vector == 0] <- NA
-  result <- matrix / matrix(expression_vector, nrow = length(expression_vector), ncol = ncol(matrix), byrow = FALSE)
-  rownames(result) <- rownames(matrix)
-  return(result)
-}
+```{r fig s7 metapeak, fig.height=10, fig.width=9, message=FALSE, warning=FALSE}
 
-promoter_types <- names(motif_exo_dmso_mat_norm)
-factors <- unique(filtered_data_dmso$factor)
-
-for (promoter_type in names(motif_exo_dmso_mat_norm)) {
-  for (factor in names(motif_exo_dmso_mat_norm[[promoter_type]])) {
-    
-    cat("\u25b6 Processing:", promoter_type, "-", factor, "\n")
-
-    pos_mat <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$pos
-    neg_mat <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$neg
-
-    rownames(pos_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
-    rownames(neg_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
-
-    pos_mat <- divide_by_expression(pos_mat, gene_expression_df[[promoter_type]]$cage)
-    neg_mat <- divide_by_expression(neg_mat, gene_expression_df[[promoter_type]]$cage)
-
-    cat(" - Rows in POS (no filtering):", nrow(pos_mat), "\n")
-    cat(" - Rows in NEG (no filtering):", nrow(neg_mat), "\n")
-
-    motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$pos <- pos_mat
-    motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$neg <- neg_mat
-  }
+divide_by_expression <- function(mat, expr) {
+  expr[expr == 0] <- NA_real_
+  sweep(mat, 1, expr, "/")
 }
 
 get_exo_df <- function(x, upstream = 150, downstream = 151, sample_name = NA, smooth = NA) {
@@ -238,7 +353,7 @@ get_exo_df <- function(x, upstream = 150, downstream = 151, sample_name = NA, sm
   reads.n <- x$neg
 
   if (nrow(reads.p) == 0 | nrow(reads.n) == 0) {
-    warning("⚠️ Empty matrix for sample:", sample_name)
+    warning("Empty matrix for sample: ", sample_name)
     return(data.frame(
       tss_distance = numeric(0),
       reads = numeric(0),
@@ -253,6 +368,7 @@ get_exo_df <- function(x, upstream = 150, downstream = 151, sample_name = NA, sm
     reads = colMeans(reads.p, na.rm = TRUE),
     strand = "+"
   )
+
   df.n <- data.frame(
     tss_distance = (-1 * upstream):(downstream - 1),
     reads = -1 * colMeans(reads.n, na.rm = TRUE),
@@ -270,43 +386,24 @@ get_exo_df <- function(x, upstream = 150, downstream = 151, sample_name = NA, sm
   reads.df
 }
 
-single_gene_dmso_norm_exo_df <- lapply(names(motif_exo_dmso_mat_norm), function(promoter_type) {
-  lapply(names(motif_exo_dmso_mat_norm[[promoter_type]]), function(factor) {
-    matrix <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]
-    exo_df <- get_exo_df(matrix, 150, 151, sample_name = paste(factor, "at", promoter_type), smooth = 5)
-    exo_df <- exo_df %>%
-      mutate(
-        factor = sub("^[^_]+_", "", factor),
-        condition = sub("_.*", "", factor),
-        motif = promoter_type
-      )
-    exo_df
-  })
-}) %>% bind_rows()
-
-single_gene_dmso_norm_exo_df <- single_gene_dmso_norm_exo_df %>%
-  mutate(mod_name = paste0(factor, strand))
-
-single_gene_dmso_norm_exo_df <- single_gene_dmso_norm_exo_df %>%
-  filter(factor %in% selected_factors)
-
-motif_levels <- names(motif_exo_dmso_mat_norm)
-
 factor_colors <- c(
-  "tbp"       = "#E12027",
-  "taf10"       = "#893348",
-  "taf12"       = "#AA3F70",
-  "taf4"    = "#7B317A",
-  "taf5"     = "#EE962B",
-  "taf9"        = "#EF833A",
-  "taf13"   = "#B65933",
-  "taf11"   = "#918163",
-  "taf6"        = "#93932C",
-  "taf8"        = "#FED977",
-  "taf2"        = "#207AAF",
-  "taf1" = "#40B6C4",
-  "taf7"        = "#9AD1A0",
-  "taf3"        = "#207AAF"
+  "tfiia" = "indianred2", 
+  "tfiib" = "limegreen",
+  "tfiif" = "yellow",
+  "tbp"   = "#E12027",
+  "taf10" = "#893348",
+  "taf12" = "#AA3F70",
+  "taf4"  = "#7B317A",
+  "taf5"  = "#EE962B",
+  "taf9"  = "#EF833A",
+  "taf13" = "#B65933",
+  "taf11" = "#918163",
+  "taf6"  = "#93932C",
+  "taf8"  = "#FED977",
+  "taf2"  = "#207AAF",
+  "taf1"  = "#40B6C4",
+  "taf7"  = "#9AD1A0",
+  "taf3"  = "#207AAF"
 )
 
 factor_colors_modname <- setNames(
@@ -317,25 +414,102 @@ factor_colors_modname <- setNames(
   ))
 )
 
-single_gene_dmso_norm_exo_df$factor <- factor(
-  single_gene_dmso_norm_exo_df$factor,
-  levels = selected_factors
-)
-single_gene_dmso_norm_exo_df$motif <- factor(
-  single_gene_dmso_norm_exo_df$motif,
-  levels = c("tata", "dpr", "tct", "hk")
+gene_expression_df <- lapply(
+  motif_tss_list,
+  function(gr) {
+    data.frame(
+      fb_t_id = gr$fb_t_id,
+      cage = gr$score,
+      stringsAsFactors = FALSE
+    )
+  }
 )
 
-plot_exo_metapeak <- function(df) {
+
+build_exo_df <- function(bigwig_list, condition_label) {
+
+  motif_exo_mat <- mclapply(names(motif_tss_list), function(motif_name) {
+    motif <- motif_tss_list[[motif_name]]
+    mclapply(names(bigwig_list), function(bw_name) {
+      bw <- bigwig_list[[bw_name]]
+      exo_metapeak_matrix(motif, bw, 150, 151)
+    }, mc.cores = 10)
+  }, mc.cores = 10)
+
+  names(motif_exo_mat) <- c("tata", "dpr", "tct", "hk")
+  motif_exo_mat_norm <- motif_exo_mat
+
+  for (pt in names(motif_exo_mat_norm)) {
+    names(motif_exo_mat_norm[[pt]]) <- names(bigwig_list)
+  }
+
+  motif_exo_mat_norm <- lapply(
+    names(motif_exo_mat_norm),
+    function(promoter_type) {
+
+      expr_df <- gene_expression_df[[promoter_type]]
+
+      lapply(
+        motif_exo_mat_norm[[promoter_type]],
+        function(m) {
+          rownames(m$pos) <- expr_df$fb_t_id
+          rownames(m$neg) <- expr_df$fb_t_id
+
+          m$pos <- divide_by_expression(m$pos, expr_df$cage)
+          m$neg <- divide_by_expression(m$neg, expr_df$cage)
+
+          m
+        }
+      )
+    }
+  )
+
+  names(motif_exo_mat_norm) <- names(gene_expression_df)
+
+  exo_df <- lapply(names(motif_exo_mat_norm), function(promoter_type) {
+    lapply(names(motif_exo_mat_norm[[promoter_type]]), function(factor) {
+      mat <- motif_exo_mat_norm[[promoter_type]][[factor]]
+
+      get_exo_df(
+        mat,
+        150,
+        151,
+        sample_name = paste(factor, "at", promoter_type),
+        smooth = 5
+      ) %>%
+        mutate(
+          factor = sub("^[^_]+_", "", factor),
+          condition = condition_label,
+          motif = promoter_type
+        )
+    })
+  }) %>% bind_rows()
+
+  exo_df %>%
+    mutate(mod_name = paste0(factor, strand)) %>%
+    filter(factor %in% selected_factors) %>%
+    mutate(
+      factor = factor(factor, levels = selected_factors),
+      motif = factor(motif, levels = c("tata", "dpr", "tct", "hk")),
+      condition = factor(condition, levels = c("DMSO", "TRI"))
+    )
+}
+
+combined_exo_df <- bind_rows(
+  build_exo_df(bigwig_list_dmso, "DMSO"),
+  build_exo_df(bigwig_list_tri,  "TRI")
+)
+
+plot_exo_metapeak_combined <- function(df) {
   ggplot(df, aes(x = tss_distance, y = reads, fill = mod_name)) +
-    geom_area(position = "identity", show.legend = F, linewidth = 0) +
+    geom_area(position = "identity", show.legend = FALSE, linewidth = 0) +
     scale_fill_manual(values = factor_colors_modname, drop = FALSE) +
     facet_grid(
-  rows = vars(factor),
-  cols = vars(motif),
-  scales = "free_y",
-  switch = "y"
-) +
+      rows = vars(factor),
+      cols = vars(condition, motif),
+      scales = "free_y",
+      switch = "y"
+    ) +
     scale_x_continuous(
       breaks = seq(-150, 150, 75),
       labels = seq(-150, 150, 75),
@@ -343,215 +517,23 @@ plot_exo_metapeak <- function(df) {
     ) +
     theme_cowplot(font_size = 7) +
     theme(
-  panel.grid = element_blank(),
-  panel.background = element_blank(),
-  panel.spacing = unit(0.05, "lines"),
-  strip.text.y.left = element_text(size = 6, face = "bold"),
-  strip.text.x = element_text(size = 6, face = "bold"),
-  axis.text.x = element_text(size = 5, color = "black"),
-  axis.title.x = element_blank(),
-  axis.text.y = element_blank(),
-  axis.ticks.y = element_blank(),
-  axis.title.y = element_blank(),
-  plot.margin = margin(1, 1, 1, 1, "mm")
-) +
+      panel.grid = element_blank(),
+      panel.background = element_blank(),
+      panel.spacing = unit(0.05, "lines"),
+      strip.text.y.left = element_text(size = 6, face = "bold"),
+      strip.text.x = element_text(size = 6, face = "bold"),
+      axis.text.x = element_text(size = 5, color = "black"),
+      axis.title.x = element_blank(),
+      axis.text.y = element_blank(),
+      axis.ticks.y = element_blank(),
+      axis.title.y = element_blank(),
+      plot.margin = margin(1, 1, 1, 1, "mm")
+    ) +
     guides(x = guide_axis(check.overlap = TRUE))
 }
 
-dmso <- plot_exo_metapeak(single_gene_dmso_norm_exo_df)
- 
-```
-
-## Calculate signal Triptolide
-
-```{r fig s7c, fig.height=9, fig.width=5, message=FALSE, warning=FALSE}
-
-signal_df_tri <- mclapply(names(motif_tss_list), function(x){
-                      
-                      gr <- motif_tss_list[[x]]
-                      mclapply(names(bigwig_list_tri), function(y){
-                      bw <- bigwig_list_tri[[y]]
-                      
-                      signal <- nexus_regionSums(resize(gr, 101, "center"), bw)
-                      
-                      factor_name <- sub("^[^_]+_", "", y)
-                      condition_name <- sub("_.*", "", y)
-                      
-                      df <- data.frame(fb_t_id=gr$fb_t_id, 
-                                       signal=signal,
-                                       cage_levels = gr$score,
-                                       norm_sig=signal/gr$score,
-                                       factor = factor_name,
-                                       condition = condition_name,
-                                       type = x)          
-                      }, mc.cores = 20)
-                  }, mc.cores = 20) %>% do.call(c, .) %>% bind_rows()
-
-melted_df_tri <- signal_df_tri %>%
-  reshape2::melt() %>%
-  dplyr::filter(factor %in% selected_factors)
-
-motif_levels <- c("tata", "dpr", "tct", "hk")
-
-levels_df_tri <- melted_df_tri %>%
-  filter(variable == "norm_sig") %>%
-  mutate(
-    type = factor(type, levels = motif_levels),
-    factor = factor(factor, levels = selected_factors),
-    value = log2(value + 1),
-    #value = value
-  )
-
-df <- levels_df_tri
-
-get_pval <- function(fact) {
-  sub <- df %>%
-    filter(factor == fact, type %in% c("tata","dpr"))
-  test <- wilcox.test(value ~ type, data = sub)
-  tibble(factor = fact, p_value = test$p.value)
-}
-
-pvals <- purrr::map_dfr(selected_factors, get_pval)
-print(pvals)
-
-summary_df <- levels_df_tri %>%
-  group_by(factor, type) %>%
-  summarize(
-    min = min(value, na.rm = TRUE),
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    upper_limit = quantile(value, 0.75) + 1.5 * IQR(value),
-    lower_limit = quantile(value, 0.25) - 1.5 * IQR(value),
-    n = sum(!is.na(value)),
-    .groups = "drop"
-  ) %>% print(n=39)
-
-filtered_data_tri <- levels_df_tri %>%
-  left_join(summary_df, by = c("factor", "type")) %>%
-  filter(value <= upper_limit, value >= lower_limit)
-
-summary_filtered_df <- filtered_data_tri %>%
-  group_by(factor, type) %>%
-  summarise(
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    min = min(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    
-    .groups = "drop"
-  ) %>% print(n=39)
-
-```
-
-## Generate filtered Metapeak Triptolide
-
-```{r fig s7d, fig.height=12, fig.width=8, message=FALSE, warning=FALSE}
-
-motif_exo_tri_mat <- mclapply(names(motif_tss_list), function(motif_name) {
-  motif <- motif_tss_list[[motif_name]]
-  mclapply(names(bigwig_list_tri), function(bw_name) {
-    bw <- bigwig_list_tri[[bw_name]]
-    exo_metapeak_matrix(motif, bw, 150, 151)
-  }, mc.cores = 10)
-}, mc.cores = 10)
-
-names(motif_exo_tri_mat) <- c("tata", "dpr", "tct", "hk")
-motif_exo_tri_mat_norm <- motif_exo_tri_mat
-
-gene_expression_df <- list(
-  tata = data.frame(fb_t_id = motif_tss_list$tata$fb_t_id, cage = motif_tss_list$tata$score),
-  dpr  = data.frame(fb_t_id = motif_tss_list$dpr$fb_t_id,  cage = motif_tss_list$dpr$score),
-  tct  = data.frame(fb_t_id = motif_tss_list$tct$fb_t_id,  cage = motif_tss_list$tct$score),
-  hk   = data.frame(fb_t_id = motif_tss_list$hk$fb_t_id,   cage = motif_tss_list$hk$score)
-)
-
-for (promoter_type in names(motif_exo_tri_mat_norm)) {
-  names(motif_exo_tri_mat_norm[[promoter_type]]) <- names(bigwig_list_tri)
-}
-
-promoter_types <- names(motif_exo_tri_mat_norm)
-factors <- unique(filtered_data_tri$factor)
-
-for (promoter_type in names(motif_exo_tri_mat_norm)) {
-  for (factor in names(motif_exo_tri_mat_norm[[promoter_type]])) {
-    
-    cat("\u25b6 Processing:", promoter_type, "-", factor, "\n")
-
-    pos_mat <- motif_exo_tri_mat_norm[[promoter_type]][[factor]]$pos
-    neg_mat <- motif_exo_tri_mat_norm[[promoter_type]][[factor]]$neg
-
-    rownames(pos_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
-    rownames(neg_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
-
-    pos_mat <- divide_by_expression(pos_mat, gene_expression_df[[promoter_type]]$cage)
-    neg_mat <- divide_by_expression(neg_mat, gene_expression_df[[promoter_type]]$cage)
-
-    cat(" - Rows in POS (no filtering):", nrow(pos_mat), "\n")
-    cat(" - Rows in NEG (no filtering):", nrow(neg_mat), "\n")
-
-    motif_exo_tri_mat_norm[[promoter_type]][[factor]]$pos <- pos_mat
-    motif_exo_tri_mat_norm[[promoter_type]][[factor]]$neg <- neg_mat
-  }
-}
-
-single_gene_tri_norm_exo_df <- lapply(names(motif_exo_tri_mat_norm), function(promoter_type) {
-  lapply(names(motif_exo_tri_mat_norm[[promoter_type]]), function(factor) {
-    matrix <- motif_exo_tri_mat_norm[[promoter_type]][[factor]]
-    exo_df <- get_exo_df(matrix, 150, 151, sample_name = paste(factor, "at", promoter_type), smooth = 5)
-    exo_df <- exo_df %>%
-      mutate(
-        factor = sub("^[^_]+_", "", factor),
-        condition = sub("_.*", "", factor),
-        motif = promoter_type
-      )
-    exo_df
-  })
-}) %>% bind_rows()
-
-single_gene_tri_norm_exo_df <- single_gene_tri_norm_exo_df %>%
-  mutate(mod_name = paste0(factor, strand))
-
-single_gene_tri_norm_exo_df <- single_gene_tri_norm_exo_df %>%
-  filter(factor %in% selected_factors)
-
-motif_levels <- names(motif_exo_tri_mat_norm)
-
-single_gene_tri_norm_exo_df$factor <- factor(
-  single_gene_tri_norm_exo_df$factor,
-  levels = selected_factors
-)
-single_gene_tri_norm_exo_df$motif <- factor(
-  single_gene_tri_norm_exo_df$motif,
-  levels = c("tata", "dpr", "tct", "hk")
-)
-
-tri <- plot_exo_metapeak(single_gene_tri_norm_exo_df)
-
-```
-
-## Figure S7
-
-```{r s7, fig.height=10, fig.width=10, warning=F, message=F}
-dmso_labeled <- ggdraw() +
-  draw_label("DMSO", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
-  draw_plot(dmso, x = 0, y = 0, width = 1, height = 0.95)
-
-tri_labeled <- ggdraw() +
-  draw_label("TRI", fontface = "bold", size = 18, x = 0.5, y = 0.98) +
-  draw_plot(tri, x = 0, y = 0, width = 1, height = 0.95)
-
-figure_s7 <- plot_grid(
-  dmso_labeled, tri_labeled,
-  nrow = 1,
-  rel_widths = c(1,1),
-  align = "h"
-)
-
+figure_s7 <- plot_exo_metapeak_combined(combined_exo_df)
 figure_s7
-
 ```
 
 # Session Info

@@ -142,6 +142,198 @@ exo_metapeak <- function(gr, sample, upstream=100, downstream=100, sample_name=N
   reads.df
 }
 
+exo_metapeak_median <- function(gr, sample, upstream=100, downstream=100, sample_name=NA, smooth=NA) {
+  message("exo metapeak (median): ", sample_name)
+  
+  reads.list <- exo_metapeak_matrix(gr, sample, upstream, downstream)
+  
+  reads.p <- reads.list$pos
+  reads.n <- reads.list$neg
+  
+  df.p <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.p, 2, median),
+    strand = "+"
+  )
+  
+  df.n <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.n, 2, median) * (-1),
+    strand = "-"
+  )
+  
+  if(!is.na(smooth)) {
+    df.n$reads <- as.numeric(runmean(Rle(df.n$reads), k=smooth, endrule="constant"))
+    df.p$reads <- as.numeric(runmean(Rle(df.p$reads), k=smooth, endrule="constant"))
+  }
+  
+  reads.df <- rbind(df.p, df.n)
+  reads.df$sample_name <- sample_name
+  reads.df$sample <- paste(reads.df$sample_name, reads.df$strand)
+  
+  reads.df
+}
+
+exo_metapeak_median_nonzero <- function(gr, sample, upstream=100, downstream=100,
+                                        sample_name=NA, smooth=NA) {
+  message("exo metapeak (median nonzero): ", sample_name)
+  
+  median_nonzero <- function(x) {
+    x <- x[x != 0]
+    if(length(x) == 0) return(0)
+    median(x, na.rm = TRUE)
+  }
+  
+  reads.list <- exo_metapeak_matrix(gr, sample, upstream, downstream)
+  
+  reads.p <- reads.list$pos
+  reads.n <- reads.list$neg
+  
+  df.p <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.p, 2, median_nonzero),
+    strand = "+"
+  )
+  
+  df.n <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.n, 2, median_nonzero) * (-1),
+    strand = "-"
+  )
+  
+  if(!is.na(smooth)) {
+    df.n$reads <- as.numeric(runmean(Rle(df.n$reads), k=smooth, endrule="constant"))
+    df.p$reads <- as.numeric(runmean(Rle(df.p$reads), k=smooth, endrule="constant"))
+  }
+  
+  reads.df <- rbind(df.p, df.n)
+  reads.df$sample_name <- sample_name
+  reads.df$sample <- paste(reads.df$sample_name, reads.df$strand)
+  
+  reads.df
+}
+
+exo_metapeak_trimmed <- function(gr, sample, upstream=100, downstream=100,
+                                 sample_name=NA, smooth=NA, trim=0.1) {
+  message("exo metapeak (trimmed mean): ", sample_name)
+  
+  reads.list <- exo_metapeak_matrix(gr, sample, upstream, downstream)
+  
+  reads.p <- reads.list$pos
+  reads.n <- reads.list$neg
+  
+  df.p <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.p, 2, mean, trim=trim, na.rm=TRUE),
+    strand = "+"
+  )
+  
+  df.n <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.n, 2, mean, trim=trim, na.rm=TRUE) * (-1),
+    strand = "-"
+  )
+  
+  if(!is.na(smooth)) {
+    df.n$reads <- as.numeric(runmean(Rle(df.n$reads), k=smooth, endrule="constant"))
+    df.p$reads <- as.numeric(runmean(Rle(df.p$reads), k=smooth, endrule="constant"))
+  }
+  
+  reads.df <- rbind(df.p, df.n)
+  reads.df$sample_name <- sample_name
+  reads.df$sample <- paste(reads.df$sample_name, reads.df$strand)
+  
+  reads.df
+}
+
+exo_metapeak_quantile <- function(gr, sample, upstream=100, downstream=100,
+                                  sample_name=NA, smooth=NA, prob=0.75) {
+  message("exo metapeak (quantile): ", sample_name)
+  
+  reads.list <- exo_metapeak_matrix(gr, sample, upstream, downstream)
+  
+  reads.p <- reads.list$pos
+  reads.n <- reads.list$neg
+  
+  df.p <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.p, 2, quantile, probs=prob, na.rm=TRUE),
+    strand = "+"
+  )
+  
+  df.n <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.n, 2, quantile, probs=prob, na.rm=TRUE) * (-1),
+    strand = "-"
+  )
+  
+  if(!is.na(smooth)) {
+    df.n$reads <- as.numeric(runmean(Rle(df.n$reads), k=smooth, endrule="constant"))
+    df.p$reads <- as.numeric(runmean(Rle(df.p$reads), k=smooth, endrule="constant"))
+  }
+  
+  reads.df <- rbind(df.p, df.n)
+  reads.df$sample_name <- sample_name
+  reads.df$sample <- paste(reads.df$sample_name, reads.df$strand)
+  
+  reads.df
+}
+
+exo_metapeak_trimmed_median <- function(gr, sample, upstream=100, downstream=100,
+                                        sample_name=NA, smooth=NA, trim=0.25) {
+  message("exo metapeak (trimmed median): ", sample_name)
+  
+  trimmed_median <- function(x, trim=0.1, na.rm=TRUE) {
+    if (na.rm) {
+      x <- x[!is.na(x)]
+    }
+    
+    n <- length(x)
+    if (n == 0) {
+      return(NA_real_)
+    }
+    
+    x <- sort(x)
+    
+    k <- floor(n * trim)
+    
+    if (2 * k >= n) {
+      return(NA_real_)
+    }
+    
+    x_trimmed <- x[(k + 1):(n - k)]
+    median(x_trimmed, na.rm=FALSE)
+  }
+  
+  reads.list <- exo_metapeak_matrix(gr, sample, upstream, downstream)
+  
+  reads.p <- reads.list$pos
+  reads.n <- reads.list$neg
+  
+  df.p <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.p, 2, trimmed_median, trim=trim),
+    strand = "+"
+  )
+  
+  df.n <- data.frame(
+    tss_distance = (-1 * upstream):(downstream - 1),
+    reads = apply(reads.n, 2, trimmed_median, trim=trim) * (-1),
+    strand = "-"
+  )
+  
+  if(!is.na(smooth)) {
+    df.n$reads <- as.numeric(runmean(Rle(df.n$reads), k=smooth, endrule="constant"))
+    df.p$reads <- as.numeric(runmean(Rle(df.p$reads), k=smooth, endrule="constant"))
+  }
+  
+  reads.df <- rbind(df.p, df.n)
+  reads.df$sample_name <- sample_name
+  reads.df$sample <- paste(reads.df$sample_name, reads.df$strand)
+  
+  reads.df
+}
+
 standard_metapeak_across_large_region_set<-function(gr, sample, upstream = 100, downstream = 100, cores = 8, chunk_size = 50000){
   chunks<-seq(1, length(gr), chunk_size)
   chunks.df<-mclapply(chunks, function(x){

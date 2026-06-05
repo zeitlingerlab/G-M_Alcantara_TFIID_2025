@@ -7,7 +7,7 @@ library(BSgenome.Dmelanogaster.UCSC.dm6)
 
 
 # Load kc167 TSS data
-tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/cage_tss.RData"))
 
 #Select genes with focused transcription initiation
 narrow_tss <- tss[tss$interquantile_width <= 11,]
@@ -73,5 +73,5 @@ hk_tss <- narrow_tss[narrow_tss$fb_t_id %in% subset(motif_df_0mm, !(TATA|MTE|PB|
 tct_tss <- narrow_tss[narrow_tss$fb_t_id %in% subset(motif_df_0mm, TCT)$fb_t_id]
 
 motif_tss_list <- list(tata=tata_tss, dpr=dpr_tss, tct=tct_tss, hk=hk_tss)
-save(motif_tss_list, file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/motif_list.RData")
+save(motif_tss_list, file = "/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/rdata/motif_list.RData")
 

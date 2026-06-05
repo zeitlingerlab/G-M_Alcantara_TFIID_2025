@@ -75,7 +75,7 @@ selected_factors <- c("tfiia", "tfiib", "tfiif", "tbp", "taf10", "taf4", "taf12"
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
 bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 
@@ -105,6 +105,7 @@ exo_df <- mclapply(names(bigwig_list_dmso), function(x){
   }, mc.cores = 20) %>%
   do.call(c, .) %>%
  bind_rows()
+
 
 
 filtered_df <- exo_df %>%
@@ -141,75 +142,94 @@ plot
 
 ## Figure S9B.
 
-```{r s9b, fig.height=3, fig.width=8}
+```{r s9b, fig.height=5, fig.width=10}
 
-quantile <- c("q1", "q5")
+q_levels <- c("q1", "q5")
 
-## 1. Build sig_df (your original code)
-sig_df <- mclapply(quantile, function(q) {
+sig_df <- mclapply(q_levels, function(q) {
   
-  gr <- narrow_tss[narrow_tss$fb_t_id %in%
-                     subset(half_life_df, quantile == q)$fb_t_id, ]
+  quantile_gr <- narrow_tss[
+    narrow_tss$fb_t_id %in% half_life_df$fb_t_id[half_life_df$quantile == q],
+  ]
   
-  mclapply(names(bigwig_list_dmso), function(y) {
-    bw <- bigwig_list_dmso[[y]]
-    sample_name <- sub("^[^_]+_", "", y)
+  gr_downstream <- resize(quantile_gr, 51, "start")
+  gr_upstream   <- resize(quantile_gr, 51, "end")
+  gr_center     <- resize(quantile_gr, 101, "center")
+  
+  signal_list <- mclapply(names(bigwig_list_dmso), function(y) {
     
-    if (sample_name %in% c("tbp", "rpb3", "nelf")) {
-      sig <- nexus_regionSums(resize(gr, 51, "start"), bw)
+    bw <- bigwig_list_dmso[[y]]
+    
+    factor_name    <- sub("^[^_]+_", "", y)
+    condition_name <- sub("_.*", "", y)
+    
+    signal_gr <- if (factor_name %in% c(
+       "taf4", "taf10", "taf12", "taf5", "taf9", "taf13",
+      "tfiia", "tfiib", "tfiif", "nc2a", "nc2b"
+    )) {
+      gr_upstream
+    } else if (factor_name %in% c("taf11", "taf8", "taf6")) {
+      gr_center
     } else {
-      sig <- nexus_regionSums(resize(gr, 101, "center"), bw)
+      gr_downstream
     }
     
+    signal <- nexus_regionSums(signal_gr, bw)
+    
     data.frame(
-      fb_t_id  = gr$fb_t_id,
-      signal   = sig,
-      sample   = sample_name,
-      quantile = q
+      fb_t_id   = quantile_gr$fb_t_id,
+      signal    = signal,
+      norm_sig  = signal / quantile_gr$score,
+      factor    = factor_name,
+      sample    = factor_name,
+      condition = condition_name,
+      quantile  = q
     )
-  }, mc.cores = 20) %>% 
-    bind_rows()
+    
+  }, mc.cores = 20)
   
-}, mc.cores = 20) %>% 
+  bind_rows(signal_list)
+  
+}, mc.cores = 20) %>%
   bind_rows()
 
-sig_df$sample <- factor(sig_df$sample, levels = selected_factors)
-
-## 1. Add column for log2-transformed signal
 sig_df <- sig_df %>%
-  mutate(log_signal = log2(signal + 1))
+  mutate(
+    sample = factor(sample, levels = selected_factors),
+    quantile = factor(quantile, levels = c("q1", "q5")),
+    log_signal = log2(signal + 1)
+  ) %>%
+  filter(!is.na(sample))
 
-## 2. Perform Wilcoxon tests per sample
+
 stat.test <- sig_df %>%
   group_by(sample) %>%
   wilcox_test(log_signal ~ quantile, paired = FALSE) %>%
   adjust_pvalue(method = "holm") %>%
-  add_significance("p.adj")
-
-## 3. Determine bracket positions
-stat.test <- stat.test %>%
+  add_significance("p.adj") %>%
   add_xy_position(x = "sample", group = "quantile", dodge = 0.8)
 
 
-## 4. Plot: grouped boxplot + manual p-values
-boxplot <- ggplot(sig_df,
-                  aes(x = sample,
-                      y = log2(signal + 1),
-                      fill = quantile)) +
-  geom_boxplot(notch = TRUE, alpha = 0.8, show.legend = FALSE,
-               position = position_dodge(width = 0.8)) +
-  
-  # p-value brackets (q1 vs q5 for each sample)
+boxplot <- ggplot(
+  sig_df,
+  aes(x = sample, y = log_signal, fill = quantile)
+) +
+  geom_boxplot(
+    notch = TRUE,
+    alpha = 0.8,
+    show.legend = FALSE,
+    position = position_dodge(width = 0.8)
+  ) +
   stat_pvalue_manual(
     stat.test,
-    label = "p.adj.signif",   # or "p.signif" / "p.adj" / "p"
+    label = "p.adj.signif",
     tip.length = 0.01,
     step.increase = 0.05
   ) +
-  
   scale_fill_manual(values = c("q1" = "indianred3", "q5" = "#2C699B")) +
   theme_cowplot() +
   ylab("Signal (log2 + 1)") +
+  xlab("") +
   theme(
     plot.title  = element_text(size = 15, face = "bold"),
     axis.text.x = element_text(angle = 45, hjust = 1)
@@ -220,19 +240,25 @@ boxplot <- ggplot(sig_df,
 boxplot
 
 
-get_pvalue <- function(df, factor){
-  
-  w_test <- wilcox.test(subset(df, sample == factor & quantile == "q1")$signal, subset(df, sample == factor & quantile == "q5")$signal, 
-                        alternative = "two.sided", paired = F)
+get_pvalue <- function(df, factor_name) {
+  wilcox.test(
+    df$signal[df$sample == factor_name & df$quantile == "q1"],
+    df$signal[df$sample == factor_name & df$quantile == "q5"],
+    alternative = "two.sided",
+    paired = FALSE
+  )
 }
 
-pvalue_df <- lapply(levels(factor(sig_df$sample)), function(x){
+pvalue_df <- lapply(levels(droplevels(sig_df$sample)), function(x) {
   
   pval <- get_pvalue(sig_df, x)$p.value
-  df <- data.frame(sample = x, pvalue = pval)
-  df
   
-}) %>% 
+  data.frame(
+    sample = x,
+    pvalue = pval
+  )
+  
+}) %>%
   bind_rows()
 
 pander(pvalue_df)

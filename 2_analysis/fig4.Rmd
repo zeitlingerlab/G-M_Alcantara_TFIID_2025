@@ -47,7 +47,8 @@ knitr::opts_chunk$set(
 )
 # Load libraries
 packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2",
-              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "dplyr", "plyr",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "dplyr", "plyr", "ggh4x",
+
               "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "future.apply",
               "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
 lapply(packages, library, character.only = TRUE)
@@ -73,7 +74,7 @@ bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso")
 bigwig_list_tri  <- load_bigwig_list(bw_df, "triptolide")
 
-tss <- get(load("rdata/anno_cage_kc167_tss_pLaw_30_0.5tpm.RData"))
+tss <- get(load("rdata/cage_tss.RData"))
 narrow_tss <- tss[tss$interquantile_width <= 11,]
 
 motif_tss_list <- get(load("rdata/motif_list.RData"))
@@ -85,25 +86,42 @@ motif_tss_list <- get(load("rdata/motif_list.RData"))
 ```{r, message=FALSE, warning=FALSE}
 
 signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
-                      
-                      gr <- motif_tss_list[[x]]
-                      mclapply(names(bigwig_list_dmso), function(y){
-                      bw <- bigwig_list_dmso[[y]]
-                      
-                      signal <- nexus_regionSums(resize(gr, 101, "center"), bw)
-                      
-                      factor_name <- sub("^[^_]+_", "", y)
-                      condition_name <- sub("_.*", "", y)
-                      
-                      df <- data.frame(fb_t_id=gr$fb_t_id, 
-                                       signal=signal,
-                                       cage_levels = gr$score,
-                                       norm_sig=signal/gr$score,
-                                       factor = factor_name,
-                                       condition = condition_name,
-                                       type = x)          
-                      }, mc.cores = 20)
-                  }, mc.cores = 20) %>% do.call(c, .) %>% bind_rows()
+
+  gr <- motif_tss_list[[x]]
+
+    gr_downstream <- resize(gr, 51, "start")
+    gr_upstream   <- resize(gr, 51, "end")
+    gr_center     <- resize(gr, 101, "center")
+
+    signal_list <- mclapply(names(bigwig_list_dmso), function(y) {
+
+      bw <- bigwig_list_dmso[[y]]
+      factor_name <- sub("^[^_]+_", "", y)
+
+      signal_gr <- if (factor_name %in% c("tbp", "taf4", "taf10", "taf12", "taf5", "taf9", "taf13", "tfiia", "tfiib", "nc2a", "nc2b", "trf2")) {
+        gr_upstream
+      } else if (factor_name %in% c("taf11", "taf8", "taf6", "mot1")) {
+        gr_center
+      } else {
+        gr_downstream
+      }
+
+      signal <- nexus_regionSums(signal_gr, bw)
+
+      df <- data.frame(
+        fb_t_id   = gr$fb_t_id,
+        signal    = signal,
+        cage_levels = gr$score,
+        norm_sig=signal/gr$score,
+        factor    = factor_name,
+        treatment = "dmso",
+        type      = x
+      )
+    }, mc.cores = 20)
+
+    bind_rows(signal_list)
+
+  }, mc.cores = 20) %>% bind_rows()
 
 selected_factors <- c("tbp", "tfiia", "tfiib", "nc2a", "nc2b", "mot1", "trf2", "taf1", "taf7")
 
@@ -124,7 +142,6 @@ df <- levels_df_dmso %>%
   dplyr::rename(factor = factor) %>%
   droplevels()
 
-# Rebuild only the relevant columns as plain characters
 df_clean <- df %>%
   dplyr::select(factor, type, value) %>%
   dplyr::mutate(
@@ -132,10 +149,7 @@ df_clean <- df %>%
     type = as.character(type)
   )
 df_clean$type <- factor(df_clean$type, levels = motif_levels)
-# Confirm groupings before summarizing
 dplyr::count(df_clean, factor, type)
-
-# Now compute the summary
 
 get_pval <- function(fact_name) {
   sub <- df %>%
@@ -149,8 +163,8 @@ get_pval <- function(fact_name) {
   tibble(factor = fact_name, p_value = test$p.value)
 }
 
-
-pvals <- purrr::map_dfr(unique(df$factor), get_pval)
+pvals <- purrr::map_dfr(unique(df$factor), get_pval) %>%
+  mutate(p_adj = p.adjust(p_value, method = "BH"))
 print(pvals)
 
 summary_df <- df_clean %>%
@@ -167,54 +181,83 @@ summary_df <- df_clean %>%
     .groups = "drop"
   )
 
-
-filtered_data_dmso <- df_clean %>%
-  dplyr::left_join(summary_df, by = c("factor", "type")) %>%
-  dplyr::filter(value <= upper_limit, value >= lower_limit)
-
-
-summary_filtered_df <- filtered_data_dmso %>%
-  dplyr::group_by(factor, type) %>%
-  dplyr::summarize(
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    min = min(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    .groups = "drop"
-  )
-
 my_comparisons <- list(c("tata", "dpr"), c("dpr", "hk"), c("tata", "hk"))
 
 ```
 
-```{r fig 4b, fig.height=4, fig.width=6}
+```{r fig 4b, fig.height=5, fig.width=5}
 
-relative_boxplot <- ggplot(filtered_data_dmso,
+
+ylim_df <- df_clean %>%
+  dplyr::group_by(factor, type) %>%
+  dplyr::summarize(
+    ymax_box = boxplot.stats(value)$stats[5],
+    .groups = "drop"
+  ) %>%
+  dplyr::group_by(factor) %>%
+  dplyr::summarize(
+    ymax = max(ymax_box, na.rm = TRUE) * 1.05,
+    .groups = "drop"
+  )
+
+label_df <- ylim_df %>%
+  mutate(
+    label = sprintf("max = %.2f", ymax / 1.05),
+    x = 4.25,
+    y = ymax
+  )
+
+relative_boxplot <- ggplot(df_clean,
                            aes(x = type, y = value, fill = type)) +
   geom_boxplot(
-    width = 0.6, notch = TRUE,
-    alpha = 0.95, outlier.shape = NA,
-    color = "black", lwd = 0.3
+    width = 0.6,
+    notch = TRUE,
+    alpha = 0.95,
+    outlier.shape = NA,
+    color = "black",
+    lwd = 0.3
   ) +
-  scale_fill_manual(values = c("indianred3", "#2C699B", "#EE962B", "darkgreen")) +
-  facet_wrap(~factor, scales = "free_y", ncol = 3) +
-  scale_y_continuous(labels = \(x) sprintf("%.1f", x)) +
+  geom_text(
+    data = label_df,
+    aes(x = x, y = y, label = label),
+    inherit.aes = FALSE,
+    hjust = 1,
+    vjust = 1.2,
+    size = 3
+  ) +
+  scale_fill_manual(values = c(
+    "tata" = "indianred3",
+    "dpr"  = "#2C699B",
+    "tct"  = "#EE962B",
+    "hk"   = "darkgreen"
+  )) +
+  facet_wrap2(~factor, scales = "free_y", ncol = 3) +
+  facetted_pos_scales(
+    y = setNames(
+      lapply(ylim_df$ymax, function(x) {
+        scale_y_continuous(
+          limits = c(NA, x),
+          labels = function(y) sprintf("%.2f", y)
+        )
+      }),
+      ylim_df$factor
+    )
+  ) +
   labs(
     title = "Relative binding (outliers excluded)",
-    x     = "Promoter type",
-    y     = expression(log[2]("Nexus signal / CAGE levels"))
+    x = "Promoter type",
+    y = expression(log[2]("Nexus signal / CAGE levels"))
   ) +
   theme_cowplot(font_size = 11) +
   theme(
-    plot.title      = element_text(size = 14, face = "bold", hjust = 0.5),
-    axis.title      = element_text(size = 11),
-    axis.text.x     = element_text(angle = 0, vjust = 0.8, hjust = 0.5),
-    axis.text.y     = element_text(size = 9),
-    strip.background = element_blank(),
-    strip.text       = element_text(size = 10, face = "bold"),
-    panel.spacing    = unit(0.8, "lines"),
-    panel.border     = element_rect(color = "grey80", fill = NA, linewidth = 0.3)
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
+    axis.title = element_text(size = 11),
+    axis.text.x = element_text(angle = 0, vjust = 0.8, hjust = 0.5),
+    axis.text.y = element_text(size = 9),
+    strip.background = element_rect(fill = "grey80", color = NA),
+    strip.text = element_text(size = 10, face = "bold"),
+    panel.spacing = unit(0.8, "lines"),
+    panel.border = element_rect(color = "grey80", fill = NA, linewidth = 0.3)
   )
 
 relative_boxplot
@@ -236,56 +279,56 @@ motif_exo_dmso_mat <- mclapply(names(motif_tss_list), function(motif_name) {
 names(motif_exo_dmso_mat) <- c("tata", "dpr", "tct", "hk")
 motif_exo_dmso_mat_norm <- motif_exo_dmso_mat
 
-gene_expression_df <- list(
-  tata = data.frame(fb_t_id = motif_tss_list$tata$fb_t_id, cage = motif_tss_list$tata$score),
-  dpr  = data.frame(fb_t_id = motif_tss_list$dpr$fb_t_id,  cage = motif_tss_list$dpr$score),
-  tct  = data.frame(fb_t_id = motif_tss_list$tct$fb_t_id,  cage = motif_tss_list$tct$score),
-  hk   = data.frame(fb_t_id = motif_tss_list$hk$fb_t_id,   cage = motif_tss_list$hk$score)
+gene_expression_df <- lapply(
+  motif_tss_list,
+  function(gr) {
+    data.frame(
+      fb_t_id = gr$fb_t_id,
+      cage   = gr$score,
+      stringsAsFactors = FALSE
+    )
+  }
 )
 
-for (promoter_type in names(motif_exo_dmso_mat_norm)) {
-  names(motif_exo_dmso_mat_norm[[promoter_type]]) <- names(bigwig_list_dmso)
+for (pt in names(motif_exo_dmso_mat_norm)) {
+  names(motif_exo_dmso_mat_norm[[pt]]) <- names(bigwig_list_dmso)
 }
 
-divide_by_expression <- function(matrix, expression_vector) {
-  expression_vector[expression_vector == 0] <- NA
-  result <- matrix / matrix(expression_vector, nrow = length(expression_vector), ncol = ncol(matrix), byrow = FALSE)
-  rownames(result) <- rownames(matrix)
-  return(result)
+divide_by_expression <- function(mat, expr) {
+  expr[expr == 0] <- NA_real_
+  sweep(mat, 1, expr, "/")
 }
 
-promoter_types <- names(motif_exo_dmso_mat_norm)
-factors <- unique(filtered_data_dmso$factor)
+motif_exo_dmso_mat_norm <- lapply(
+  names(motif_exo_dmso_mat_norm),
+  function(promoter_type) {
 
-for (promoter_type in names(motif_exo_dmso_mat_norm)) {
-  for (factor in names(motif_exo_dmso_mat_norm[[promoter_type]])) {
-    
-    #cat("\u25b6 Processing:", promoter_type, "-", factor, "\n")
+    expr_df <- gene_expression_df[[promoter_type]]
 
-    pos_mat <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$pos
-    neg_mat <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$neg
+    lapply(
+      motif_exo_dmso_mat_norm[[promoter_type]],
+      function(m) {
 
-    # Add fb_t_id as rownames
-    rownames(pos_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
-    rownames(neg_mat) <- gene_expression_df[[promoter_type]]$fb_t_id
+        rownames(m$pos) <- expr_df$fb_t_id
+        rownames(m$neg) <- expr_df$fb_t_id
 
-    pos_mat <- divide_by_expression(pos_mat, gene_expression_df[[promoter_type]]$cage)
-    neg_mat <- divide_by_expression(neg_mat, gene_expression_df[[promoter_type]]$cage)
+        m$pos <- divide_by_expression(m$pos, expr_df$cage)
+        m$neg <- divide_by_expression(m$neg, expr_df$cage)
 
-    #cat(" - Rows in POS (no filtering):", nrow(pos_mat), "\n")
-    #cat(" - Rows in NEG (no filtering):", nrow(neg_mat), "\n")
-
-    motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$pos <- pos_mat
-    motif_exo_dmso_mat_norm[[promoter_type]][[factor]]$neg <- neg_mat
+        m
+      }
+    )
   }
-}
+)
+
+names(motif_exo_dmso_mat_norm) <- names(gene_expression_df)
 
 get_exo_df <- function(x, upstream = 150, downstream = 151, sample_name = NA, smooth = NA) {
   reads.p <- x$pos
   reads.n <- x$neg
 
   if (nrow(reads.p) == 0 | nrow(reads.n) == 0) {
-    warning("⚠️ Empty matrix for sample:", sample_name)
+    warning("Empty matrix for sample:", sample_name)
     return(data.frame(
       tss_distance = numeric(0),
       reads = numeric(0),
@@ -372,7 +415,135 @@ single_gene_norm_exo_metapeak <- plot_exo_metapeak(single_gene_norm_exo_df, "Bas
 
 ## Figure 4C.
 
-```{r, fig 4c1, fig.height=6, fig.width=8}
+```{r fig4c, fig.height=3, fig.width=10, message=FALSE, warning=FALSE}
+
+selected_factors <- c(
+  "tbp", "tfiia", "tfiib", "tfiif",
+  "taf10", "taf12",
+  "taf4", "taf5",
+  "taf9", "taf13",
+  "taf11", "taf6", "taf8",
+  "taf2", "taf1",
+  "taf7", "taf3",
+  "nc2a", "nc2b", "mot1", "trf2"
+)
+
+tafs <- setdiff(selected_factors, "tbp")
+
+get_taf_tbp_ratio_long <- function(signal_df) {
+
+  df <- signal_df %>%
+    dplyr::filter(factor %in% selected_factors) %>%
+    dplyr::filter(type %in% c("tata", "dpr")) %>%
+    dplyr::select(fb_t_id, factor, treatment, type, signal) %>%
+    dplyr::group_by(fb_t_id, factor, treatment, type) %>%
+    dplyr::summarise(
+      signal = mean(signal, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  wide_df <- df %>%
+    tidyr::pivot_wider(
+      names_from = factor,
+      values_from = signal
+    )
+
+  available_tafs <- intersect(tafs, names(wide_df))
+
+  ratio_long <- wide_df %>%
+    tidyr::pivot_longer(
+      cols = dplyr::all_of(available_tafs),
+      names_to = "factor",
+      values_to = "taf_signal"
+    ) %>%
+    dplyr::mutate(
+      log2_ratio_raw = log2((taf_signal + 1) / (tbp + 1))
+    ) %>%
+    dplyr::filter(is.finite(log2_ratio_raw)) %>%
+
+    dplyr::group_by(factor, treatment) %>%
+    dplyr::mutate(
+      median_all_regions = median(log2_ratio_raw, na.rm = TRUE),
+      log2_ratio_norm = log2_ratio_raw - median_all_regions
+    ) %>%
+    dplyr::ungroup()
+
+  ratio_long
+}
+
+ratio_long <- get_taf_tbp_ratio_long(signal_df_dmso)
+
+factor_order <- ratio_long %>%
+  dplyr::group_by(factor, type) %>%
+  dplyr::summarise(
+    median_norm = median(log2_ratio_norm, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  tidyr::pivot_wider(
+    names_from = type,
+    values_from = median_norm
+  ) %>%
+  dplyr::mutate(
+    dpr_minus_tata = dpr - tata
+  ) %>%
+  dplyr::arrange(dpr_minus_tata) %>%
+  dplyr::pull(factor)
+
+boxplot_df <- ratio_long %>%
+  dplyr::mutate(
+    factor = factor(factor, levels = factor_order),
+    treatment = factor(treatment, levels = "DMSO"),
+    type = factor(type, levels = c("tata", "dpr"))
+  )
+
+
+ggplot(
+  boxplot_df,
+  aes(x = factor, y = log2_ratio_norm, fill = type)
+) +
+  geom_boxplot(
+    width = 0.6,
+    notch = TRUE,
+    alpha = 0.95,
+    color = "black",
+    linewidth = 0.3,
+    fatten = 0.5,
+    outlier.shape = NA,
+    position = position_dodge(width = 0.8)
+  ) +
+  geom_hline(
+    yintercept = 0,
+    linetype = "dashed",
+    color = "black",
+    linewidth = 0.3
+  ) +
+  scale_y_continuous(
+    limits = c(-5, 3),
+    breaks = c(-5, 0, 3),
+    labels = c("-5", "0", "3")
+  ) +
+  scale_fill_manual(
+    values = c("tata" = "#B2182B", "dpr" = "#2166AC"),
+    labels = c("TATA", "DPR")
+  ) +
+  theme_cowplot() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold"),
+    legend.position = "right"
+  ) +
+  labs(
+    title = "TAF occupancy relative to TBP at TATA and DPR promoters",
+    x = NULL,
+    y = "Relative log2(TAF/TBP)",
+    fill = "Promoter type"
+  )
+
+```
+
+## Figure 4D.
+
+```{r, fig 4d1, fig.height=6, fig.width=8}
 
 pic_sig_dmso <- mclapply(names(motif_tss_list), function(x){
   gr <- motif_tss_list[[x]]
@@ -413,38 +584,33 @@ dpe_htmp_dmso <- pheatmap(pic_cor_dmso$dpe_sig, cluster_rows = pic_clust_dmso$dp
 
 ```
 
-```{r, fig 4c2, fig.height=8, fig.width=18}
+```{r, fig 4d2, fig.height=8, fig.width=18}
 lm=rbind(c(1,2))
 combined_heatmap <- grid.arrange(grobs = list(tata_htmp_dmso[[4]],
                           dpe_htmp_dmso[[4]]), layout_matrix = lm)
 ```
 
-## Figure 4D.
+## Figure 4E.
 
-```{r, fig 4d, fig.height=5, fig.width=9}
+```{r, fig 4e, fig.height=5, fig.width=9}
 
-# Define promoter sets
 promoters <- list(
   DPR  = motif_tss_list$dpr,
   TATA = motif_tss_list$tata
 )
 
-# List of PIC factors to extract
 pic_idx <- c("tbp", "taf1", "taf2", "taf3", "taf4", "taf5", "taf6",
              "taf7", "taf8", "taf9", "taf10", "taf11", "taf12", "taf13")
 
-# Helper: Match bigWigs that end with those factor names
 get_pic_bigwigs <- function(bigwig_list, factors) {
   regex <- paste0("_(", paste(factors, collapse = "|"), ")$")
   subset <- bigwig_list[grepl(regex, names(bigwig_list))]
   return(subset)
 }
 
-# Load DMSO and TRIP bigwig subsets
 pic_bigwigs_dmso_raw <- get_pic_bigwigs(bigwig_list_dmso, pic_idx)
 pic_bigwigs_tri_raw  <- get_pic_bigwigs(bigwig_list_tri,  pic_idx)
 
-# Optional cleanup: drop duplicates or unwanted names
 drop_names <- c("tbp", "trf2")
 clean_pic <- function(pic_list) {
   nm_clean <- sub(".*_", "", names(pic_list)) 

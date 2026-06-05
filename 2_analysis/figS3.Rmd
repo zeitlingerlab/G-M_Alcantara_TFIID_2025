@@ -32,7 +32,7 @@ editor_options:
 
 Set working directory and load required libraries and lab functions
 
-```{r, warning=F, message=F, include=FALSE}
+```{r, warning=F, message=F, include=F}
 
 setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
 options(knitr.figure_dir = "figures/figS3/")
@@ -46,146 +46,202 @@ knitr::opts_chunk$set(
 )
 
 # Load libraries
-packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2", "tidyr",
-              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "matrixStats",
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
               "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
-              "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
 lapply(packages, library, character.only = TRUE)
 
+#Lab sources
 source("scripts/granges_common.r")
 source("scripts/metapeak_common.r")
 source("scripts/caching.r")
 source("scripts/knitr_common.r")
 source("scripts/load_bigwig.R")
 source("scripts/one_layer_heatmap.r")
-
-# Load kc167 TSS data
-tss <- get(load("rdata/anno_cage_kc167_no_resize_tss_pLaw_30_0.5tpm.RData"))
-
 ```
 
 # Analysis
 
-## Figure S3A.
+## Loading samples and necessary data sets
 
-```{r fig 3sa, fig.width=6, fig.height=8, warning=F, message=F}
+```{r load info, warning=FALSE, message=FALSE}
 
-cage_bw <- list(pos="merged_bw/kc167_cage_r1_2_normalized_combined_positive.bw",
-                neg="merged_bw/kc167_cage_r1_2_normalized_combined_negative.bw")
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
 
-tss <- tss %>%
-  plyranges::arrange(interquantile_width)
+selected_factors <- c(
+  "tbp",
+  "taf10", "taf12",
+  "taf4", "taf5",
+  "taf9", "taf13",
+  "taf11", "taf6", "taf8",
+  "taf2", "taf1",
+  "taf7", "taf3"
+)
 
-cage_exo_mat <- exo_metapeak_matrix(resize(tss, 1, "center"), cage_bw, 150, 151)
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
 
-matrix_norm_quantile <- function(mat_list, p_low=0.01, p_high=0.99) {
-  norm_one <- function(mat) {
-    lg <- log2(mat + 1)
-    lo <- rowQuantiles(lg, probs=p_low)
-    hi <- rowQuantiles(lg, probs=p_high)
-    lg2 <- sweep(lg,    1, lo, "-")
-    lg2 <- sweep(lg2, 1, hi - lo, "/")
-    lg2[lg2 < 0] <- 0
-    lg2[lg2 > 1] <- 1
-    return(lg2)
-  }
-  
-  list(
-    pos = norm_one(mat_list$pos),
-    neg = norm_one(mat_list$neg)
-  )
-}
-
-matrix_norm_quantile_gamma <- function(mat_list, p_low=0.01, p_high=0.99, gamma=0.5) {
-  tmp <- matrix_norm_quantile(mat_list, p_low, p_high)
-  tmp$pos <- tmp$pos ^ gamma
-  tmp$neg <- tmp$neg ^ gamma
-  tmp
-}
-
-matrix_norm <- matrix_norm_quantile_gamma(cage_exo_mat, 0.01, 0.99, gamma=0.6)
-
-iqw <- tss$interquantile_width
-boundary_idx <- which(iqw > 11)[1]
-n_rows <- nrow(matrix_norm$pos)
-boundary_idx_plot <- n_rows - boundary_idx + 1
-
-pos.colors <- colorRampPalette(c("white", "grey"))(100)
-neg.colors <- paste0(colorRampPalette(c("white", "blue"))(100), "10")
-
-draw_heatmap <- function(matrix, title = "", pos_col = pos.colors, neg_col = neg.colors) {
-  par(mar = c(4, 4, 4, 2), bg = "white")
-
-  n_rows <- nrow(matrix$pos)
-  n_cols <- ncol(matrix$pos)
-
-  pos_mat <- t(matrix$pos[n_rows:1, ])
-  neg_mat <- t(matrix$neg[n_rows:1, ])
-
-  x_axis <- seq(-150, 150, length.out = n_cols)
-  y_axis <- 1:n_rows
-
-  image(x = x_axis,
-        y = y_axis,
-        z = pos_mat,
-        col = pos_col,
-        useRaster = TRUE,
-        axes = FALSE,
-        xlab = "Posición relativa al TSS",
-        ylab = "Genes ordenados",
-        main = title)
-
-    image(x = x_axis,
-        y = y_axis,
-        z = neg_mat,
-        col = neg_col,
-        useRaster = TRUE,
-        add = TRUE)
-
-  axis(1, at = seq(-150, 150, 75), col = "black", col.axis = "black")
-  axis(2, at = seq(1, n_rows, length.out = 5),
-       labels = round(seq(n_rows, 1, length.out = 5)),
-       col = "black", col.axis = "black")
-
-  abline(h = boundary_idx_plot, col = "darkgreen", lty = 2, lwd = 0.5)
-
-  box()
-}
-
-draw_heatmap(matrix_norm, "Heatmap CAGE-Exo Normalizado")
+# Load kc167 TSS data
+tss <- get(load("rdata/cage_tss.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+broad_tss <- tss[tss$interquantile_width > 11,]
 
 ```
 
-## Figure S3B.
+## Figure S3.
 
-```{r fig 3sb, fig.height=7, fig.width=6, warning=F, message=F}
+```{r fig s3, fig.height=10.5, fig.width=7, warning=F, message=F}
 
-r_tss <- tss %>%
-  resize(width = 1, fix = "center") %>%
-  mutate(type = ifelse(interquantile_width <= 11, "narrow", "broad"))
+promoter_sets <- list(
+  narrow = narrow_tss,
+  broad  = broad_tss
+)
 
-exo_df <- split(r_tss, r_tss$type) %>%
-  lapply(function(gr) exo_metapeak(gr, cage_bw, upstream = 101, downstream = 100, sample_name = "", smooth = NA)) %>%
-  bind_rows(.id = "type")
+exo_list <- mclapply(names(bigwig_list_tri), function(x) {
+  bw <- bigwig_list_tri[[x]]
 
-ggplot(exo_df, aes(x = tss_distance, y = reads, fill = strand)) +
-  geom_col(width = 1, alpha = 0.8, position = "identity") + 
-  facet_wrap(~type, scales = "free_y", ncol = 1) +
-  theme_cowplot() +
-  labs(
-    title = "CAGE-Exo metapeaks at Narrow vs. Broad Promoters",
-    x = "Distance from TSS (bp)",
-    y = "Average Reads",
-    fill = "Strand"
-  ) +
-  scale_fill_manual(values = c("+" = "#E12027", "-" = "#1B9E77")) +
-  theme(
-    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
-    axis.text = element_text(size = 10),
-    strip.text = element_text(face = "bold"),
-    panel.grid = element_blank()
+  dplyr::bind_rows(lapply(names(promoter_sets), function(promoter_type) {
+
+    new_df <- exo_metapeak(
+      promoter_sets[[promoter_type]],
+      bw,
+      200,
+      201,
+      x,
+      smooth = 5
+    )
+
+    factor_name <- sub("^[^_]+_", "", x)
+    condition_name <- sub("_.*", "", x)
+
+    dplyr::mutate(
+      new_df,
+      factor = factor_name,
+      condition = condition_name,
+      promoter_type = promoter_type
+    )
+  }))
+}, mc.cores = 20)
+
+exo_df <- bind_rows(exo_list) %>%
+  dplyr::mutate(
+    mod_name = paste0(sample_name, strand),
+    factor = factor(factor, levels = selected_factors),
+    promoter_type = factor(promoter_type, levels = c("narrow", "broad")),
+    strand = factor(strand, levels = c("+", "-"))
   )
 
+local_maxima <- function(x) {
+  y <- diff(c(-Inf, x)) > 0
+  which(diff(c(y, FALSE)) < 0)
+}
+
+top_n_peaks_per_factor_strand <- function(df, n = 5) {
+
+  df %>%
+    dplyr::filter(promoter_type == "narrow") %>%
+    dplyr::group_by(factor, strand) %>%
+    dplyr::group_modify(~ {
+      peak_idx <- local_maxima(abs(.x$reads))
+
+      if (length(peak_idx) == 0) {
+        return(.x[0, , drop = FALSE])
+      }
+
+      peaks <- .x[peak_idx, , drop = FALSE]
+
+      peaks %>%
+        dplyr::slice_max(
+          order_by = abs(reads),
+          n = n,
+          with_ties = FALSE
+        )
+    }) %>%
+    dplyr::ungroup()
+}
+
+peak_df <- top_n_peaks_per_factor_strand(exo_df, n = 5)
+
+peak_df <- peak_df %>%
+  dplyr::group_by(factor) %>%
+  dplyr::mutate(
+    ymax = max(abs(reads), na.rm = TRUE),
+    label_y = ifelse(
+      strand == "+",
+      reads + ymax * 0.06,
+      reads - ymax * 0.06
+    )
+  ) %>%
+  dplyr::ungroup()
+
+colors <- c(
+  "tbp" = "#E12027",
+  "taf1" = "#207AAF",
+  "taf2" = "#3D8F7A",
+  "taf3" = "#9AD1A0",
+  "taf4" = "#7B317A",
+  "taf5" = "#EE962B",
+  "taf6" = "#FED977",
+  "taf7" = "#40B6C4",
+  "taf8" = "#93932C",
+  "taf9" = "#EF833A",
+  "taf10" = "#893348",
+  "taf11" = "#918163",
+  "taf12" = "#AA3F70",
+  "taf13" = "#B65933"
+)
+
+exo_df$factor <- factor(exo_df$factor, levels = names(colors))
+peak_df$factor <- factor(peak_df$factor, levels = names(colors))
+
+combined_exo_plot <- ggplot(exo_df, aes(x = tss_distance, y = reads)) +
+  geom_area(
+    aes(fill = factor, group = strand),
+    position = "identity",
+    show.legend = FALSE
+  ) +
+  scale_fill_manual(values = colors) +
+  geom_vline(
+    xintercept = 0,
+    linetype = "dashed",
+    color = "black"
+  ) +
+  geom_point(
+    data = peak_df,
+    aes(x = tss_distance, y = reads),
+    size = 0.7,
+    color = "black"
+  ) +
+  ggrepel::geom_text_repel(
+    data = peak_df,
+    aes(
+      x = tss_distance,
+      y = label_y,
+      label = tss_distance
+    ),
+    size = 2,
+    segment.size = 0.2,
+    max.overlaps = Inf
+  ) +
+  facet_grid(factor ~ promoter_type, scales = "free_y") +
+  xlab("Distance from TSS (bp)") +
+  ylab("Average signal") +
+  theme_minimal(base_size = 8) +
+  theme(
+    panel.grid = element_blank(),
+    axis.line = element_line(colour = "black", linewidth = 0.4),
+    axis.ticks = element_line(color = "black", linewidth = 0.3),
+    axis.ticks.length = unit(2, "pt"),
+    axis.title = element_text(size = 8),
+    axis.text.x = element_text(size = 8, color = "black"),
+    axis.text.y = element_text(size = 8, color = "black"),
+    strip.text = element_text(size = 8, face = "bold"),
+    legend.position = "none"
+  )
+
+print(combined_exo_plot)
 ```
 
 # Session Info
