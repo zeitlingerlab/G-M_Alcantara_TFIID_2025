@@ -47,7 +47,7 @@ knitr::opts_chunk$set(
 )
 # Load libraries
 packages <- c( "GenomicRanges", "rtracklayer", "magrittr", "Biostrings", "reshape2",
-              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "dplyr", "plyr", "ggh4x",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "dplyr", "plyr", "ggh4x", "tidyr", "readr", "tibble",
 
               "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "future.apply",
               "gridExtra", "ggrepel", "pheatmap", "RColorBrewer", "colorspace", "patchwork")
@@ -83,7 +83,7 @@ motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ## Figure 4B.
 
-```{r, message=FALSE, warning=FALSE}
+```{r figure 4, message=FALSE, warning=FALSE}
 
 signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
 
@@ -109,14 +109,21 @@ signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
       signal <- nexus_regionSums(signal_gr, bw)
 
       df <- data.frame(
-        fb_t_id   = gr$fb_t_id,
-        signal    = signal,
-        cage_levels = gr$score,
-        norm_sig=signal/gr$score,
-        factor    = factor_name,
-        treatment = "dmso",
-        type      = x
-      )
+  fb_t_id = gr$fb_t_id,
+  signal = signal,
+  cage_levels = gr$score,
+  factor = factor_name,
+  treatment = "DMSO",
+  type = x
+) %>%
+  dplyr::mutate(
+    norm_sig = dplyr::if_else(
+      is.finite(cage_levels) &
+        cage_levels > 0,
+      signal / cage_levels,
+      NA_real_
+    )
+  )
     }, mc.cores = 20)
 
     bind_rows(signal_list)
@@ -125,68 +132,457 @@ signal_df_dmso <- mclapply(names(motif_tss_list), function(x){
 
 selected_factors <- c("tbp", "tfiia", "tfiib", "nc2a", "nc2b", "mot1", "trf2", "taf1", "taf7")
 
-melted_df_dmso <- signal_df_dmso %>%
-  reshape2::melt() %>%
-  dplyr::filter(factor %in% selected_factors)
+
 
 motif_levels <- c("tata", "dpr", "tct", "hk")
 
-levels_df_dmso <- melted_df_dmso %>%
-  dplyr::filter(variable == "norm_sig") %>%
+levels_df_dmso <- signal_df_dmso %>%
+  dplyr::filter(
+    factor %in% selected_factors
+  ) %>%
   dplyr::mutate(
-    type = factor(type, levels = motif_levels),
-    factor = factor(factor, levels = selected_factors),
-    value = log2(value + 1))
+    type = factor(
+      type,
+      levels = motif_levels
+    ),
+    factor = factor(
+      factor,
+      levels = selected_factors
+    ),
+    value = log2(norm_sig + 1)
+  ) %>%
+  dplyr::filter(
+    is.finite(value)
+  )
 
 df <- levels_df_dmso %>%
-  dplyr::rename(factor = factor) %>%
   droplevels()
 
 df_clean <- df %>%
-  dplyr::select(factor, type, value) %>%
+  dplyr::select(
+    fb_t_id,
+    factor,
+    type,
+    value
+  ) %>%
   dplyr::mutate(
     fact = as.character(factor),
-    type = as.character(type)
+    type = factor(
+      as.character(type),
+      levels = motif_levels
+    )
   )
-df_clean$type <- factor(df_clean$type, levels = motif_levels)
-dplyr::count(df_clean, factor, type)
 
-get_pval <- function(fact_name) {
-  sub <- df %>%
-    filter(factor == fact_name, type %in% c("tata", "dpr"))
 
-  if (length(unique(sub$type)) < 2) {
-    return(tibble(factor = fact_name, p_value = NA))
-  }
+my_comparisons <- list(c("tata", "dpr"), c("dpr", "hk"), c("tata", "hk"))
 
-  test <- wilcox.test(value ~ type, data = sub)
-  tibble(factor = fact_name, p_value = test$p.value)
-}
 
-pvals <- purrr::map_dfr(unique(df$factor), get_pval) %>%
-  mutate(p_adj = p.adjust(p_value, method = "BH"))
-print(pvals)
+# Source data
+
+output_dir <- "source_data/fig4/fig4b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. FULL PROMOTER-LEVEL SOURCE DATA
+
+figure_4_source_data <- signal_df_dmso %>%
+  dplyr::filter(
+    factor %in% selected_factors
+  ) %>%
+  dplyr::mutate(
+    type = as.character(type),
+    factor = as.character(factor),
+    log2_normalized_signal = log2(norm_sig + 1)
+  ) %>%
+  dplyr::select(
+    fb_t_id,
+    type,
+    factor,
+    treatment,
+    signal,
+    cage_levels,
+    norm_sig,
+    log2_normalized_signal
+  ) %>%
+  dplyr::arrange(
+    factor,
+    type,
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figure_4_source_data,
+  file.path(
+    output_dir,
+    "fig4b_raw_data.tsv"
+  )
+)
+
+# 2. DATA USED DIRECTLY FOR THE BOXPLOTS
+
+figure_4_boxplot_data <- df_clean %>%
+  dplyr::transmute(
+    fb_t_id,
+    factor = as.character(factor),
+    promoter_type = as.character(type),
+    log2_normalized_signal = value
+  ) %>%
+  dplyr::arrange(
+    factor,
+    promoter_type,
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figure_4_boxplot_data,
+  file.path(
+    output_dir,
+    "fig4b_boxplot_normalized_data.tsv"
+  )
+)
+
+# 3. ONE TSV PER FACTOR
+
+figure_4_source_data %>%
+  dplyr::group_split(factor) %>%
+  purrr::walk(function(factor_data) {
+
+    factor_name <- unique(
+      factor_data$factor
+    )
+
+    readr::write_tsv(
+      factor_data,
+      file.path(
+        output_dir,
+        paste0(
+          "fig4b_",
+          factor_name,
+          "_boxplot_normalized_data.tsv"
+        )
+      )
+    )
+  })
+
+```
+
+```{r figure 4b statistics, message=FALSE, warning=FALSE}
 
 summary_df <- df_clean %>%
+  dplyr::filter(is.finite(value)) %>%
   dplyr::group_by(factor, type) %>%
-  dplyr::summarize(
-    min = min(value, na.rm = TRUE),
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    upper_limit = stats::quantile(value, 0.75) + 1.5 * stats::IQR(value),
-    lower_limit = stats::quantile(value, 0.25) - 1.5 * stats::IQR(value),
-    n = sum(!is.na(value)),
+  dplyr::summarise(
+    n = dplyr::n(),
+    min = min(value),
+    q1 = stats::quantile(
+      value,
+      probs = 0.25,
+      names = FALSE
+    ),
+    mean = mean(value),
+    median = median(value),
+    q3 = stats::quantile(
+      value,
+      probs = 0.75,
+      names = FALSE
+    ),
+    max = max(value),
+    sd = stats::sd(value),
+    iqr = stats::IQR(value),
+    lower_limit = q1 - 1.5 * iqr,
+    upper_limit = q3 + 1.5 * iqr,
     .groups = "drop"
   )
 
-my_comparisons <- list(c("tata", "dpr"), c("dpr", "hk"), c("tata", "hk"))
+print(summary_df, n = Inf)
+
+my_comparisons <- list(
+  c("tata", "dpr")
+)
+
+rank_biserial <- function(x, y) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  n1 <- length(x)
+  n2 <- length(y)
+
+  if (n1 == 0 || n2 == 0) {
+    return(NA_real_)
+  }
+
+  combined_ranks <- rank(
+    c(x, y),
+    ties.method = "average"
+  )
+
+  rank_sum_x <- sum(
+    combined_ranks[seq_len(n1)]
+  )
+
+  U <- rank_sum_x -
+    n1 * (n1 + 1) / 2
+
+  r <- 2 * U / (n1 * n2) - 1
+
+  return(r)
+}
+
+bootstrap_rank_biserial_ci <- function(
+    x,
+    y,
+    iterations = 5000
+) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  if (length(x) == 0 || length(y) == 0) {
+    return(c(NA_real_, NA_real_))
+  }
+
+  bootstrap_r <- replicate(
+    iterations,
+    {
+
+      boot_x <- sample(
+        x,
+        size = length(x),
+        replace = TRUE
+      )
+
+      boot_y <- sample(
+        y,
+        size = length(y),
+        replace = TRUE
+      )
+
+      rank_biserial(
+        boot_x,
+        boot_y
+      )
+    }
+  )
+
+  stats::quantile(
+    bootstrap_r,
+    probs = c(0.025, 0.975),
+    na.rm = TRUE,
+    names = FALSE
+  )
+}
+
+format_p <- function(p) {
+
+  vapply(
+    p,
+    function(p_i) {
+
+      if (is.na(p_i)) {
+        return(NA_character_)
+      }
+
+      if (p_i < 0.0001) {
+        return(
+          formatC(
+            p_i,
+            format = "e",
+            digits = 5
+          )
+        )
+      }
+
+      formatted_p <- formatC(
+        p_i,
+        format = "f",
+        digits = 5
+      )
+
+      sub(
+        "^0",
+        "",
+        formatted_p
+      )
+    },
+    character(1)
+  )
+}
+
+set.seed(123)
+
+factors_to_test <- unique(
+  as.character(df$factor)
+)
+
+wilcox_results <- purrr::map_dfr(
+  factors_to_test,
+  function(factor_name) {
+
+    sub_df <- df %>%
+      dplyr::filter(
+        as.character(factor) == factor_name,
+        as.character(type) %in% c("tata", "dpr"),
+        is.finite(value)
+      )
+
+    tata_values <- sub_df$value[
+      as.character(sub_df$type) == "tata"
+    ]
+
+    dpr_values <- sub_df$value[
+      as.character(sub_df$type) == "dpr"
+    ]
+
+    n_tata <- length(tata_values)
+    n_dpr <- length(dpr_values)
+
+    if (n_tata == 0 || n_dpr == 0) {
+
+      return(
+        tibble::tibble(
+          factor = factor_name,
+          comparison = "TATA vs DPR",
+          n_tata = n_tata,
+          n_dpr = n_dpr,
+          median_tata = NA_real_,
+          median_dpr = NA_real_,
+          W = NA_real_,
+          p_value = NA_real_,
+          rank_biserial_r = NA_real_,
+          r_ci_low = NA_real_,
+          r_ci_high = NA_real_
+        )
+      )
+    }
+
+    test <- stats::wilcox.test(
+      x = tata_values,
+      y = dpr_values,
+      paired = FALSE,
+      alternative = "two.sided",
+      exact = FALSE,
+      correct = TRUE
+    )
+
+    r_value <- rank_biserial(
+      x = tata_values,
+      y = dpr_values
+    )
+
+    r_ci <- bootstrap_rank_biserial_ci(
+      x = tata_values,
+      y = dpr_values,
+      iterations = 5000
+    )
+
+    tibble::tibble(
+      factor = factor_name,
+      comparison = "TATA vs DPR",
+      n_tata = n_tata,
+      n_dpr = n_dpr,
+      median_tata = median(tata_values),
+      median_dpr = median(dpr_values),
+      W = unname(test$statistic),
+      p_value = test$p.value,
+      rank_biserial_r = r_value,
+      r_ci_low = r_ci[1],
+      r_ci_high = r_ci[2]
+    )
+  }
+)
+
+wilcox_results <- wilcox_results %>%
+  dplyr::mutate(
+
+    p_BH = stats::p.adjust(
+      p_value,
+      method = "BH"
+    ),
+
+    significance_raw = dplyr::case_when(
+      is.na(p_value)   ~ NA_character_,
+      p_value < 0.0001 ~ "****",
+      p_value < 0.001  ~ "***",
+      p_value < 0.01   ~ "**",
+      p_value < 0.05   ~ "*",
+      TRUE             ~ "ns"
+    ),
+
+    significance_BH = dplyr::case_when(
+      is.na(p_BH)   ~ NA_character_,
+      p_BH < 0.0001 ~ "****",
+      p_BH < 0.001  ~ "***",
+      p_BH < 0.01   ~ "**",
+      p_BH < 0.05   ~ "*",
+      TRUE          ~ "ns"
+    ),
+
+    report_raw = paste0(
+      "W = ",
+      sprintf("%.0f", W),
+      ", p = ",
+      format_p(p_value),
+      ", rank-biserial r = ",
+      sprintf("%.2f", rank_biserial_r),
+      ", 95% percentile bootstrap CI [",
+      sprintf("%.2f", r_ci_low),
+      ", ",
+      sprintf("%.2f", r_ci_high),
+      "]"
+    ),
+
+    report_BH = paste0(
+      "W = ",
+      sprintf("%.0f", W),
+      ", p = ",
+      format_p(p_BH),
+      " (BH-adjusted), rank-biserial r = ",
+      sprintf("%.2f", rank_biserial_r),
+      ", 95% percentile bootstrap CI [",
+      sprintf("%.2f", r_ci_low),
+      ", ",
+      sprintf("%.2f", r_ci_high),
+      "]"
+    )
+  )
+
+wilcox_results %>%
+  dplyr::select(
+    factor,
+    comparison,
+    n_tata,
+    n_dpr,
+    median_tata,
+    median_dpr,
+    W,
+    p_value,
+    p_BH,
+    significance_raw,
+    significance_BH,
+    rank_biserial_r,
+    r_ci_low,
+    r_ci_high
+  ) %>%
+  print(n = Inf)
+
+wilcox_results %>%
+  dplyr::select(
+    factor,
+    report_BH
+  ) %>%
+  print(
+    n = Inf,
+    width = Inf
+  )
 
 ```
 
 ```{r fig 4b, fig.height=5, fig.width=5}
-
 
 ylim_df <- df_clean %>%
   dplyr::group_by(factor, type) %>%
@@ -365,11 +761,11 @@ single_gene_norm_exo_df <- lapply(names(motif_exo_dmso_mat_norm), function(promo
     matrix <- motif_exo_dmso_mat_norm[[promoter_type]][[factor]]
     exo_df <- get_exo_df(matrix, 150, 151, sample_name = paste(factor, "at", promoter_type), smooth = 5)
     exo_df <- exo_df %>%
-      mutate(
-        factor = sub("^[^_]+_", "", factor),
-        condition = sub("_.*", "", factor),
-        motif = promoter_type
-      )
+  mutate(
+    condition = sub("_.*", "", factor),
+    factor = sub("^[^_]+_", "", factor),
+    motif = promoter_type
+  )
     exo_df
   })
 }) %>% bind_rows()
@@ -410,6 +806,189 @@ plot_exo_metapeak <- function(df, name) {
 }
 
 single_gene_norm_exo_metapeak <- plot_exo_metapeak(single_gene_norm_exo_df, "Basal factors at promoter types") %>% print()
+
+# Source data
+
+output_dir <- "source_data/fig4/fig4a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. NORMALIZED DATA USED TO GENERATE THE METAPEAK PLOT
+
+figure_4a_metapeak_data <- single_gene_norm_exo_df %>%
+  dplyr::mutate(
+    factor = as.character(factor),
+    motif = as.character(motif),
+    condition = as.character(condition),
+    strand = as.character(strand),
+    mod_name = as.character(mod_name)
+  ) %>%
+  dplyr::select(
+    factor,
+    motif,
+    condition,
+    strand,
+    tss_distance,
+    reads,
+    sample_name,
+    sample,
+    mod_name
+  ) %>%
+  dplyr::arrange(
+    factor,
+    motif,
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figure_4a_metapeak_data,
+  file.path(
+    output_dir,
+    "fig4a_expression_normalized_metapeaks.tsv"
+  )
+)
+
+# 2. ONE METAPEAK TSV PER FACTOR
+
+figure_4a_metapeak_data %>%
+  dplyr::group_split(factor) %>%
+  purrr::walk(function(factor_data) {
+
+    factor_name <- unique(
+      factor_data$factor
+    )
+
+    readr::write_tsv(
+      factor_data,
+      file.path(
+        output_dir,
+        paste0(
+          "fig4a_",
+          factor_name,
+          "_expression_normalized_metapeaks.tsv"
+        )
+      )
+    )
+  })
+
+# 3. PROMOTER-LEVEL EXPRESSION-NORMALIZED MATRICES
+
+positions <- -150:150
+
+figure_4a_matrix_data <- purrr::imap_dfr(
+  motif_exo_dmso_mat_norm,
+  function(promoter_matrices, promoter_type) {
+
+    purrr::imap_dfr(
+      promoter_matrices,
+      function(mat, sample_name) {
+
+        factor_name <- sub(
+          "^[^_]+_",
+          "",
+          sample_name
+        )
+
+        condition_name <- sub(
+          "_.*",
+          "",
+          sample_name
+        )
+
+        if (!factor_name %in% selected_factors) {
+          return(NULL)
+        }
+
+        pos_df <- as.data.frame(
+          mat$pos,
+          check.names = FALSE
+        ) %>%
+          tibble::rownames_to_column(
+            "fb_t_id"
+          )
+
+        neg_df <- as.data.frame(
+          mat$neg,
+          check.names = FALSE
+        ) %>%
+          tibble::rownames_to_column(
+            "fb_t_id"
+          )
+
+        colnames(pos_df) <- c(
+          "fb_t_id",
+          as.character(positions)
+        )
+
+        colnames(neg_df) <- c(
+          "fb_t_id",
+          as.character(positions)
+        )
+
+        pos_long <- pos_df %>%
+          tidyr::pivot_longer(
+            cols = -fb_t_id,
+            names_to = "position",
+            values_to = "expression_normalized_signal"
+          ) %>%
+          dplyr::mutate(
+            strand = "+"
+          )
+
+        neg_long <- neg_df %>%
+          tidyr::pivot_longer(
+            cols = -fb_t_id,
+            names_to = "position",
+            values_to = "expression_normalized_signal"
+          ) %>%
+          dplyr::mutate(
+            strand = "-"
+          )
+
+        dplyr::bind_rows(
+          pos_long,
+          neg_long
+        ) %>%
+          dplyr::mutate(
+            promoter_type = as.character(promoter_type),
+            factor = factor_name,
+            condition = condition_name,
+            position = as.integer(position),
+            .before = 1
+          ) %>%
+          dplyr::select(
+            promoter_type,
+            factor,
+            condition,
+            fb_t_id,
+            strand,
+            position,
+            expression_normalized_signal
+          )
+      }
+    )
+  }
+) %>%
+  dplyr::arrange(
+    factor,
+    promoter_type,
+    fb_t_id,
+    strand,
+    position
+  )
+
+readr::write_tsv(
+  figure_4a_matrix_data,
+  file.path(
+    output_dir,
+    "fig4a_promoter_level_expression_normalized_matrices.tsv"
+  )
+)
 
 ```
 
@@ -539,6 +1118,44 @@ ggplot(
     fill = "Promoter type"
   )
 
+# Source data
+
+output_dir <- "source_data/fig4/fig4c"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. NORMALIZED DATA USED FOR THE BOXPLOT
+
+figure_4c_boxplot_data <- boxplot_df %>%
+  dplyr::transmute(
+    fb_t_id,
+    factor = as.character(factor),
+    promoter_type = as.character(type),
+    treatment = as.character(treatment),
+    taf_signal,
+    tbp_signal = tbp,
+    log2_ratio_raw,
+    median_all_regions,
+    relative_log2_TAF_TBP = log2_ratio_norm
+  ) %>%
+  dplyr::arrange(
+    factor,
+    promoter_type,
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figure_4c_boxplot_data,
+  file.path(
+    output_dir,
+    "fig4c_relative_taf_tbp_boxplot_data.tsv"
+  )
+)
+
 ```
 
 ## Figure 4D.
@@ -581,6 +1198,156 @@ tata_htmp_dmso <- pheatmap(pic_cor_dmso$tata_sig, cluster_rows = pic_clust_dmso$
 
 dpe_htmp_dmso <- pheatmap(pic_cor_dmso$dpe_sig, cluster_rows = pic_clust_dmso$dpe_sig, cluster_cols = pic_clust_dmso$dpe_sig, 
          cutree_rows = 2, cutree_cols = 2, treeheight_row=100, treeheight_col=100, main="dpe_dmso", breaks = breaksList,  color = colorRampPalette(brewer.pal(n = 7, name = "YlOrRd"))(length(breaksList)))
+
+# Source data
+
+output_dir <- "source_data/fig4/fig4d"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. PROMOTER-LEVEL SIGNALS USED FOR THE CORRELATIONS
+
+purrr::iwalk(
+  motif_sig_list,
+  function(signal_df, promoter_group) {
+
+    promoter_type <- sub(
+      "_sig$",
+      "",
+      promoter_group
+    )
+
+    signal_export <- signal_df %>%
+      dplyr::mutate(
+        promoter_type = promoter_type,
+        .after = fb_t_id
+      ) %>%
+      dplyr::arrange(fb_t_id)
+
+    readr::write_tsv(
+      signal_export,
+      file.path(
+        output_dir,
+        paste0(
+          "fig4d_",
+          promoter_type,
+          "_raw_promoter_signals.tsv"
+        )
+      )
+    )
+  }
+)
+
+# 2. LOG2 SIGNALS USED TO CALCULATE CORRELATIONS
+
+purrr::iwalk(
+  motif_sig_list,
+  function(signal_df, promoter_group) {
+
+    promoter_type <- sub(
+      "_sig$",
+      "",
+      promoter_group
+    )
+
+    log2_signal_df <- signal_df
+
+    log2_signal_df[, 2:22] <- log2(
+      log2_signal_df[, 2:22] + 1
+    )
+
+    log2_signal_df <- log2_signal_df %>%
+      dplyr::mutate(
+        promoter_type = promoter_type,
+        .after = fb_t_id
+      ) %>%
+      dplyr::arrange(fb_t_id)
+
+    readr::write_tsv(
+      log2_signal_df,
+      file.path(
+        output_dir,
+        paste0(
+          "fig4d_",
+          promoter_type,
+          "_log2_promoter_signals.tsv"
+        )
+      )
+    )
+  }
+)
+
+# 3. PEARSON CORRELATION MATRICES
+
+purrr::iwalk(
+  pic_cor_dmso,
+  function(correlation_matrix, promoter_group) {
+
+    promoter_type <- sub(
+      "_sig$",
+      "",
+      promoter_group
+    )
+
+    correlation_wide <- correlation_matrix %>%
+      as.data.frame(
+        check.names = FALSE
+      ) %>%
+      tibble::rownames_to_column(
+        "factor"
+      )
+
+    readr::write_tsv(
+      correlation_wide,
+      file.path(
+        output_dir,
+        paste0(
+          "figure_4d_",
+          promoter_type,
+          "_pearson_correlation_matrix.tsv"
+        )
+      )
+    )
+
+    correlation_long <- correlation_matrix %>%
+      as.data.frame(
+        check.names = FALSE
+      ) %>%
+      tibble::rownames_to_column(
+        "factor_1"
+      ) %>%
+      tidyr::pivot_longer(
+        cols = -factor_1,
+        names_to = "factor_2",
+        values_to = "pearson_correlation"
+      ) %>%
+      dplyr::mutate(
+        promoter_type = promoter_type,
+        treatment = "dmso",
+        .before = 1
+      ) %>%
+      dplyr::arrange(
+        factor_1,
+        factor_2
+      )
+
+    readr::write_tsv(
+      correlation_long,
+      file.path(
+        output_dir,
+        paste0(
+          "fig4d_",
+          promoter_type,
+          "_pearson_correlation_mat.tsv"
+        )
+      )
+    )
+  }
+)
 
 ```
 
@@ -774,6 +1541,111 @@ final_plot <- (
 )
 
 final_plot
+
+
+# Source data
+
+output_dir <- "source_data/fig4/fig4e"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. DATA USED DIRECTLY FOR THE DELTA HEATMAPS
+
+figure_4e_heatmap_data <- heatmap_df_all %>%
+  dplyr::transmute(
+    promoter = as.character(promoter),
+    region = as.character(region),
+    factor = as.character(factor),
+    pearson_correlation_DMSO = DMSO,
+    pearson_correlation_TRI = TRI,
+    delta_DMSO_minus_TRI = delta
+  ) %>%
+  dplyr::arrange(
+    promoter,
+    region,
+    delta_DMSO_minus_TRI
+  )
+
+readr::write_tsv(
+  figure_4e_heatmap_data,
+  file.path(
+    output_dir,
+    "fig4e_delta_tbp_taf_correlations.tsv"
+  )
+)
+
+# 2. ONE TSV PER HEATMAP PANEL
+
+figure_4e_heatmap_data %>%
+  dplyr::group_by(
+    promoter,
+    region
+  ) %>%
+  dplyr::group_split() %>%
+  purrr::walk(function(panel_df) {
+
+    promoter_name <- unique(panel_df$promoter)
+    region_name <- unique(panel_df$region)
+
+    readr::write_tsv(
+      panel_df %>%
+        dplyr::arrange(
+          delta_DMSO_minus_TRI
+        ),
+      file.path(
+        output_dir,
+        paste0(
+          "fig4e_",
+          tolower(promoter_name),
+          "_",
+          tolower(region_name),
+          "_delta_correlations.tsv"
+        )
+      )
+    )
+  })
+
+
+# 3. FULL PEARSON CORRELATION MATRICES
+
+purrr::iwalk(
+  cor_list,
+  function(promoter_correlations, promoter_name) {
+
+    purrr::iwalk(
+      promoter_correlations,
+      function(correlation_matrix, treatment_name) {
+
+        correlation_df <- correlation_matrix %>%
+          as.data.frame(
+            check.names = FALSE
+          ) %>%
+          tibble::rownames_to_column(
+            "factor_1"
+          )
+
+        readr::write_tsv(
+          correlation_df,
+          file.path(
+            output_dir,
+            paste0(
+              "fig4e_",
+              tolower(promoter_name),
+              "_",
+              tolower(treatment_name),
+              "_correlation_matrix.tsv"
+            )
+          )
+        )
+      }
+    )
+  }
+)
+
 
 ```
 

@@ -48,7 +48,7 @@ knitr::opts_chunk$set(
 # Load libraries
 packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
               "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr",
-              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "tidyr", "readr", "cowplot", "tibble",
               "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
 lapply(packages, library, character.only = TRUE)
 
@@ -106,6 +106,17 @@ Trf2_exo_df <- mclapply(names(bigwig_list_tri[c("triptolide_tbp", "triptolide_ta
   
   }, mc.cores = 10) %>%
   dplyr::bind_rows()
+
+# Source data
+
+output_dir <- "source_data/fig1/fig1b"
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+
+readr::write_tsv(
+      Trf2_exo_df,
+      file.path(
+        output_dir,
+        paste0("Trf2_exo_df.tsv")))
 
 Trf2_plot <- ggplot(Trf2_exo_df, aes(tss_distance, reads, fill=strand)) + geom_col() +
   scale_fill_manual(values = c("#4281C3", "#A81F24")) +
@@ -202,6 +213,83 @@ heatmap_list <- mapply(function(fac, label) {
 heatmaps <- do.call(grid.arrange, c(heatmap_list, ncol = 7))
 heatmaps
 
+
+
+# Source data
+output_dir <- "source_data/fig1/fig1c"
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+
+positions <- -500:500
+
+gene_ids <- narrow_tss$fb_t_id
+
+stopifnot(
+  all(
+    vapply(
+      exo_matrix_norm_pergene,
+      function(x) {
+        nrow(x$pos) == length(gene_ids) &&
+          nrow(x$neg) == length(gene_ids) &&
+          ncol(x$pos) == length(positions) &&
+          ncol(x$neg) == length(positions)
+      },
+      logical(1)
+    )
+  )
+)
+
+purrr::iwalk(
+  exo_matrix_norm_pergene,
+  function(mat, factor_name) {
+
+    pos_df <- as.data.frame(mat$pos)
+    neg_df <- as.data.frame(mat$neg)
+
+    colnames(pos_df) <- as.character(positions)
+    colnames(neg_df) <- as.character(positions)
+
+    factor_df <- bind_rows(
+      pos_df %>%
+        mutate(
+          gene = gene_ids,
+          strand = "positive",
+          .before = 1
+        ),
+      neg_df %>%
+        mutate(
+          gene = gene_ids,
+          strand = "negative",
+          .before = 1
+        )
+    ) %>%
+      pivot_longer(
+        cols = all_of(as.character(positions)),
+        names_to = "position",
+        values_to = "normalized_signal"
+      ) %>%
+      mutate(
+        factor = factor_name,
+        position = as.integer(position),
+        .before = 1
+      ) %>%
+      select(
+        factor,
+        gene,
+        position,
+        strand,
+        normalized_signal
+      )
+
+    readr::write_tsv(
+      factor_df,
+      file.path(
+        output_dir,
+        paste0(factor_name, "_normalized_signal.tsv")
+      )
+    )
+  }
+)
+
 ```
 
 ## Figure 1D.
@@ -256,6 +344,62 @@ ggplot(df, aes(Var2, Var1, fill = value)) +
     axis.text.y = element_text(size = 12)
   ) +
   labs(x = "Others", y = "TFIID")
+
+
+# Source data
+
+output_dir <- "source_data/fig1/fig1d"
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. Raw promoter-level signal
+readr::write_tsv(
+  pic_sig_tri,
+  file.path(output_dir, "raw_signal.tsv")
+)
+
+# 2. Log2-transformed promoter-level signal
+readr::write_tsv(
+  tfiid_norm_df_tri,
+  file.path(output_dir, "log2_signal.tsv")
+)
+
+# 3. Full Pearson correlation matrix
+pic_cor_tri_df <- pic_cor_tri %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("factor")
+
+readr::write_tsv(
+  pic_cor_tri_df,
+  file.path(output_dir, "correlation_matrix.tsv")
+)
+
+# 4. Manually ordered Pearson correlation matrix
+pic_cor_tri_ordered_df <- pic_cor_tri_ordered %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("factor")
+
+readr::write_tsv(
+  pic_cor_tri_ordered_df,
+  file.path(output_dir, "correlation_matrix_ordered.tsv")
+)
+
+# 5. Upper-triangle data used directly in the heatmap
+heatmap_tri_df <- df %>%
+  transmute(
+    factor_y = as.character(Var1),
+    factor_x = as.character(Var2),
+    pearson_correlation = value
+  )
+
+readr::write_tsv(
+  heatmap_tri_df,
+  file.path(output_dir, "correlation_matrix_ordered_upper_triangle.tsv")
+)
+
 
 ```
 

@@ -125,6 +125,98 @@ hk_hm <- get_heatmap(motif_tss_list$hk, 101,
 motif_plot <- plot_grid(tata_hm, dpr_hm, tct_hm, hk_hm, ncol=4)
 motif_plot
 
+# Source data
+
+output_dir <- "source_data/figs5/figs5a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+get_sequence_source_data <- function(tss, promoter_type, window = 101) {
+
+  sequences <- Biostrings::getSeq(
+    Dmelanogaster,
+    GenomicRanges::resize(tss, window, "center")
+  )
+
+  sequence_matrix <- as.character(sequences) %>%
+    strsplit(split = "") %>%
+    do.call(rbind, .)
+
+  tss_ids <- if ("fb_t_id" %in% names(S4Vectors::mcols(tss))) {
+    as.character(tss$fb_t_id)
+  } else {
+    as.character(seq_along(tss))
+  }
+
+  as.data.frame(
+    sequence_matrix,
+    stringsAsFactors = FALSE,
+    check.names = FALSE
+  ) %>%
+    dplyr::mutate(
+      promoter_type = promoter_type,
+      gene_row = dplyr::row_number(),
+      fb_t_id = tss_ids
+    ) %>%
+    tidyr::pivot_longer(
+      cols = -c(promoter_type, gene_row, fb_t_id),
+      names_to = "position_index",
+      values_to = "nucleotide"
+    ) %>%
+    dplyr::mutate(
+      position_index = as.integer(
+        sub("^V", "", position_index)
+      ),
+      tss_distance = position_index - ceiling(window / 2)
+    ) %>%
+    dplyr::select(
+      promoter_type,
+      gene_row,
+      fb_t_id,
+      tss_distance,
+      nucleotide
+    )
+}
+
+figs5a_source_data <- dplyr::bind_rows(
+  get_sequence_source_data(
+    motif_tss_list$tata,
+    "TATA"
+  ),
+  get_sequence_source_data(
+    motif_tss_list$dpr,
+    "DPR"
+  ),
+  get_sequence_source_data(
+    motif_tss_list$tct,
+    "TCT"
+  ),
+  get_sequence_source_data(
+    motif_tss_list$hk,
+    "HK"
+  )
+) %>%
+  dplyr::arrange(
+    factor(
+      promoter_type,
+      levels = c("TATA", "DPR", "TCT", "HK")
+    ),
+    gene_row,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs5a_source_data,
+  file.path(
+    output_dir,
+    "figs5a_source_data.tsv"
+  )
+)
+
 ```
 
 ## Figure S5B.
@@ -156,6 +248,225 @@ hk_logo <- get_logo(motif_tss_list$hk)
 
 logo_plot <- plot_grid(tata_logo, dpr_logo, tct_logo, hk_logo, ncol=1)
 logo_plot
+
+
+# Source data
+
+output_dir <- "source_data/figs5/figs5b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+get_logo_source_data <- function(
+  tss,
+  promoter_type,
+  window = 81
+) {
+
+  sequences <- as.character(
+    Biostrings::getSeq(
+      Dmelanogaster,
+      GenomicRanges::resize(
+        tss,
+        window,
+        "center"
+      )
+    )
+  )
+
+  sequence_matrix <- sequences %>%
+    strsplit(split = "") %>%
+    do.call(rbind, .)
+
+  nucleotide_levels <- c(
+    "A",
+    "T",
+    "C",
+    "G"
+  )
+
+  n_sequences <- nrow(
+    sequence_matrix
+  )
+
+  nucleotide_counts <- sapply(
+    seq_len(ncol(sequence_matrix)),
+    function(position) {
+
+      table(
+        factor(
+          sequence_matrix[, position],
+          levels = nucleotide_levels
+        )
+      )
+    }
+  )
+
+  nucleotide_frequencies <-
+    nucleotide_counts / n_sequences
+
+  entropy <- apply(
+    nucleotide_frequencies,
+    2,
+    function(p) {
+
+      p_nonzero <- p[p > 0]
+
+      -sum(
+        p_nonzero *
+          log2(p_nonzero)
+      )
+    }
+  )
+
+  correction <- (
+    length(nucleotide_levels) - 1
+  ) / (
+    2 *
+      log(2) *
+      n_sequences
+  )
+
+  information_content <- log2(
+    length(nucleotide_levels)
+  ) -
+    entropy -
+    correction
+
+  information_content[
+    information_content < 0
+  ] <- 0
+
+  bit_matrix <- sweep(
+    nucleotide_frequencies,
+    2,
+    information_content,
+    `*`
+  )
+
+  positions <- seq_len(
+    ncol(sequence_matrix)
+  )
+
+  counts_long <- expand.grid(
+    nucleotide = nucleotide_levels,
+    position_index = positions,
+    stringsAsFactors = FALSE
+  ) %>%
+    dplyr::mutate(
+      nucleotide_count = as.integer(
+        nucleotide_counts[
+          cbind(
+            match(
+              nucleotide,
+              nucleotide_levels
+            ),
+            position_index
+          )
+        ]
+      ),
+
+      nucleotide_frequency = as.numeric(
+        nucleotide_frequencies[
+          cbind(
+            match(
+              nucleotide,
+              nucleotide_levels
+            ),
+            position_index
+          )
+        ]
+      ),
+
+      total_information_bits =
+        information_content[
+          position_index
+        ],
+
+      bits = as.numeric(
+        bit_matrix[
+          cbind(
+            match(
+              nucleotide,
+              nucleotide_levels
+            ),
+            position_index
+          )
+        ]
+      ),
+
+      promoter_type = promoter_type,
+
+      tss_distance =
+        position_index -
+        ceiling(window / 2),
+
+      n_sequences = n_sequences
+    ) %>%
+    dplyr::select(
+      promoter_type,
+      tss_distance,
+      nucleotide,
+      nucleotide_count,
+      nucleotide_frequency,
+      total_information_bits,
+      bits,
+      n_sequences
+    )
+
+  return(counts_long)
+}
+
+figs5b_source_data <- dplyr::bind_rows(
+  get_logo_source_data(
+    motif_tss_list$tata,
+    "TATA"
+  ),
+  get_logo_source_data(
+    motif_tss_list$dpr,
+    "DPR"
+  ),
+  get_logo_source_data(
+    motif_tss_list$tct,
+    "TCT"
+  ),
+  get_logo_source_data(
+    motif_tss_list$hk,
+    "HK"
+  )
+) %>%
+  dplyr::arrange(
+    factor(
+      promoter_type,
+      levels = c(
+        "TATA",
+        "DPR",
+        "TCT",
+        "HK"
+      )
+    ),
+    tss_distance,
+    factor(
+      nucleotide,
+      levels = c(
+        "A",
+        "T",
+        "C",
+        "G"
+      )
+    )
+  )
+
+readr::write_tsv(
+  figs5b_source_data,
+  file.path(
+    output_dir,
+    "figs5b_source_data.tsv"
+  )
+)
 
 ```
 
@@ -210,6 +521,41 @@ cage_plot <- ggplot(rna_df, aes(type, log2(cage_levels + 1), fill = type)) +
 
 expression_plot <- plot_grid(rna_plot, cage_plot, ncol = 2)
 print(expression_plot)
+
+# Source data
+
+output_dir <- "source_data/figs5/figs5c"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs5c_source_data <- rna_df %>%
+  dplyr::transmute(
+    fb_t_id,
+    promoter_type = as.character(type),
+    RNA = RNA,
+    log2_RNA_plus_1 = log2(RNA + 1),
+    CAGE = cage_levels,
+    log2_CAGE_plus_1 = log2(cage_levels + 1)
+  ) %>%
+  dplyr::arrange(
+    factor(
+      promoter_type,
+      levels = c("tata", "dpr", "tct", "hk")
+    ),
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figs5c_source_data,
+  file.path(
+    output_dir,
+    "figs5c_source_data.tsv"
+  )
+)
 
 ```
 

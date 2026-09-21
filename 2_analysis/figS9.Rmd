@@ -138,6 +138,58 @@ plot_df <- function(df) {
 plot <- plot_df(filtered_df)
 plot
 
+
+# SOURCE DATA
+
+output_dir <- "source_data/figs9/figs9a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs9a_source_data <- filtered_df %>%
+  dplyr::transmute(
+    factor = as.character(factor),
+    condition = toupper(as.character(condition)),
+    half_life_quantile = as.character(quantile),
+    strand = as.character(strand),
+    tss_distance,
+    average_signal = reads
+  ) %>%
+  dplyr::arrange(
+    factor(
+      factor,
+      levels = c(
+        "tfiib",
+        "tbp",
+        "taf4",
+        "taf6",
+        "taf2",
+        "rpb3",
+        "nelf"
+      )
+    ),
+    factor(
+      half_life_quantile,
+      levels = c("q1", "q5")
+    ),
+    factor(
+      strand,
+      levels = c("+", "-")
+    ),
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs9a_source_data,
+  file.path(
+    output_dir,
+    "figs9a_source_data.tsv"
+  )
+)
+
 ```
 
 ## Figure S9B.
@@ -205,7 +257,7 @@ sig_df <- sig_df %>%
 stat.test <- sig_df %>%
   group_by(sample) %>%
   wilcox_test(log_signal ~ quantile, paired = FALSE) %>%
-  adjust_pvalue(method = "holm") %>%
+  adjust_pvalue(method = "BH") %>%
   add_significance("p.adj") %>%
   add_xy_position(x = "sample", group = "quantile", dodge = 0.8)
 
@@ -239,31 +291,430 @@ boxplot <- ggplot(
 
 boxplot
 
+# SOURCE DATA
 
-get_pvalue <- function(df, factor_name) {
-  wilcox.test(
-    df$signal[df$sample == factor_name & df$quantile == "q1"],
-    df$signal[df$sample == factor_name & df$quantile == "q5"],
-    alternative = "two.sided",
-    paired = FALSE
+output_dir <- "source_data/figs9/figs9b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs9b_source_data <- sig_df %>%
+  dplyr::transmute(
+    fb_t_id,
+    factor = as.character(factor),
+    sample = as.character(sample),
+    condition = toupper(as.character(condition)),
+    half_life_quantile = as.character(quantile),
+    raw_signal = signal,
+    expression_normalized_signal = norm_sig,
+    log2_raw_signal_plus_1 = log_signal
+  ) %>%
+  dplyr::arrange(
+    factor(sample, levels = selected_factors),
+    factor(
+      half_life_quantile,
+      levels = c("q1", "q5")
+    ),
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figs9b_source_data,
+  file.path(
+    output_dir,
+    "figs9b_source_data.tsv"
+  )
+)
+
+
+```
+
+
+```{r s9b statistics}
+
+required_columns <- c(
+  "sample",
+  "quantile",
+  "signal",
+  "log_signal"
+)
+
+missing_columns <- setdiff(
+  required_columns,
+  colnames(sig_df)
+)
+
+if (length(missing_columns) > 0) {
+  stop(
+    "sig_df is missing the following columns: ",
+    paste(missing_columns, collapse = ", ")
   )
 }
 
-pvalue_df <- lapply(levels(droplevels(sig_df$sample)), function(x) {
-  
-  pval <- get_pvalue(sig_df, x)$p.value
-  
-  data.frame(
-    sample = x,
-    pvalue = pval
+
+summary_df <- sig_df %>%
+  dplyr::filter(
+    as.character(quantile) %in% c("q1", "q5"),
+    is.finite(log_signal)
+  ) %>%
+  dplyr::group_by(sample, quantile) %>%
+  dplyr::summarise(
+    n = dplyr::n(),
+    min = min(log_signal),
+    q1 = stats::quantile(
+      log_signal,
+      probs = 0.25,
+      names = FALSE
+    ),
+    mean = mean(log_signal),
+    median = median(log_signal),
+    q3 = stats::quantile(
+      log_signal,
+      probs = 0.75,
+      names = FALSE
+    ),
+    max = max(log_signal),
+    sd = stats::sd(log_signal),
+    iqr = stats::IQR(log_signal),
+    lower_limit = q1 - 1.5 * iqr,
+    upper_limit = q3 + 1.5 * iqr,
+    .groups = "drop"
+  ) %>%
+  dplyr::mutate(
+    treatment = "DMSO",
+    .before = 1
   )
-  
-}) %>%
-  bind_rows()
 
-pander(pvalue_df)
 
+print(
+  summary_df,
+  n = Inf,
+  width = Inf
+)
+
+rank_biserial <- function(x, y) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  n1 <- length(x)
+  n2 <- length(y)
+
+  if (n1 == 0 || n2 == 0) {
+    return(NA_real_)
+  }
+
+  combined_ranks <- rank(
+    c(x, y),
+    ties.method = "average"
+  )
+
+  rank_sum_x <- sum(
+    combined_ranks[seq_len(n1)]
+  )
+
+  U <- rank_sum_x - n1 * (n1 + 1) / 2
+  2 * U / (n1 * n2) - 1
+}
+
+bootstrap_rank_biserial_ci <- function(
+    x,
+    y,
+    iterations = 5000
+) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  if (length(x) == 0 || length(y) == 0) {
+    return(c(NA_real_, NA_real_))
+  }
+
+  bootstrap_r <- replicate(
+    iterations,
+    {
+      boot_x <- sample(
+        x,
+        size = length(x),
+        replace = TRUE
+      )
+
+      boot_y <- sample(
+        y,
+        size = length(y),
+        replace = TRUE
+      )
+
+      rank_biserial(
+        x = boot_x,
+        y = boot_y
+      )
+    }
+  )
+
+  stats::quantile(
+    bootstrap_r,
+    probs = c(0.025, 0.975),
+    na.rm = TRUE,
+    names = FALSE
+  )
+}
+
+format_p <- function(p) {
+
+  vapply(
+    p,
+    function(p_i) {
+
+      if (is.na(p_i)) {
+        return(NA_character_)
+      }
+
+      sprintf("%.5E", p_i)
+    },
+    character(1)
+  )
+}
+
+run_q1_q5_wilcoxon <- function(
+    data,
+    bootstrap_iterations = 5000
+) {
+
+  factors_to_test <- levels(
+    droplevels(data$sample)
+  )
+
+  purrr::map_dfr(
+    factors_to_test,
+    function(factor_name) {
+
+      sub_df <- data %>%
+        dplyr::filter(
+          as.character(sample) == factor_name,
+          as.character(quantile) %in% c("q1", "q5"),
+          is.finite(log_signal)
+        )
+
+      q1_values <- sub_df$log_signal[
+        as.character(sub_df$quantile) == "q1"
+      ]
+
+      q5_values <- sub_df$log_signal[
+        as.character(sub_df$quantile) == "q5"
+      ]
+
+      n_q1 <- length(q1_values)
+      n_q5 <- length(q5_values)
+
+      if (n_q1 == 0 || n_q5 == 0) {
+
+        return(
+          tibble::tibble(
+            treatment = "DMSO",
+            factor = factor_name,
+            comparison = "Q1 vs Q5",
+            n_q1 = n_q1,
+            n_q5 = n_q5,
+            median_q1 = NA_real_,
+            median_q5 = NA_real_,
+            W = NA_real_,
+            p_value = NA_real_,
+            rank_biserial_r = NA_real_,
+            r_ci_low = NA_real_,
+            r_ci_high = NA_real_
+          )
+        )
+      }
+
+      test <- stats::wilcox.test(
+        x = q1_values,
+        y = q5_values,
+        paired = FALSE,
+        alternative = "two.sided",
+        exact = FALSE,
+        correct = TRUE
+      )
+
+      r_ci <- bootstrap_rank_biserial_ci(
+        x = q1_values,
+        y = q5_values,
+        iterations = bootstrap_iterations
+      )
+
+      tibble::tibble(
+        treatment = "DMSO",
+        factor = factor_name,
+        comparison = "Q1 vs Q5",
+        n_q1 = n_q1,
+        n_q5 = n_q5,
+        median_q1 = stats::median(q1_values),
+        median_q5 = stats::median(q5_values),
+        W = unname(test$statistic),
+        p_value = test$p.value,
+        rank_biserial_r = rank_biserial(
+          x = q1_values,
+          y = q5_values
+        ),
+        r_ci_low = r_ci[1],
+        r_ci_high = r_ci[2]
+      )
+    }
+  )
+}
+
+set.seed(123)
+
+wilcox_results <- run_q1_q5_wilcoxon(
+  data = sig_df,
+  bootstrap_iterations = 5000
+)
+
+wilcox_results <- wilcox_results %>%
+  dplyr::mutate(
+    p_BH = stats::p.adjust(
+      p_value,
+      method = "BH"
+    ),
+
+    significance_BH = dplyr::case_when(
+      is.na(p_BH) ~ NA_character_,
+      p_BH < 0.0001 ~ "****",
+      p_BH < 0.001 ~ "***",
+      p_BH < 0.01 ~ "**",
+      p_BH < 0.05 ~ "*",
+      TRUE ~ "ns"
+    ),
+
+    report_BH = paste0(
+      "W = ",
+      sprintf("%.0f", W),
+      ", p = ",
+      format_p(p_BH),
+      " (BH-adjusted), rank-biserial r = ",
+      sprintf("%.2f", rank_biserial_r),
+      ", 95% percentile bootstrap CI [",
+      sprintf("%.2f", r_ci_low),
+      ", ",
+      sprintf("%.2f", r_ci_high),
+      "]"
+    )
+  )
+
+
+print(
+  wilcox_results,
+  n = Inf,
+  width = Inf
+)
+
+format_r_ci <- function(r, lower, upper) {
+
+  vapply(
+    seq_along(r),
+    function(i) {
+
+      if (
+        is.na(r[i]) ||
+        is.na(lower[i]) ||
+        is.na(upper[i])
+      ) {
+        return(NA_character_)
+      }
+
+      gsub(
+        "-",
+        "−",
+        sprintf(
+          "%.2f (%.2f, %.2f)",
+          r[i],
+          lower[i],
+          upper[i]
+        ),
+        fixed = TRUE
+      )
+    },
+    character(1)
+  )
+}
+
+
+wilcox_results_compact <- wilcox_results %>%
+  dplyr::transmute(
+    Treatment = treatment,
+    Factor = factor,
+
+    `Q1 median` = sprintf(
+      "%.3f",
+      median_q1
+    ),
+
+    `Q5 median` = sprintf(
+      "%.3f",
+      median_q5
+    ),
+
+    `Rank-biserial r (95% CI)` = format_r_ci(
+      rank_biserial_r,
+      r_ci_low,
+      r_ci_high
+    ),
+
+    `Adj. p` = format_p(p_BH),
+
+    Sig. = significance_BH
+  )
+
+
+print(
+  wilcox_results_compact,
+  n = Inf,
+  width = Inf
+)
+
+stat.test <- wilcox_results %>%
+  dplyr::mutate(
+    group1 = "q1",
+    group2 = "q5",
+    p.adj = p_BH,
+    p.adj.signif = significance_BH
+  ) %>%
+  dplyr::rename(
+    sample = factor,
+    p = p_value
+  ) %>%
+  dplyr::select(
+    sample,
+    group1,
+    group2,
+    n_q1,
+    n_q5,
+    W,
+    p,
+    p.adj,
+    p.adj.signif
+  ) %>%
+  rstatix::add_xy_position(
+    data = sig_df,
+    formula = log_signal ~ quantile,
+    x = "sample",
+    group = "quantile",
+    dodge = 0.8
+  )
+
+writexl::write_xlsx(
+  list(
+    `Compact manuscript table` = wilcox_results_compact,
+    `Full Wilcoxon results` = wilcox_results,
+    `Descriptive statistics` = summary_df
+  ),
+  path = "DMSO_Q1_vs_Q5_statistics.xlsx"
+)
 ```
+
 
 # Session Info
 

@@ -208,6 +208,187 @@ combined_fig <- plot_grid(
 )
 
 print(combined_fig)
+
+
+
+# Source data
+
+output_dir <- "source_data/figS1"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+get_replicate_source_data <- function(
+    replicate_info,
+    base_path,
+    condition,
+    cores = 20
+) {
+
+  promoter_regions <- resize(
+    tss,
+    101,
+    fix = "center"
+  )
+
+  data_list <- mclapply(
+    names(replicate_info),
+    function(protein) {
+
+      tags <- replicate_info[[protein]]
+
+      rep1_bw <- list(
+        pos = paste0(
+          base_path,
+          tags[1],
+          "_positive.bw"
+        ),
+        neg = paste0(
+          base_path,
+          tags[1],
+          "_negative.bw"
+        )
+      )
+
+      rep2_bw <- list(
+        pos = paste0(
+          base_path,
+          tags[2],
+          "_positive.bw"
+        ),
+        neg = paste0(
+          base_path,
+          tags[2],
+          "_negative.bw"
+        )
+      )
+
+      rep1_signal <- nexus_regionSums(
+        promoter_regions,
+        rep1_bw
+      )
+
+      rep2_signal <- nexus_regionSums(
+        promoter_regions,
+        rep2_bw
+      )
+
+      data.frame(
+        condition = condition,
+        protein = protein,
+        replicate_1_name = tags[1],
+        replicate_2_name = tags[2],
+        fb_t_id = tss$fb_t_id,
+        replicate_1_signal = rep1_signal,
+        replicate_2_signal = rep2_signal,
+        replicate_1_log2_signal = log2(rep1_signal + 1),
+        replicate_2_log2_signal = log2(rep2_signal + 1),
+        stringsAsFactors = FALSE
+      )
+    },
+    mc.cores = min(
+      cores,
+      length(replicate_info)
+    )
+  )
+
+  dplyr::bind_rows(data_list)
+}
+
+# 1. PROMOTER-LEVEL DATA USED DIRECTLY IN THE SCATTERPLOTS
+
+figure_s1a_source_data <- dplyr::bind_rows(
+
+  get_replicate_source_data(
+    replicate_info = replicate_info_dmso,
+    base_path = "bigwigs/kc167_dmso_",
+    condition = "DMSO"
+  ),
+
+  get_replicate_source_data(
+    replicate_info = replicate_info_triptolide,
+    base_path = "bigwigs/kc167_triptolide_",
+    condition = "TRIPTOLIDE"
+  )
+
+) %>%
+  dplyr::arrange(
+    condition,
+    protein,
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figure_s1a_source_data,
+  file.path(
+    output_dir,
+    "figs1_replicate_correlation_source_data.tsv"
+  )
+)
+
+# 2. PEARSON CORRELATION COEFFICIENTS
+
+figure_s1a_correlation_summary <- figure_s1a_source_data %>%
+  dplyr::group_by(
+    condition,
+    protein,
+    replicate_1_name,
+    replicate_2_name
+  ) %>%
+  dplyr::summarise(
+    n_promoters = sum(
+      stats::complete.cases(
+        replicate_1_log2_signal,
+        replicate_2_log2_signal
+      )
+    ),
+    pearson_r = stats::cor(
+      replicate_1_log2_signal,
+      replicate_2_log2_signal,
+      method = "pearson",
+      use = "complete.obs"
+    ),
+    .groups = "drop"
+  ) %>%
+  dplyr::arrange(
+    condition,
+    protein
+  )
+
+readr::write_tsv(
+  figure_s1a_correlation_summary,
+  file.path(
+    output_dir,
+    "figs1_pearson_correlation_summary.tsv"
+  )
+)
+
+# 3. ONE TSV PER CONDITION
+
+figure_s1a_source_data %>%
+  dplyr::group_split(condition) %>%
+  purrr::walk(function(condition_df) {
+
+    condition_name <- unique(
+      condition_df$condition
+    )
+
+    readr::write_tsv(
+      condition_df,
+      file.path(
+        output_dir,
+        paste0(
+          "figs1_",
+          tolower(condition_name),
+          "_replicate_source_data.tsv"
+        )
+      )
+    )
+  })
+
 ```
 
 # Session Info

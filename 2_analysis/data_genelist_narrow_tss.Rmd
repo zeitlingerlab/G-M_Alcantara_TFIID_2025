@@ -1,0 +1,2562 @@
+---
+title: "Gene list"
+author: "Sergio (1028-01444-003-001)"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+output:
+  html_document:
+    toc: true
+    number_sections: true
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    theme: sandstone
+    depth: 3
+    code_folding: hide
+    df_print: paged
+  word_document:
+    toc: true
+    number_sections: true
+header-includes:
+  - \usepackage{fancyhdr}
+  - \usepackage{lipsum}
+  - \pagestyle{fancy}
+  - \fancyfoot[CO,CE]{1028-02098-001-001}
+  - \fancyfoot[LE,RO]{\thepage}
+  - \fancypagestyle{plain}{\pagestyle{fancy}}
+editor_options:
+  chunk_output_type: console
+---
+
+**Author:** [Sergio Garcia-Moreno](mailto:sga@stowers.org)
+
+# Environment Setup
+
+Set working directory and load required libraries and lab functions
+
+```{r, warning=F, message=F, include=F}
+
+setwd("/l/Zeitlinger/ZeitlingerLab/Manuscripts/TFIID/analysis/2_analysis/")
+
+options(knitr.figure_dir = "figures/gene_list/")
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  dpi        = 600,
+  fig.align = "center",
+  out.width = "90%"
+)
+
+# Load libraries
+packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2", "tidyr",
+              "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot", "plyranges", "readr", "tibble",
+              "gridExtra", "ggrepel", "RColorBrewer", "colorspace", "matrixStats", "zoo")
+lapply(packages, library, character.only = TRUE)
+
+#Lab sources
+source("scripts/granges_common.r")
+source("scripts/metapeak_common.r")
+source("scripts/caching.r")
+source("scripts/knitr_common.r")
+source("scripts/load_bigwig.R")
+source("scripts/one_layer_heatmap.r")
+
+```
+
+# Analysis
+
+## Loading samples and necessary data sets
+
+```{r load info, message=FALSE, warning=FALSE}
+
+## Load TFIID bigwig files
+bw_df <- read.csv("rdata/bigwig_file_paths.csv")
+## Load all factors needed throughout the Rmd
+selected_factors <- c(
+  "tbp",
+  "tfiia",
+  "tfiib",
+  "tfiif",
+  "rpb3",
+  "nc2a",
+  "nc2b",
+  "mot1",
+  "trf2",
+  "taf1",
+  "taf2",
+  "taf3",
+  "taf4",
+  "taf5",
+  "taf6",
+  "taf7",
+  "taf8",
+  "taf9",
+  "taf10",
+  "taf11",
+  "taf12",
+  "taf13"
+)
+
+bigwig_list_dmso <- load_bigwig_list(
+  bw_df,
+  "dmso",
+  selected_factors
+)
+
+bigwig_list_tri <- load_bigwig_list(
+  bw_df,
+  "triptolide",
+  selected_factors
+)
+bigwig_list_dmso <- load_bigwig_list(bw_df, "dmso", selected_factors)
+bigwig_list_tri <- load_bigwig_list(bw_df, "triptolide", selected_factors)
+
+# Load kc167 TSS data
+tss <- get(load("rdata/cage_tss.RData"))
+narrow_tss <- tss[tss$interquantile_width <= 11,]
+motif_tss_list <- get(load("rdata/motif_list.RData"))
+
+```
+
+
+## Generate required data
+
+```{r fig 3c, fig.height=2, fig.width=10, warning=F, message=F}
+
+tbp_bw <- list(pos = "merged_bw/kc167_nt_tbp_r1_2_normalized_combined_positive.bw",
+               neg = "merged_bw/kc167_nt_tbp_r1_2_normalized_combined_negative.bw")
+
+narrow_tss$tbp_nt <- nexus_regionSums(resize(narrow_tss, 81, "center"), tbp_bw)
+narrow_tss <- narrow_tss[order(narrow_tss$tbp_nt, decreasing = T)]
+threshold <- quantile(narrow_tss$tbp_nt, probs = 0.1)
+high_tss <- narrow_tss[narrow_tss$tbp_nt > threshold]
+
+signal_matrix <- exo_metapeak_matrix(high_tss, tbp_bw, 40, 41)
+
+combined_matrix <- cbind(signal_matrix$pos, signal_matrix$neg)
+rownames(combined_matrix) <- (high_tss$fb_t_id)
+
+norm_matrix <- t(apply(combined_matrix, 1, function(v) {
+  rank(v) / length(v)
+}))
+
+set.seed(123)
+
+clustered <- kmeans(norm_matrix, centers = 4, nstart = 100, iter.max = 60)
+clusters <- as.character(1:4)
+  
+cluster_df <- lapply(clusters,  function(x){
+  df <- data.frame(fb_t_id = names(which(clustered$cluster == x)))
+  df$type = x
+  return(df)
+}) %>% bind_rows()
+
+
+
+```
+
+```{r fig S8c, fig.height=4, fig.width=2, warning=F, message=F}
+
+set.seed(123)
+
+selected_dmso <- bigwig_list_dmso[c(
+  "dmso_nc2a",
+  "dmso_nc2b",
+  "dmso_tfiia",
+  "dmso_tfiib",
+  "dmso_tfiif",
+  "dmso_tbp",
+  "dmso_taf1",
+  "dmso_taf2"
+)]
+
+gr_downstream <- resize(narrow_tss, 51, fix = "start")
+gr_upstream   <- resize(narrow_tss, 51, fix = "end")
+gr_center     <- resize(narrow_tss, 101, fix = "center")
+
+signal_list <- mclapply(names(selected_dmso), function(y) {
+  
+  bw <- selected_dmso[[y]]
+  
+  factor_name    <- sub("^[^_]+_", "", y)
+  condition_name <- sub("_.*", "", y)
+  
+  signal_gr <- if (factor_name %in% c(
+    "tbp", "tfiia", "tfiib", "tfiif", "nc2a", "nc2b"
+  )) {
+    gr_upstream
+  } else {
+    gr_downstream
+  }
+  
+  signal <- nexus_regionSums(signal_gr, bw)
+  
+  data.frame(
+    fb_t_id   = narrow_tss$fb_t_id,
+    signal    = signal,
+    norm_sig  = signal / narrow_tss$score,
+    factor    = factor_name,
+    condition = condition_name
+  )
+  
+}, mc.cores = 20)
+
+signal_df_dmso <- dplyr::bind_rows(signal_list)
+
+
+signal_wide <- signal_df_dmso %>%
+  dplyr::select(fb_t_id, factor, signal) %>%
+  tidyr::pivot_wider(
+    names_from = factor,
+    values_from = signal
+  )
+
+signal_wide <- signal_wide[
+  match(narrow_tss$fb_t_id, signal_wide$fb_t_id),
+]
+
+stopifnot(all(signal_wide$fb_t_id == narrow_tss$fb_t_id))
+
+narrow_tss$nc2a  <- signal_wide$nc2a
+narrow_tss$nc2b  <- signal_wide$nc2b
+narrow_tss$tfiia <- signal_wide$tfiia
+narrow_tss$tfiib <- signal_wide$tfiib
+narrow_tss$tfiif <- signal_wide$tfiif
+narrow_tss$tbp   <- signal_wide$tbp
+narrow_tss$taf1  <- signal_wide$taf1
+narrow_tss$taf2  <- signal_wide$taf2
+
+narrow_tss$nc2 <- (narrow_tss$nc2a + narrow_tss$nc2b) / 2
+
+narrow_tss$log_nc2  <- log2(narrow_tss$nc2 + 1)
+narrow_tss$log_nc2a <- log2(narrow_tss$nc2a + 1)
+narrow_tss$log_nc2b <- log2(narrow_tss$nc2b + 1)
+narrow_tss$log_tbp  <- log2(narrow_tss$tbp + 1)
+narrow_tss$log_taf1 <- log2(narrow_tss$taf1 + 1)
+
+narrow_tss$log_cage_score <- log2(narrow_tss$score + 1)
+
+narrow_tss$log_tfiia <- log2(narrow_tss$tfiia + 1)
+narrow_tss$log_tfiib <- log2(narrow_tss$tfiib + 1)
+narrow_tss$log_tfiif <- log2(narrow_tss$tfiif + 1)
+
+match_covars <- c(
+  "log_tfiia",
+  "log_tfiib",
+  "log_tfiif"
+)
+
+n_high <- 250
+
+ord <- order(narrow_tss$nc2, decreasing = TRUE, na.last = NA)
+nc2_high <- narrow_tss[ord[1:n_high]]
+
+cat("Initial High Nc2 promoters:", length(nc2_high), "\n")
+
+low_nc2_quantile <- 0.95
+
+low_nc2_cut <- quantile(
+  narrow_tss$nc2,
+  low_nc2_quantile,
+  na.rm = TRUE
+)
+
+low_candidates <- narrow_tss[
+  narrow_tss$nc2 <= low_nc2_cut &
+    !(narrow_tss$fb_t_id %in% nc2_high$fb_t_id)
+]
+
+cat("Initial low-Nc2 candidate pool:", length(low_candidates), "\n")
+
+
+complete_high <- stats::complete.cases(
+  as.data.frame(mcols(nc2_high))[, match_covars]
+)
+
+complete_low <- stats::complete.cases(
+  as.data.frame(mcols(low_candidates))[, match_covars]
+)
+
+nc2_high <- nc2_high[complete_high]
+low_candidates <- low_candidates[complete_low]
+
+cat("High Nc2 after complete-case filtering:", length(nc2_high), "\n")
+cat("Low candidates after complete-case filtering:", length(low_candidates), "\n")
+
+
+caliper_lower_q <- 0.00
+caliper_upper_q <- 1.00
+
+caliper_df <- as.data.frame(mcols(nc2_high)) %>%
+  dplyr::select(dplyr::all_of(match_covars)) %>%
+  tidyr::pivot_longer(
+    cols = dplyr::everything(),
+    names_to = "variable",
+    values_to = "value"
+  ) %>%
+  dplyr::group_by(variable) %>%
+  dplyr::summarize(
+    lower = quantile(value, caliper_lower_q, na.rm = TRUE),
+    upper = quantile(value, caliper_upper_q, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+print(caliper_df)
+
+for (v in match_covars) {
+  
+  lower_v <- caliper_df$lower[caliper_df$variable == v]
+  upper_v <- caliper_df$upper[caliper_df$variable == v]
+  
+  low_candidates <- low_candidates[
+    mcols(low_candidates)[[v]] >= lower_v &
+      mcols(low_candidates)[[v]] <= upper_v
+  ]
+}
+
+cat("Low candidates after broad caliper filtering:", length(low_candidates), "\n")
+
+if (length(low_candidates) == 0) {
+  stop("No low-Nc2 candidates remain after caliper filtering.")
+}
+
+high_df <- as.data.frame(mcols(nc2_high)) %>%
+  dplyr::select(
+    fb_t_id,
+    nc2,
+    log_nc2,
+    dplyr::all_of(match_covars)
+  ) %>%
+  dplyr::mutate(group = "high_nc2")
+
+low_df <- as.data.frame(mcols(low_candidates)) %>%
+  dplyr::select(
+    fb_t_id,
+    nc2,
+    log_nc2,
+    dplyr::all_of(match_covars)
+  ) %>%
+  dplyr::mutate(group = "low_candidate")
+
+match_df_all <- dplyr::bind_rows(high_df, low_df)
+
+scaled_covars <- scale(match_df_all[, match_covars])
+
+scaled_df <- data.frame(
+  fb_t_id = match_df_all$fb_t_id,
+  group   = match_df_all$group,
+  scaled_covars
+)
+
+high_scaled <- scaled_df %>%
+  dplyr::filter(group == "high_nc2") %>%
+  dplyr::select(fb_t_id, dplyr::all_of(match_covars))
+
+low_scaled <- scaled_df %>%
+  dplyr::filter(group == "low_candidate") %>%
+  dplyr::select(fb_t_id, dplyr::all_of(match_covars))
+
+high_mat <- as.matrix(high_scaled[, match_covars])
+low_mat  <- as.matrix(low_scaled[, match_covars])
+
+rownames(high_mat) <- high_scaled$fb_t_id
+rownames(low_mat)  <- low_scaled$fb_t_id
+
+var_weights <- c(
+  log_tfiia = 8,
+  log_tfiib = 8,
+  log_tfiif = 8
+)
+
+caliper_tfii_strict  <- 0.45
+caliper_tfii_relaxed <- 0.70
+
+get_weighted_dist <- function(x, mat, weights) {
+  sqrt(rowSums((t(t(mat) - x)^2) * rep(weights, each = nrow(mat))))
+}
+
+match_list <- vector("list", nrow(high_mat))
+
+available_low_mat <- low_mat
+
+for (i in seq_len(nrow(high_mat))) {
+  
+  h_id <- rownames(high_mat)[i]
+  h_x  <- high_mat[h_id, , drop = FALSE]
+  
+  if (nrow(available_low_mat) == 0) {
+    match_list[[i]] <- data.frame(
+      high_fb_t_id = h_id,
+      low_fb_t_id  = NA_character_,
+      match_dist   = NA_real_,
+      n_candidates = 0,
+      caliper_used = "none"
+    )
+    next
+  }
+  
+  keep <- 
+    abs(available_low_mat[, "log_tfiia"] - h_x[1, "log_tfiia"]) <= caliper_tfii_strict &
+    abs(available_low_mat[, "log_tfiib"] - h_x[1, "log_tfiib"]) <= caliper_tfii_strict &
+    abs(available_low_mat[, "log_tfiif"] - h_x[1, "log_tfiif"]) <= caliper_tfii_strict
+  
+  caliper_used <- "strict"
+  
+  if (sum(keep) == 0) {
+    keep <- 
+      abs(available_low_mat[, "log_tfiia"] - h_x[1, "log_tfiia"]) <= caliper_tfii_relaxed &
+      abs(available_low_mat[, "log_tfiib"] - h_x[1, "log_tfiib"]) <= caliper_tfii_relaxed &
+      abs(available_low_mat[, "log_tfiif"] - h_x[1, "log_tfiif"]) <= caliper_tfii_relaxed
+    
+    caliper_used <- "relaxed"
+  }
+  
+  if (sum(keep) == 0) {
+    match_list[[i]] <- data.frame(
+      high_fb_t_id = h_id,
+      low_fb_t_id  = NA_character_,
+      match_dist   = NA_real_,
+      n_candidates = 0,
+      caliper_used = "none"
+    )
+    next
+  }
+  
+  candidate_mat <- available_low_mat[keep, , drop = FALSE]
+  
+  d <- get_weighted_dist(
+    x = as.numeric(h_x),
+    mat = candidate_mat,
+    weights = var_weights
+  )
+  
+  best_low <- rownames(candidate_mat)[which.min(d)]
+  
+  match_list[[i]] <- data.frame(
+    high_fb_t_id = h_id,
+    low_fb_t_id  = best_low,
+    match_dist   = min(d, na.rm = TRUE),
+    n_candidates = nrow(candidate_mat),
+    caliper_used = caliper_used
+  )
+  
+  available_low_mat <- available_low_mat[
+    rownames(available_low_mat) != best_low,
+    ,
+    drop = FALSE
+  ]
+}
+
+matched_pairs <- dplyr::bind_rows(match_list) %>%
+  dplyr::filter(!is.na(low_fb_t_id))
+
+cat("Matched high-Nc2 promoters:", nrow(matched_pairs), "\n")
+cat("Unique low-Nc2 controls:", length(unique(matched_pairs$low_fb_t_id)), "\n")
+
+cat("Matching distance summary:\n")
+print(summary(matched_pairs$match_dist))
+
+cat("Number of candidates per high-Nc2 promoter:\n")
+print(summary(matched_pairs$n_candidates))
+
+cat("Caliper usage:\n")
+print(table(matched_pairs$caliper_used))
+
+nc2_high_all <- nc2_high
+
+nc2_high_matched <- nc2_high_all[
+  match(matched_pairs$high_fb_t_id, nc2_high_all$fb_t_id)
+]
+
+matched_low_nc2_strict <- low_candidates[
+  match(matched_pairs$low_fb_t_id, low_candidates$fb_t_id)
+]
+
+cat("Final High Nc2 promoters fixed set:", length(nc2_high_all), "\n")
+cat("Matched High Nc2 promoters:", length(nc2_high_matched), "\n")
+cat("Final matched Low Nc2 promoters:", length(matched_low_nc2_strict), "\n")
+cat("Unique matched Low Nc2 promoters:", length(unique(matched_low_nc2_strict$fb_t_id)), "\n")
+
+stopifnot(length(nc2_high_matched) == length(matched_low_nc2_strict))
+stopifnot(!any(is.na(nc2_high_matched$fb_t_id)))
+stopifnot(!any(is.na(matched_low_nc2_strict$fb_t_id)))
+
+stopifnot(!anyDuplicated(nc2_high_matched$fb_t_id))
+stopifnot(!anyDuplicated(matched_low_nc2_strict$fb_t_id))
+stopifnot(length(intersect(
+  nc2_high_matched$fb_t_id,
+  matched_low_nc2_strict$fb_t_id
+)) == 0)
+
+plot_df <- rbind(
+  data.frame(
+    group           = "High Nc2",
+    log_cage_score = nc2_high_matched$log_cage_score,
+    log_tfiia      = nc2_high_matched$log_tfiia,
+    log_tfiib      = nc2_high_matched$log_tfiib,
+    log_tfiif      = nc2_high_matched$log_tfiif,
+    log_nc2a       = nc2_high_matched$log_nc2a,
+    log_nc2b       = nc2_high_matched$log_nc2b,
+    log_tbp        = nc2_high_matched$log_tbp,
+    log_taf1       = nc2_high_matched$log_taf1
+  ),
+  data.frame(
+    group           = "Low Nc2 matched",
+    log_cage_score = matched_low_nc2_strict$log_cage_score,
+    log_tfiia      = matched_low_nc2_strict$log_tfiia,
+    log_tfiib      = matched_low_nc2_strict$log_tfiib,
+    log_tfiif      = matched_low_nc2_strict$log_tfiif,
+    log_nc2a       = matched_low_nc2_strict$log_nc2a,
+    log_nc2b       = matched_low_nc2_strict$log_nc2b,
+    log_tbp        = matched_low_nc2_strict$log_tbp,
+    log_taf1       = matched_low_nc2_strict$log_taf1
+  )
+)
+
+plot_df$group <- factor(
+  plot_df$group,
+  levels = c("High Nc2", "Low Nc2 matched")
+)
+
+plot_long <- plot_df %>%
+  tidyr::pivot_longer(
+    cols = -group,
+    names_to = "variable",
+    values_to = "value"
+  ) %>%
+  dplyr::mutate(
+    variable = dplyr::recode(
+      variable,
+      log_nc2a       = "NC2A",
+      log_nc2b       = "NC2B",
+      log_cage_score = "CAGE",
+      log_tfiia      = "TFIIA",
+      log_tfiib      = "TFIIB",
+      log_tfiif      = "TFIIF",
+      log_tbp        = "TBP",
+      log_taf1       = "TAF1"
+    ),
+    variable = factor(
+      variable,
+      levels = c("NC2A", "NC2B", "CAGE", "TFIIA", "TFIIB", "TFIIF", "TBP", "TAF1")
+    )
+  )
+
+ggplot(plot_long, aes(x = group, y = value, fill = group)) +
+  geom_boxplot(
+    width = 0.55,
+    notch = TRUE,
+    outlier.size = 0.3,
+    linewidth = 0.25,
+    show.legend = FALSE
+  ) +
+  facet_wrap(
+    ~ variable,
+    ncol = 2,
+    scales = "free_y"
+  ) +
+  labs(
+    x = NULL,
+    y = expression(log[2](signal + 1))
+  ) +
+  scale_y_continuous(
+    limits = c(0, NA),
+    breaks = function(x) c(0, max(x, na.rm = TRUE)),
+    labels = function(x) round(x, 0),
+    expand = expansion(mult = c(0, 0.05))
+  ) +
+  scale_fill_manual(values = c(
+    "High Nc2"         = "#D55E00",
+    "Low Nc2 matched" = "#0072B2"
+  )) +
+  theme_cowplot(font_size = 8) +
+  theme(
+    strip.background = element_rect(fill = "grey95", colour = NA),
+    strip.text = element_text(face = "bold"),
+    axis.text.x = element_text(angle = 30, hjust = 1),
+    panel.spacing = unit(0.6, "lines")
+  )
+
+
+# Source data
+
+output_dir <- "source_data/figs8/figs8c"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+high_df <- data.frame(
+  fb_t_id = nc2_high_matched$fb_t_id,
+  group = "High Nc2",
+  log_cage_score = nc2_high_matched$log_cage_score,
+  log_tfiia = nc2_high_matched$log_tfiia,
+  log_tfiib = nc2_high_matched$log_tfiib,
+  log_tfiif = nc2_high_matched$log_tfiif,
+  log_nc2a = nc2_high_matched$log_nc2a,
+  log_nc2b = nc2_high_matched$log_nc2b,
+  log_tbp = nc2_high_matched$log_tbp,
+  log_taf1 = nc2_high_matched$log_taf1
+)
+
+low_df <- data.frame(
+  fb_t_id = matched_low_nc2_strict$fb_t_id,
+  group = "Low Nc2 matched",
+  log_cage_score = matched_low_nc2_strict$log_cage_score,
+  log_tfiia = matched_low_nc2_strict$log_tfiia,
+  log_tfiib = matched_low_nc2_strict$log_tfiib,
+  log_tfiif = matched_low_nc2_strict$log_tfiif,
+  log_nc2a = matched_low_nc2_strict$log_nc2a,
+  log_nc2b = matched_low_nc2_strict$log_nc2b,
+  log_tbp = matched_low_nc2_strict$log_tbp,
+  log_taf1 = matched_low_nc2_strict$log_taf1
+)
+
+figs8c_source_data <- dplyr::bind_rows(
+  high_df,
+  low_df
+) %>%
+  tidyr::pivot_longer(
+    cols = -c(fb_t_id, group),
+    names_to = "variable",
+    values_to = "log2_signal_plus_1"
+  ) %>%
+  dplyr::mutate(
+    variable = dplyr::recode(
+      variable,
+      log_nc2a = "NC2A",
+      log_nc2b = "NC2B",
+      log_cage_score = "CAGE",
+      log_tfiia = "TFIIA",
+      log_tfiib = "TFIIB",
+      log_tfiif = "TFIIF",
+      log_tbp = "TBP",
+      log_taf1 = "TAF1"
+    )
+  ) %>%
+  dplyr::arrange(
+    factor(group, levels = c("High Nc2", "Low Nc2 matched")),
+    factor(variable,
+           levels = c("NC2A", "NC2B", "CAGE", "TFIIA", "TFIIB", "TFIIF", "TBP", "TAF1")),
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figs8c_source_data,
+  file.path(
+    output_dir,
+    "figs8c_source_data.tsv"
+  )
+)
+
+
+```
+
+## Generate gene list.
+
+
+```{r generate gene list}
+
+library(GenomicRanges)
+library(dplyr)
+library(tidyr)
+library(tibble)
+library(parallel)
+library(openxlsx)
+
+
+n_tss_expected <- length(narrow_tss)
+
+cat(
+  "Starting number of narrow TSSs:",
+  n_tss_expected,
+  "\n"
+)
+
+
+narrow_tss$cluster <- cluster_df$type[
+  match(
+    narrow_tss$fb_t_id,
+    cluster_df$fb_t_id
+  )
+]
+
+narrow_tss$cluster <- dplyr::case_when(
+  as.character(narrow_tss$cluster) == "2" ~ "3",
+  as.character(narrow_tss$cluster) == "3" ~ "2",
+  TRUE ~ as.character(narrow_tss$cluster)
+)
+
+
+promoter_types <- c(
+  tata = "TATA",
+  dpr  = "DPR",
+  tct  = "TCT",
+  hk   = "HK"
+)
+
+
+missing_motif_sets <- setdiff(
+  names(promoter_types),
+  names(motif_tss_list)
+)
+
+if (length(missing_motif_sets) > 0) {
+  stop(
+    "Missing motif sets in motif_tss_list: ",
+    paste(missing_motif_sets, collapse = ", ")
+  )
+}
+
+
+if ("promoter_type" %in% colnames(mcols(narrow_tss))) {
+  mcols(narrow_tss)$promoter_type <- NULL
+}
+
+
+for (motif in names(promoter_types)) {
+
+  label <- promoter_types[[motif]]
+
+  col_name <- paste0(
+    "has_",
+    label
+  )
+
+  mcols(narrow_tss)[[col_name]] <-
+    narrow_tss$fb_t_id %in%
+    motif_tss_list[[motif]]$fb_t_id
+}
+
+
+promoter_flag_cols <- paste0(
+  "has_",
+  unname(promoter_types)
+)
+
+promoter_flag_matrix <- as.data.frame(
+  mcols(narrow_tss)[
+    ,
+    promoter_flag_cols,
+    drop = FALSE
+  ]
+)
+
+narrow_tss$n_promoter_elements <- rowSums(
+  promoter_flag_matrix
+)
+
+
+narrow_tss$promoter_elements <- vapply(
+  seq_along(narrow_tss),
+
+  function(i) {
+
+    present <- unname(promoter_types)[
+      as.logical(
+        promoter_flag_matrix[i, ]
+      )
+    ]
+
+    if (length(present) == 0) {
+
+      NA_character_
+
+    } else {
+
+      paste(
+        present,
+        collapse = ";"
+      )
+    }
+  },
+
+  character(1)
+)
+
+
+promoter_counts <- c(
+  TATA = sum(narrow_tss$has_TATA, na.rm = TRUE),
+  DPR  = sum(narrow_tss$has_DPR,  na.rm = TRUE),
+  TCT  = sum(narrow_tss$has_TCT,  na.rm = TRUE),
+  HK   = sum(narrow_tss$has_HK,   na.rm = TRUE)
+)
+
+cat("\nPromoter membership counts:\n")
+print(promoter_counts)
+
+
+half_life_df <- get(
+  load(
+    "rdata/kc167_paused_polii_half_life_dm6_with_quantile.RData"
+  )
+)
+
+half_life_idx <- match(
+  narrow_tss$fb_t_id,
+  half_life_df$fb_t_id
+)
+
+narrow_tss$half_life <-
+  half_life_df$half_life[
+    half_life_idx
+  ]
+
+narrow_tss$quantile <-
+  half_life_df$quantile[
+    half_life_idx
+  ]
+
+
+high_nc2_ids <- unique(
+  as.character(
+    nc2_high_matched$fb_t_id
+  )
+)
+
+low_nc2_ids <- unique(
+  as.character(
+    matched_low_nc2_strict$fb_t_id
+  )
+)
+
+
+stopifnot(
+  length(
+    intersect(
+      high_nc2_ids,
+      low_nc2_ids
+    )
+  ) == 0
+)
+
+
+narrow_tss$nc2_group <- dplyr::case_when(
+
+  narrow_tss$fb_t_id %in% high_nc2_ids ~
+    "High Nc2",
+
+  narrow_tss$fb_t_id %in% low_nc2_ids ~
+    "Low Nc2",
+
+  TRUE ~ NA_character_
+)
+
+
+cat("\nNc2 groups:\n")
+
+print(
+  table(
+    narrow_tss$nc2_group,
+    useNA = "ifany"
+  )
+)
+
+
+bw_df <- read.csv(
+  "rdata/bigwig_file_paths.csv"
+)
+
+
+selected_factors <- c(
+
+  "tbp",
+  "tfiia",
+  "tfiib",
+  "tfiif",
+  "rpb3",
+
+  "taf1",
+  "taf2",
+  "taf3",
+  "taf4",
+  "taf5",
+  "taf6",
+  "taf7",
+  "taf8",
+  "taf9",
+  "taf10",
+  "taf11",
+  "taf12",
+  "taf13",
+
+  "nc2a",
+  "nc2b",
+  "mot1",
+  "trf2"
+)
+
+
+bigwig_list_dmso <- load_bigwig_list(
+  bw_df,
+  "dmso",
+  selected_factors
+)
+
+bigwig_list_tri <- load_bigwig_list(
+  bw_df,
+  "triptolide",
+  selected_factors
+)
+
+
+tss_101 <- resize(
+  narrow_tss,
+  101,
+  fix = "center"
+)
+
+
+get_pic_signal <- function(
+    bigwig_list,
+    condition_prefix
+) {
+
+  result <- parallel::mclapply(
+
+    names(bigwig_list),
+
+    function(x) {
+
+      factor_name <- sub(
+        paste0(
+          "^",
+          condition_prefix,
+          "_"
+        ),
+        "",
+        x
+      )
+
+      signal <- nexus_regionSums(
+        tss_101,
+        bigwig_list[[x]]
+      )
+
+      df <- data.frame(
+        fb_t_id = narrow_tss$fb_t_id,
+        signal = signal
+      )
+
+      names(df)[2] <- factor_name
+
+      df
+    },
+
+    mc.cores = 30
+  )
+
+
+  Reduce(
+    function(x, y) {
+      merge(
+        x,
+        y,
+        by = "fb_t_id",
+        all = TRUE
+      )
+    },
+    result
+  )
+}
+
+
+pic_sig_dmso <- get_pic_signal(
+  bigwig_list_dmso,
+  "dmso"
+)
+
+
+pic_sig_tri <- get_pic_signal(
+  bigwig_list_tri,
+  "triptolide"
+)
+
+
+names(pic_sig_dmso)[-1] <- paste0(
+  names(pic_sig_dmso)[-1],
+  "_dmso"
+)
+
+names(pic_sig_tri)[-1] <- paste0(
+  names(pic_sig_tri)[-1],
+  "_tri"
+)
+
+
+pic_sig <- merge(
+  pic_sig_dmso,
+  pic_sig_tri,
+  by = "fb_t_id",
+  all = TRUE
+)
+
+
+idx <- match(
+  narrow_tss$fb_t_id,
+  pic_sig$fb_t_id
+)
+
+stopifnot(
+  !anyNA(idx)
+)
+
+
+signal_cols <- setdiff(
+  names(pic_sig),
+  "fb_t_id"
+)
+
+
+mcols(narrow_tss)[signal_cols] <-
+  pic_sig[
+    idx,
+    signal_cols,
+    drop = FALSE
+  ]
+
+
+tss_upstream <- resize(
+  narrow_tss,
+  51,
+  fix = "end"
+)
+
+
+tss_center <- resize(
+  narrow_tss,
+  101,
+  fix = "center"
+)
+
+
+tss_downstream <- resize(
+  narrow_tss,
+  51,
+  fix = "start"
+)
+
+
+selected_factors_norm <- c(
+
+  "tbp",
+  "tfiia",
+  "tfiib",
+  "tfiif",
+
+  "nc2a",
+  "nc2b",
+  "trf2",
+
+  "mot1",
+  "rpb3",
+
+  "taf1",
+  "taf2",
+  "taf3",
+  "taf4",
+  "taf5",
+  "taf6",
+  "taf7",
+  "taf8",
+  "taf9",
+  "taf10",
+  "taf11",
+  "taf12",
+  "taf13"
+)
+
+
+old_cage_norm_cols <- grep(
+  "_cage_norm_(up|center|down)$",
+  colnames(mcols(narrow_tss)),
+  value = TRUE
+)
+
+if (length(old_cage_norm_cols) > 0) {
+
+  mcols(narrow_tss)[
+    old_cage_norm_cols
+  ] <- NULL
+}
+
+
+get_cage_normalized_signal <- function(
+    bigwig_list,
+    condition_prefix,
+    condition_suffix
+) {
+
+  bw_names <- names(bigwig_list)
+
+
+  factor_names <- sub(
+    paste0(
+      "^",
+      condition_prefix,
+      "_"
+    ),
+    "",
+    bw_names
+  )
+
+
+  keep <- factor_names %in%
+    selected_factors_norm
+
+  bw_names <- bw_names[keep]
+
+
+  result <- parallel::mclapply(
+
+    bw_names,
+
+    function(x) {
+
+      bw <- bigwig_list[[x]]
+
+
+      factor_name <- sub(
+        paste0(
+          "^",
+          condition_prefix,
+          "_"
+        ),
+        "",
+        x
+      )
+
+
+      if (
+        factor_name %in% c(
+          "tbp",
+          "nc2a",
+          "nc2b",
+          "trf2",
+          "taf4",
+          "taf5",
+          "taf9",
+          "taf10",
+          "taf12",
+          "taf13",
+          "tfiia",
+          "tfiib",
+          "tfiif"
+        )
+      ) {
+
+        signal_gr <- tss_upstream
+        window_label <- "up"
+
+
+      } else if (
+        factor_name %in% c(
+          "taf6",
+          "taf8",
+          "taf11",
+          "mot1",
+          "rpb3"
+        )
+      ) {
+
+        signal_gr <- tss_center
+        window_label <- "center"
+
+
+      } else {
+
+        signal_gr <- tss_downstream
+        window_label <- "down"
+      }
+
+
+      signal <- nexus_regionSums(
+        signal_gr,
+        bw
+      )
+
+
+      norm_sig <- ifelse(
+
+        is.finite(narrow_tss$score) &
+          narrow_tss$score > 0 &
+          is.finite(signal),
+
+        signal / narrow_tss$score,
+
+        NA_real_
+      )
+
+
+      df <- data.frame(
+        fb_t_id = narrow_tss$fb_t_id,
+        norm_sig = norm_sig
+      )
+
+
+      colnames(df)[2] <- paste0(
+        factor_name,
+        "_",
+        condition_suffix,
+        "_cage_norm_",
+        window_label
+      )
+
+
+      df
+    },
+
+    mc.cores = 30
+  )
+
+
+  Reduce(
+    function(x, y) {
+      merge(
+        x,
+        y,
+        by = "fb_t_id",
+        all = TRUE
+      )
+    },
+    result
+  )
+}
+
+
+pic_cage_norm_dmso <-
+  get_cage_normalized_signal(
+    bigwig_list = bigwig_list_dmso,
+    condition_prefix = "dmso",
+    condition_suffix = "dmso"
+  )
+
+
+pic_cage_norm_tri <-
+  get_cage_normalized_signal(
+    bigwig_list = bigwig_list_tri,
+    condition_prefix = "triptolide",
+    condition_suffix = "tri"
+  )
+
+
+pic_cage_norm <- merge(
+  pic_cage_norm_dmso,
+  pic_cage_norm_tri,
+  by = "fb_t_id",
+  all = TRUE
+)
+
+
+idx <- match(
+  narrow_tss$fb_t_id,
+  pic_cage_norm$fb_t_id
+)
+
+stopifnot(
+  !anyNA(idx)
+)
+
+
+cage_norm_cols <- setdiff(
+  colnames(pic_cage_norm),
+  "fb_t_id"
+)
+
+
+mcols(narrow_tss)[cage_norm_cols] <-
+  pic_cage_norm[
+    idx,
+    cage_norm_cols,
+    drop = FALSE
+  ]
+
+
+ratio_factors <- setdiff(
+  selected_factors,
+  "tbp"
+)
+
+
+conditions <- c(
+  dmso = "dmso",
+  tri  = "tri"
+)
+
+
+old_norm_ratio_cols <- grep(
+  "_log2_ratio_norm$",
+  colnames(mcols(narrow_tss)),
+  value = TRUE
+)
+
+if (length(old_norm_ratio_cols) > 0) {
+
+  mcols(narrow_tss)[
+    old_norm_ratio_cols
+  ] <- NULL
+}
+
+
+for (cond in conditions) {
+
+  tbp_col <- paste0(
+    "tbp_",
+    cond
+  )
+
+
+  for (fac in ratio_factors) {
+
+    factor_col <- paste0(
+      fac,
+      "_",
+      cond
+    )
+
+
+    if (
+      !tbp_col %in% colnames(mcols(narrow_tss)) ||
+      !factor_col %in% colnames(mcols(narrow_tss))
+    ) {
+
+      warning(
+        "Skipping ",
+        fac,
+        " ",
+        cond,
+        ": missing signal column"
+      )
+
+      next
+    }
+
+
+    log2_ratio_raw <- log2(
+      (
+        mcols(narrow_tss)[[factor_col]] + 1
+      ) /
+      (
+        mcols(narrow_tss)[[tbp_col]] + 1
+      )
+    )
+
+
+    raw_col <- paste0(
+      fac,
+      "_",
+      cond,
+      "_log2_ratio_raw"
+    )
+
+
+    mcols(narrow_tss)[[raw_col]] <-
+      log2_ratio_raw
+  }
+}
+
+
+narrow_tss_df <- as.data.frame(
+  narrow_tss
+) %>%
+  dplyr::rename(
+
+    `CAGE-seq dominant TSS signal (TPM)` =
+      dominant_ctss.score,
+
+    `CAGE-seq dominant TSS coordinate (bp)` =
+      dominant_ctss.pos,
+
+    `CAGE-seq TSS cluster interquantile width (bp)` =
+      interquantile_width,
+
+    `CAGE-seq signal (TPM)` =
+      score,
+
+    `RNA-seq expression (TPM)` =
+      TPM,
+
+    `TBP cluster` =
+      cluster,
+
+    `Pol II half_life (min)` =
+      half_life,
+
+    `Pol II half_life quantile` =
+      quantile,
+
+    `Nc2 group` =
+      nc2_group
+  )
+
+
+final_cols <- c(
+  "fb_t_id",
+  "fb_g_id",
+  "gene_name",
+  "seqnames",
+  "start",
+  "end",
+  "width",
+  "strand",
+  "CAGE-seq dominant TSS signal (TPM)",
+  "CAGE-seq dominant TSS coordinate (bp)",
+  "CAGE-seq TSS cluster interquantile width (bp)",
+  "CAGE-seq signal (TPM)",
+  "RNA-seq expression (TPM)",
+  "promoter_elements",
+  "n_promoter_elements",
+  "has_TATA",
+  "has_DPR",
+  "has_TCT",
+  "has_HK",
+  "TBP cluster",
+  "tbp_nt",
+  "Nc2 group",
+  "Pol II half_life (min)",
+  "Pol II half_life quantile",
+  "mot1_dmso",
+  "nc2a_dmso",
+  "nc2b_dmso",
+  "rpb3_dmso",
+  "taf1_dmso",
+  "taf10_dmso",
+  "taf11_dmso",
+  "taf12_dmso",
+  "taf13_dmso",
+  "taf2_dmso",
+  "taf3_dmso",
+  "taf4_dmso",
+  "taf5_dmso",
+  "taf6_dmso",
+  "taf7_dmso",
+  "taf8_dmso",
+  "taf9_dmso",
+  "tbp_dmso",
+  "tfiia_dmso",
+  "tfiib_dmso",
+  "tfiif_dmso",
+  "trf2_dmso",
+  "rpb3_tri",
+  "taf1_tri",
+  "taf10_tri",
+  "taf11_tri",
+  "taf12_tri",
+  "taf13_tri",
+  "taf2_tri",
+  "taf3_tri",
+  "taf4_tri",
+  "taf5_tri",
+  "taf6_tri",
+  "taf7_tri",
+  "taf8_tri",
+  "taf9_tri",
+  "tbp_tri",
+  "tfiia_tri",
+  "tfiib_tri",
+  "tfiif_tri",
+  "trf2_tri",
+  "mot1_dmso_cage_norm_center",
+  "nc2a_dmso_cage_norm_up",
+  "nc2b_dmso_cage_norm_up",
+  "rpb3_dmso_cage_norm_center",
+  "taf1_dmso_cage_norm_down",
+  "taf10_dmso_cage_norm_up",
+  "taf11_dmso_cage_norm_center",
+  "taf12_dmso_cage_norm_up",
+  "taf13_dmso_cage_norm_up",
+  "taf2_dmso_cage_norm_down",
+  "taf3_dmso_cage_norm_down",
+  "taf4_dmso_cage_norm_up",
+  "taf5_dmso_cage_norm_up",
+  "taf6_dmso_cage_norm_center",
+  "taf7_dmso_cage_norm_down",
+  "taf8_dmso_cage_norm_center",
+  "taf9_dmso_cage_norm_up",
+  "tbp_dmso_cage_norm_up",
+  "tfiia_dmso_cage_norm_up",
+  "tfiib_dmso_cage_norm_up",
+  "tfiif_dmso_cage_norm_up",
+  "trf2_dmso_cage_norm_up",
+  "rpb3_tri_cage_norm_center",
+  "taf1_tri_cage_norm_down",
+  "taf10_tri_cage_norm_up",
+  "taf11_tri_cage_norm_center",
+  "taf12_tri_cage_norm_up",
+  "taf13_tri_cage_norm_up",
+  "taf2_tri_cage_norm_down",
+  "taf3_tri_cage_norm_down",
+  "taf4_tri_cage_norm_up",
+  "taf5_tri_cage_norm_up",
+  "taf6_tri_cage_norm_center",
+  "taf7_tri_cage_norm_down",
+  "taf8_tri_cage_norm_center",
+  "taf9_tri_cage_norm_up",
+  "tbp_tri_cage_norm_up",
+  "tfiia_tri_cage_norm_up",
+  "tfiib_tri_cage_norm_up",
+  "tfiif_tri_cage_norm_up",
+  "trf2_tri_cage_norm_up",
+  "tfiia_dmso_log2_ratio_raw",
+  "tfiib_dmso_log2_ratio_raw",
+  "tfiif_dmso_log2_ratio_raw",
+  "rpb3_dmso_log2_ratio_raw",
+  "taf1_dmso_log2_ratio_raw",
+  "taf2_dmso_log2_ratio_raw",
+  "taf3_dmso_log2_ratio_raw",
+  "taf4_dmso_log2_ratio_raw",
+  "taf5_dmso_log2_ratio_raw",
+  "taf6_dmso_log2_ratio_raw",
+  "taf7_dmso_log2_ratio_raw",
+  "taf8_dmso_log2_ratio_raw",
+  "taf9_dmso_log2_ratio_raw",
+  "taf10_dmso_log2_ratio_raw",
+  "taf11_dmso_log2_ratio_raw",
+  "taf12_dmso_log2_ratio_raw",
+  "taf13_dmso_log2_ratio_raw",
+  "nc2a_dmso_log2_ratio_raw",
+  "nc2b_dmso_log2_ratio_raw",
+  "mot1_dmso_log2_ratio_raw",
+  "trf2_dmso_log2_ratio_raw",
+  "tfiia_tri_log2_ratio_raw",
+  "tfiib_tri_log2_ratio_raw",
+  "tfiif_tri_log2_ratio_raw",
+  "rpb3_tri_log2_ratio_raw",
+  "taf1_tri_log2_ratio_raw",
+  "taf2_tri_log2_ratio_raw",
+  "taf3_tri_log2_ratio_raw",
+  "taf4_tri_log2_ratio_raw",
+  "taf5_tri_log2_ratio_raw",
+  "taf6_tri_log2_ratio_raw",
+  "taf7_tri_log2_ratio_raw",
+  "taf8_tri_log2_ratio_raw",
+  "taf9_tri_log2_ratio_raw",
+  "taf10_tri_log2_ratio_raw",
+  "taf11_tri_log2_ratio_raw",
+  "taf12_tri_log2_ratio_raw",
+  "taf13_tri_log2_ratio_raw",
+  "trf2_tri_log2_ratio_raw"
+)
+
+duplicated_final_cols <- unique(
+  final_cols[
+    duplicated(final_cols)
+  ]
+)
+
+if (length(duplicated_final_cols) > 0) {
+
+  stop(
+    "Duplicated columns in final_cols: ",
+    paste(
+      duplicated_final_cols,
+      collapse = ", "
+    )
+  )
+}
+
+
+missing_cols <- setdiff(
+  final_cols,
+  names(narrow_tss_df)
+)
+
+if (length(missing_cols) > 0) {
+
+  stop(
+    paste0(
+      "\nRequired final columns are missing:\n",
+      paste(
+        paste0(
+          "  - ",
+          missing_cols
+        ),
+        collapse = "\n"
+      )
+    )
+  )
+}
+
+
+narrow_tss_df <- narrow_tss_df %>%
+  dplyr::select(
+    dplyr::all_of(
+      final_cols
+    )
+  )
+
+
+stopifnot(
+  identical(
+    names(narrow_tss_df),
+    final_cols
+  )
+)
+
+
+stopifnot(
+  nrow(narrow_tss_df) ==
+    n_tss_expected
+)
+
+
+cat(
+  "\nFinal data rows:",
+  nrow(narrow_tss_df),
+  "\n"
+)
+
+cat(
+  "Final data columns:",
+  ncol(narrow_tss_df),
+  "\n"
+)
+
+
+column_guide <- data.frame(
+  Column = c(
+    "fb_t_id",
+    "fb_g_id",
+    "gene_name",
+    "seqnames",
+    "start",
+    "end",
+    "width",
+    "strand",
+    "CAGE-seq dominant TSS signal (TPM)",
+    "CAGE-seq dominant TSS coordinate (bp)",
+    "CAGE-seq TSS cluster interquantile width (bp)",
+    "CAGE-seq signal (TPM)",
+    "RNA-seq expression (TPM)",
+    "promoter_elements",
+    "n_promoter_elements",
+    "has_TATA",
+    "has_DPR",
+    "has_TCT",
+    "has_HK",
+    "TBP cluster",
+    "tbp_nt",
+    "Nc2 group",
+    "Pol II half_life (min)",
+    "Pol II half_life quantile",
+    "mot1_dmso",
+    "nc2a_dmso",
+    "nc2b_dmso",
+    "rpb3_dmso",
+    "taf1_dmso",
+    "taf10_dmso",
+    "taf11_dmso",
+    "taf12_dmso",
+    "taf13_dmso",
+    "taf2_dmso",
+    "taf3_dmso",
+    "taf4_dmso",
+    "taf5_dmso",
+    "taf6_dmso",
+    "taf7_dmso",
+    "taf8_dmso",
+    "taf9_dmso",
+    "tbp_dmso",
+    "tfiia_dmso",
+    "tfiib_dmso",
+    "tfiif_dmso",
+    "trf2_dmso",
+    "rpb3_tri",
+    "taf1_tri",
+    "taf10_tri",
+    "taf11_tri",
+    "taf12_tri",
+    "taf13_tri",
+    "taf2_tri",
+    "taf3_tri",
+    "taf4_tri",
+    "taf5_tri",
+    "taf6_tri",
+    "taf7_tri",
+    "taf8_tri",
+    "taf9_tri",
+    "tbp_tri",
+    "tfiia_tri",
+    "tfiib_tri",
+    "tfiif_tri",
+    "trf2_tri",
+    "mot1_dmso_cage_norm_center",
+    "nc2a_dmso_cage_norm_up",
+    "nc2b_dmso_cage_norm_up",
+    "rpb3_dmso_cage_norm_center",
+    "taf1_dmso_cage_norm_down",
+    "taf10_dmso_cage_norm_up",
+    "taf11_dmso_cage_norm_center",
+    "taf12_dmso_cage_norm_up",
+    "taf13_dmso_cage_norm_up",
+    "taf2_dmso_cage_norm_down",
+    "taf3_dmso_cage_norm_down",
+    "taf4_dmso_cage_norm_up",
+    "taf5_dmso_cage_norm_up",
+    "taf6_dmso_cage_norm_center",
+    "taf7_dmso_cage_norm_down",
+    "taf8_dmso_cage_norm_center",
+    "taf9_dmso_cage_norm_up",
+    "tbp_dmso_cage_norm_up",
+    "tfiia_dmso_cage_norm_up",
+    "tfiib_dmso_cage_norm_up",
+    "tfiif_dmso_cage_norm_up",
+    "trf2_dmso_cage_norm_up",
+    "rpb3_tri_cage_norm_center",
+    "taf1_tri_cage_norm_down",
+    "taf10_tri_cage_norm_up",
+    "taf11_tri_cage_norm_center",
+    "taf12_tri_cage_norm_up",
+    "taf13_tri_cage_norm_up",
+    "taf2_tri_cage_norm_down",
+    "taf3_tri_cage_norm_down",
+    "taf4_tri_cage_norm_up",
+    "taf5_tri_cage_norm_up",
+    "taf6_tri_cage_norm_center",
+    "taf7_tri_cage_norm_down",
+    "taf8_tri_cage_norm_center",
+    "taf9_tri_cage_norm_up",
+    "tbp_tri_cage_norm_up",
+    "tfiia_tri_cage_norm_up",
+    "tfiib_tri_cage_norm_up",
+    "tfiif_tri_cage_norm_up",
+    "trf2_tri_cage_norm_up",
+    "tfiia_dmso_log2_ratio_raw",
+    "tfiib_dmso_log2_ratio_raw",
+    "tfiif_dmso_log2_ratio_raw",
+    "rpb3_dmso_log2_ratio_raw",
+    "taf1_dmso_log2_ratio_raw",
+    "taf2_dmso_log2_ratio_raw",
+    "taf3_dmso_log2_ratio_raw",
+    "taf4_dmso_log2_ratio_raw",
+    "taf5_dmso_log2_ratio_raw",
+    "taf6_dmso_log2_ratio_raw",
+    "taf7_dmso_log2_ratio_raw",
+    "taf8_dmso_log2_ratio_raw",
+    "taf9_dmso_log2_ratio_raw",
+    "taf10_dmso_log2_ratio_raw",
+    "taf11_dmso_log2_ratio_raw",
+    "taf12_dmso_log2_ratio_raw",
+    "taf13_dmso_log2_ratio_raw",
+    "nc2a_dmso_log2_ratio_raw",
+    "nc2b_dmso_log2_ratio_raw",
+    "mot1_dmso_log2_ratio_raw",
+    "trf2_dmso_log2_ratio_raw",
+    "tfiia_tri_log2_ratio_raw",
+    "tfiib_tri_log2_ratio_raw",
+    "tfiif_tri_log2_ratio_raw",
+    "rpb3_tri_log2_ratio_raw",
+    "taf1_tri_log2_ratio_raw",
+    "taf2_tri_log2_ratio_raw",
+    "taf3_tri_log2_ratio_raw",
+    "taf4_tri_log2_ratio_raw",
+    "taf5_tri_log2_ratio_raw",
+    "taf6_tri_log2_ratio_raw",
+    "taf7_tri_log2_ratio_raw",
+    "taf8_tri_log2_ratio_raw",
+    "taf9_tri_log2_ratio_raw",
+    "taf10_tri_log2_ratio_raw",
+    "taf11_tri_log2_ratio_raw",
+    "taf12_tri_log2_ratio_raw",
+    "taf13_tri_log2_ratio_raw",
+    "trf2_tri_log2_ratio_raw"
+),
+  Category = c(
+    "Identifier",
+    "Identifier",
+    "Identifier",
+    "Genomic coordinates",
+    "Genomic coordinates",
+    "Genomic coordinates",
+    "Genomic coordinates",
+    "Genomic coordinates",
+    "CAGE-seq",
+    "CAGE-seq",
+    "CAGE-seq",
+    "Expression",
+    "Expression",
+    "Promoter annotation",
+    "Promoter annotation",
+    "Promoter annotation",
+    "Promoter annotation",
+    "Promoter annotation",
+    "Promoter annotation",
+    "TBP pattern",
+    "Raw ChIP-nexus",
+    "NC2 category",
+    "Pol II pausing",
+    "Pol II pausing",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "Raw ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "CAGE-normalized ChIP-nexus",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio",
+    "Factor/TBP ratio"
+),
+  Description = c(
+    "FlyBase transcript identifier associated with the TSS.",
+    "FlyBase gene identifier associated with the TSS.",
+    "Gene symbol/name associated with the TSS.",
+    "dm6 chromosome associated with the TSS.",
+    "Genomic start coordinate of the TSS interval.",
+    "Genomic end coordinate of the TSS interval.",
+    "Width of the GRanges interval representing the TSS.",
+    "Transcriptional strand of the TSS.",
+    "Signal at the dominant TSS within the CAGE-seq TSS cluster.",
+    "Genomic coordinate of the dominant TSS within the CAGE-seq TSS cluster.",
+    "Interquantile width of the CAGE-seq TSS cluster.",
+    "CAGE-seq signal for the associated TSS cluster.",
+    "RNA-seq expression level for the associated transcript/gene.",
+    "Promoter element classes detected at the TSS; multiple classes can occur.",
+    "Number of annotated promoter element classes present.",
+    "Whether the TSS belongs to the TATA promoter set.",
+    "Whether the TSS belongs to the DPR promoter set.",
+    "Whether the TSS belongs to the TCT promoter set.",
+    "Whether the TSS belongs to the housekeeping (HK) promoter set.",
+    "TBP ChIP-nexus profile cluster assigned to the TSS.",
+    "Non-treated TBP ChIP-nexus signal used for k-means clustering of TSSs.",
+    "High and low NC2 groups used for Figure S8.",
+    "Estimated promoter-proximal Pol II pausing half-life in minutes.",
+    "Quantile group assigned from the Pol II pausing half-life distribution.",
+    "Raw Mot1 ChIP-nexus signal in the DMSO control condition.",
+    "Raw NC2α ChIP-nexus signal in the DMSO control condition.",
+    "Raw NC2β ChIP-nexus signal in the DMSO control condition.",
+    "Raw Rpb3 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF1 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF10 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF11 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF12 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF13 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF2 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF3 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF4 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF5 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF6 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF7 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF8 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TAF9 ChIP-nexus signal in the DMSO control condition.",
+    "Raw TBP ChIP-nexus signal in the DMSO control condition.",
+    "Raw TFIIA ChIP-nexus signal in the DMSO control condition.",
+    "Raw TFIIB ChIP-nexus signal in the DMSO control condition.",
+    "Raw TFIIF ChIP-nexus signal in the DMSO control condition.",
+    "Raw TRF2 ChIP-nexus signal in the DMSO control condition.",
+    "Raw Rpb3 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF1 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF10 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF11 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF12 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF13 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF2 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF3 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF4 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF5 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF6 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF7 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF8 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TAF9 ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TBP ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TFIIA ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TFIIB ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TFIIF ChIP-nexus signal in the triptolide-treated condition.",
+    "Raw TRF2 ChIP-nexus signal in the triptolide-treated condition.",
+    "Mot1 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "NC2α ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "NC2β ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "Rpb3 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF1 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF10 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF11 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF12 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF13 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF2 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF3 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF4 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF5 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF6 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF7 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF8 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TAF9 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TBP ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TFIIA ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TFIIB ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TFIIF ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "TRF2 ChIP-nexus signal normalized to CAGE-seq output in the DMSO control condition.",
+    "Rpb3 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF1 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF10 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF11 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF12 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF13 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF2 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF3 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF4 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF5 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF6 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF7 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF8 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TAF9 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TBP ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TFIIA ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TFIIB ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TFIIF ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "TRF2 ChIP-nexus signal normalized to CAGE-seq output in the triptolide-treated condition.",
+    "Raw log2 ratio of TFIIA signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TFIIB signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TFIIF signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of Rpb3 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF1 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF2 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF3 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF4 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF5 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF6 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF7 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF8 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF9 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF10 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF11 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF12 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TAF13 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of NC2α signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of NC2β signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of Mot1 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TRF2 signal to TBP signal in the DMSO control condition.",
+    "Raw log2 ratio of TFIIA signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TFIIB signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TFIIF signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of Rpb3 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF1 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF2 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF3 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF4 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF5 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF6 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF7 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF8 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF9 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF10 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF11 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF12 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TAF13 signal to TBP signal in the triptolide-treated condition.",
+    "Raw log2 ratio of TRF2 signal to TBP signal in the triptolide-treated condition."
+),
+  `Calculation / interpretation` = c(
+    "",
+    "",
+    "",
+    "",
+    "Coordinate in base pairs on the dm6 genome assembly.",
+    "Coordinate in base pairs on the dm6 genome assembly.",
+    "Width in base pairs.",
+    "'+' or '-'.",
+    "TPM = tags per million.",
+    "Coordinate in base pairs on the dm6 genome assembly.",
+    "Width in base pairs between the selected lower and upper CAGE cluster quantiles.",
+    "TPM = tags per million.",
+    "TPM = transcripts per million.",
+    "Semicolon-separated combination of TATA, DPR, TCT and/or HK; blank if none.",
+    "Sum of has_TATA, has_DPR, has_TCT and has_HK.",
+    "TRUE/FALSE; non-exclusive.",
+    "TRUE/FALSE; non-exclusive.",
+    "TRUE/FALSE; non-exclusive.",
+    "TRUE/FALSE; non-exclusive.",
+    "Four-cluster k-means classification of rank-normalized TBP profiles.",
+    "Signal summed in an 81-bp window centered on the TSS.",
+    "High Nc2, Low Nc2, or blank if the TSS is not in either matched set.",
+    "Matched by FlyBase transcript ID from the Pol II pausing half-life dataset.",
+    "q1 corresponds to shorter and q5 to longer Pol II pausing half-life.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "ChIP-nexus signal summed within a 101-bp window centered on the TSS.",
+    "Summed Mot1 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed NC2α ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed NC2β ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed Rpb3 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF1 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF10 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF11 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF12 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF13 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF2 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF3 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF4 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF5 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF6 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF7 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF8 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF9 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TBP ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIA ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIB ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIF ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TRF2 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed Rpb3 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF1 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF10 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF11 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF12 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF13 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF2 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF3 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF4 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF5 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF6 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF7 ChIP-nexus signal within the 51-bp downstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF8 ChIP-nexus signal within the 101-bp centered window of the TSS divided by the CAGE-seq score.",
+    "Summed TAF9 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TBP ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIA ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIB ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TFIIF ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "Summed TRF2 ChIP-nexus signal within the 51-bp upstream window of the TSS divided by the CAGE-seq score.",
+    "log2((TFIIA + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TFIIB + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TFIIF + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((Rpb3 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF1 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF2 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF3 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF4 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF5 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF6 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF7 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF8 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF9 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF10 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF11 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF12 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF13 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((NC2α + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((NC2β + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((Mot1 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TRF2 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TFIIA + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TFIIB + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TFIIF + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((Rpb3 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF1 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF2 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF3 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF4 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF5 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF6 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF7 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF8 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF9 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF10 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF11 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF12 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TAF13 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied.",
+    "log2((TRF2 + 1)/(TBP + 1)); ChIP-nexus signals for both factors are summed within the same 101-bp window centered on the TSS. No median normalization is applied."
+),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+missing_guide <- setdiff(
+  final_cols,
+  column_guide$Column
+)
+
+extra_guide <- setdiff(
+  column_guide$Column,
+  final_cols
+)
+
+duplicated_guide <- unique(
+  column_guide$Column[
+    duplicated(
+      column_guide$Column
+    )
+  ]
+)
+
+
+if (length(missing_guide) > 0) {
+
+  stop(
+    "Missing column-guide entries: ",
+    paste(
+      missing_guide,
+      collapse = ", "
+    )
+  )
+}
+
+
+if (length(extra_guide) > 0) {
+
+  stop(
+    "Column-guide entries not present in final data: ",
+    paste(
+      extra_guide,
+      collapse = ", "
+    )
+  )
+}
+
+
+if (length(duplicated_guide) > 0) {
+
+  stop(
+    "Duplicated column-guide entries: ",
+    paste(
+      duplicated_guide,
+      collapse = ", "
+    )
+  )
+}
+
+
+stopifnot(
+  identical(
+    column_guide$Column,
+    final_cols
+  )
+)
+
+stopifnot(
+  nrow(column_guide) ==
+    ncol(narrow_tss_df)
+)
+
+
+cat(
+  "\nColumn-guide rows:",
+  nrow(column_guide),
+  "\n"
+)
+
+
+cat(
+  "\n================ FINAL QC ================\n"
+)
+
+cat(
+  "GRanges TSSs:",
+  length(narrow_tss),
+  "\n"
+)
+
+cat(
+  "Data rows:",
+  nrow(narrow_tss_df),
+  "\n"
+)
+
+cat(
+  "Excel worksheet rows including header:",
+  nrow(narrow_tss_df) + 1,
+  "\n"
+)
+
+cat(
+  "Data columns:",
+  ncol(narrow_tss_df),
+  "\n"
+)
+
+cat(
+  "Column-guide rows:",
+  nrow(column_guide),
+  "\n"
+)
+
+
+stopifnot(
+  nrow(narrow_tss_df) ==
+    n_tss_expected
+)
+
+stopifnot(
+  identical(
+    names(narrow_tss_df),
+    column_guide$Column
+  )
+)
+
+
+cat(
+  "\nPromoter membership counts:\n"
+)
+
+print(
+  c(
+
+    TATA = sum(
+      narrow_tss_df$has_TATA,
+      na.rm = TRUE
+    ),
+
+    DPR = sum(
+      narrow_tss_df$has_DPR,
+      na.rm = TRUE
+    ),
+
+    TCT = sum(
+      narrow_tss_df$has_TCT,
+      na.rm = TRUE
+    ),
+
+    HK = sum(
+      narrow_tss_df$has_HK,
+      na.rm = TRUE
+    )
+  )
+)
+
+
+cat(
+  "\nNc2 groups:\n"
+)
+
+print(
+  table(
+    narrow_tss_df$`Nc2 group`,
+    useNA = "ifany"
+  )
+)
+
+
+cat(
+  "\n==========================================\n"
+)
+
+
+wb <- openxlsx::createWorkbook()
+
+
+openxlsx::addWorksheet(
+  wb,
+  "data"
+)
+
+
+openxlsx::writeData(
+  wb,
+  sheet = "data",
+  x = narrow_tss_df,
+  withFilter = TRUE
+)
+
+
+openxlsx::freezePane(
+  wb,
+  sheet = "data",
+  firstRow = TRUE
+)
+
+
+openxlsx::addWorksheet(
+  wb,
+  "column_guide"
+)
+
+
+openxlsx::writeData(
+  wb,
+  sheet = "column_guide",
+  x = column_guide,
+  withFilter = TRUE
+)
+
+
+openxlsx::freezePane(
+  wb,
+  sheet = "column_guide",
+  firstRow = TRUE
+)
+
+
+header_style <- openxlsx::createStyle(
+  textDecoration = "bold",
+  halign = "center",
+  valign = "center",
+  wrapText = TRUE
+)
+
+
+guide_text_style <- openxlsx::createStyle(
+  wrapText = TRUE,
+  valign = "top"
+)
+
+
+openxlsx::addStyle(
+  wb,
+  sheet = "data",
+  style = header_style,
+  rows = 1,
+  cols = seq_len(
+    ncol(narrow_tss_df)
+  ),
+  gridExpand = TRUE
+)
+
+
+openxlsx::addStyle(
+  wb,
+  sheet = "column_guide",
+  style = header_style,
+  rows = 1,
+  cols = seq_len(
+    ncol(column_guide)
+  ),
+  gridExpand = TRUE
+)
+
+
+openxlsx::addStyle(
+  wb,
+  sheet = "column_guide",
+  style = guide_text_style,
+  rows = 2:(
+    nrow(column_guide) + 1
+  ),
+  cols = 1:4,
+  gridExpand = TRUE
+)
+
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "column_guide",
+  cols = 1,
+  widths = 42
+)
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "column_guide",
+  cols = 2,
+  widths = 28
+)
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "column_guide",
+  cols = 3,
+  widths = 65
+)
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "column_guide",
+  cols = 4,
+  widths = 85
+)
+
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "data",
+  cols = 1:3,
+  widths = 16
+)
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "data",
+  cols = 4:8,
+  widths = 12
+)
+
+openxlsx::setColWidths(
+  wb,
+  sheet = "data",
+  cols = 9:24,
+  widths = 18
+)
+
+
+if (ncol(narrow_tss_df) > 24) {
+
+  openxlsx::setColWidths(
+    wb,
+    sheet = "data",
+    cols = 25:ncol(narrow_tss_df),
+    widths = 18
+  )
+}
+
+
+output_file <- "Kc167_narrow_TSS_integrated_promoter_dataset.xlsx"
+
+
+openxlsx::saveWorkbook(
+  wb,
+  file = output_file,
+  overwrite = TRUE
+)
+
+
+cat(
+  "\nExcel file written successfully:\n",
+  output_file,
+  "\n"
+)
+
+
+```
+
+# Session Info
+
+```{r}
+sessionInfo()
+```

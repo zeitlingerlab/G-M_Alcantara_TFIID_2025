@@ -83,9 +83,9 @@ motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ```
 
-## Figure S6A
+## Figure S6B
 
-```{r fig6a all center, fig.height=3, fig.width=10, message=FALSE, warning=FALSE}
+```{r fig6b all center, fig.height=3, fig.width=10, message=FALSE, warning=FALSE}
 
 selected_factors <- c(
   "tbp", "tfiia", "tfiib", "tfiif",
@@ -339,11 +339,50 @@ ggplot(
     fill = "Promoter type"
   )
 
+# Source data
+
+output_dir <- "source_data/figs6/figs6b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs6b_source_data <- boxplot_df %>%
+  dplyr::transmute(
+    fb_t_id,
+    treatment = as.character(treatment),
+    promoter_type = as.character(type),
+    factor = as.character(factor),
+    TBP_signal = tbp,
+    factor_signal = taf_signal,
+    log2_factor_TBP_ratio = log2_ratio_raw,
+    treatment_factor_median = median_all_regions,
+    relative_log2_factor_TBP_ratio = log2_ratio_norm
+  ) %>%
+  dplyr::arrange(
+    treatment,
+    factor(factor, levels = factor_order),
+    factor(promoter_type, levels = c("tata", "dpr")),
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figs6b_source_data,
+  file.path(
+    output_dir,
+    "figs6b_source_data.tsv"
+  )
+)
+
+
+
 ```
 
-## Figure S6B
+## Figure S6A
 
-```{r fig s6b, fig.height=10, fig.width=9, warning=F, message=F}
+```{r fig s6a, fig.height=10, fig.width=9, warning=F, message=F}
 
 get_exo_df <- function(bigwig_list, condition_label) {
   out <- mclapply(names(motif_tss_list), function(x) {
@@ -453,8 +492,43 @@ plot_exo_metapeak <- function(df) {
     guides(x = guide_axis(check.overlap = TRUE))
 }
 
-figure_s6 <- plot_exo_metapeak(exo_all_df)
-figure_s6
+figure_s6a <- plot_exo_metapeak(exo_all_df)
+figure_s6a
+
+# Source data
+
+output_dir <- "source_data/figs6/figs6a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs6a_source_data <- exo_all_df %>%
+  dplyr::transmute(
+    factor = as.character(factor),
+    condition = as.character(condition),
+    promoter_type = as.character(motif),
+    strand = as.character(strand),
+    tss_distance,
+    average_signal = reads
+  ) %>%
+  dplyr::arrange(
+    factor(factor, levels = selected_factors),
+    factor(condition, levels = c("DMSO", "TRI")),
+    factor(promoter_type, levels = c("tata", "dpr", "tct", "hk")),
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs6a_source_data,
+  file.path(
+    output_dir,
+    "figs6a_source_data.tsv"
+  )
+)
 
 ```
 

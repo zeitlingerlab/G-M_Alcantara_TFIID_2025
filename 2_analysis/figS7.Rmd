@@ -83,7 +83,7 @@ motif_tss_list <- get(load("rdata/motif_list.RData"))
 
 ## Calculate signal at DMSO and TRI
 
-```{r fig s7, fig.height=3, fig.width=9, message=FALSE, warning=FALSE}
+```{r fig s7b, fig.height=3, fig.width=9, message=FALSE, warning=FALSE}
 
 selected_factors <- c(
   "tbp", "tfiia", "tfiib", "tfiif",
@@ -127,7 +127,7 @@ get_signal_df <- function(bigwig_list, treatment_label) {
         fb_t_id   = gr$fb_t_id,
         signal    = signal,
         cage_levels = gr$score,
-        norm_sig=signal/gr$score,
+        #norm_sig=signal/gr$score,
         factor    = factor_name,
         treatment = treatment_label,
         type      = x
@@ -140,170 +140,488 @@ get_signal_df <- function(bigwig_list, treatment_label) {
 }
 
 prepare_clean_df <- function(signal_df) {
+
   signal_df %>%
-    dplyr::filter(factor %in% selected_factors) %>%
-    dplyr::mutate(
-      type   = factor(type, levels = motif_levels),
-      factor = factor(factor, levels = selected_factors),
-      value  = log2(norm_sig + 1)
+    dplyr::filter(
+      factor %in% selected_factors,
+      type %in% c("tata", "dpr")
     ) %>%
-    dplyr::select(factor, treatment, type, value) %>%
-    dplyr::filter(type %in% c("tata", "dpr", "hk")) %>%
+    dplyr::mutate(
+      # Avoid division by zero or invalid CAGE values
+      norm_sig = dplyr::if_else(
+        is.finite(cage_levels) & cage_levels > 0,
+        signal / cage_levels,
+        NA_real_
+      ),
+
+      # Value used for both plotting and statistics
+      value = log2(norm_sig + 1),
+
+      type = factor(
+        type,
+        levels = c("tata", "dpr")
+      ),
+
+      factor = factor(
+        factor,
+        levels = selected_factors
+      ),
+
+      treatment = factor(
+        treatment,
+        levels = c("DMSO", "TRI")
+      )
+    ) %>%
+    dplyr::filter(
+      is.finite(signal),
+      is.finite(cage_levels),
+      is.finite(norm_sig),
+      is.finite(value)
+    ) %>%
+    dplyr::select(
+      fb_t_id,
+      factor,
+      treatment,
+      type,
+      signal,
+      cage_levels,
+      norm_sig,
+      value
+    ) %>%
     droplevels()
-}
-
-get_pval <- function(df, fact_name, grp1, grp2) {
-  sub <- df %>%
-    dplyr::filter(factor == fact_name, type %in% c(grp1, grp2)) %>%
-    droplevels()
-
-  if (length(unique(sub$type)) < 2) {
-    return(tibble(factor = fact_name, comparison = paste(grp1, "vs", grp2), p_value = NA_real_))
-  }
-
-  test <- wilcox.test(value ~ type, data = sub)
-
-  tibble(
-    factor     = fact_name,
-    comparison = paste(grp1, "vs", grp2),
-    p_value    = test$p.value
-  )
 }
 
 analyze_condition <- function(bigwig_list, treatment_label) {
 
-  signal_df <- get_signal_df(bigwig_list, treatment_label)
-  df_clean  <- prepare_clean_df(signal_df)
-  
-
-summary_df <- df_clean %>%
-  group_by(factor, type) %>%
-  summarize(
-    min = min(value, na.rm = TRUE),
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    upper_limit = quantile(value, 0.75, na.rm = TRUE) + 1.5 * IQR(value, na.rm = TRUE),
-    lower_limit = quantile(value, 0.25, na.rm = TRUE) - 1.5 * IQR(value, na.rm = TRUE),
-    n = sum(!is.na(value)),
-    .groups = "drop"
+  signal_df <- get_signal_df(
+    bigwig_list,
+    treatment_label
   )
 
-cat("\nRaw summary stats for", treatment_label, "\n")
-print(summary_df)
+  df_clean <- prepare_clean_df(signal_df)
 
-filtered_data <- df_clean %>%
-  left_join(summary_df, by = c("factor", "type")) %>%
-  filter(value <= upper_limit, value >= lower_limit)
-
-cat("\nCounts AFTER outlier removal for", treatment_label, "\n")
-print(dplyr::count(filtered_data, factor, type))
-
-summary_filtered_df <- filtered_data %>%
-  group_by(factor, type) %>%
-  summarise(
-    mean = mean(value, na.rm = TRUE),
-    median = median(value, na.rm = TRUE),
-    min = min(value, na.rm = TRUE),
-    max = max(value, na.rm = TRUE),
-    sd = sd(value, na.rm = TRUE),
-    n = sum(!is.na(value)),
-    .groups = "drop"
+  list(
+    df_clean = df_clean
   )
+}
 
-cat("\nFiltered summary stats for", treatment_label, "\n")
-print(summary_filtered_df)
-
-  cat("\nCounts for", treatment_label, "\n")
-  print(dplyr::count(df_clean, factor, type))
-
-  pvals <- purrr::map_dfr(unique(as.character(df_clean$factor)), function(fct) {
-    purrr::map_dfr(comparisons, function(comp) {
-      get_pval(df_clean, fct, comp[1], comp[2])
-    })
-  }) %>%
-    dplyr::group_by(comparison) %>%
-    dplyr::mutate(
-      p_adj = p.adjust(p_value, method = "BH"),
-      stars = dplyr::case_when(
-  is.na(p_adj)   ~ "",
-  p_adj < 0.0001 ~ "****",
-  p_adj < 0.001  ~ "***",
-  p_adj < 0.01   ~ "**",
-  p_adj < 0.05   ~ "*",
-  TRUE           ~ ""
+dmso_res <- analyze_condition(
+  bigwig_list_dmso,
+  "DMSO"
 )
-    ) %>%
-    dplyr::ungroup()
 
-  cat("\nP-values for", treatment_label, "\n")
-  print(pvals)
+tri_res <- analyze_condition(
+  bigwig_list_tri,
+  "TRI"
+)
 
-  effect_df <- df_clean %>%
-    dplyr::group_by(factor, treatment, type) %>%
-    dplyr::summarise(
-      median = median(value, na.rm = TRUE),
-      mean   = mean(value, na.rm = TRUE),
-      .groups = "drop"
-    ) %>%
-    tidyr::pivot_wider(
-      names_from = type,
-      values_from = c(median, mean)
-    ) %>%
-    dplyr::mutate(
-      diff_tata_dpr_median = median_tata - median_dpr,
-      diff_tata_dpr_mean   = mean_tata - mean_dpr
-    )
-
-  effect_long <- effect_df %>%
-    dplyr::select(
-      factor,
-      treatment,
-      diff_tata_dpr_median,
-      diff_tata_dpr_mean
-    ) %>%
-    tidyr::pivot_longer(
-      cols = -c(factor, treatment),
-      names_to = "metric",
-      values_to = "value"
-    ) %>%
-    dplyr::mutate(
-      stat = ifelse(grepl("median", metric), "median", "mean")
-    )
-
-return(list(
-  df_clean = df_clean,
-  filtered_data = filtered_data,
-  summary_raw = summary_df,
-  summary_filtered = summary_filtered_df,
-  effect_long = effect_long
-))}
-
-dmso_res <- analyze_condition(bigwig_list_dmso, "DMSO")
-tri_res  <- analyze_condition(bigwig_list_tri,  "TRI")
-
-dmso_effect <- dmso_res$effect_long
-tri_effect  <- tri_res$effect_long
-
-dmso_df_clean <- dmso_res$df_clean
-tri_df_clean  <- tri_res$df_clean
-
-```
-
-```{r fig s71, fig.height=2.5, fig.width=10, message=FALSE, warning=FALSE}
-
-plot_df <- bind_rows(
+plot_df <- dplyr::bind_rows(
   dmso_res$df_clean,
   tri_res$df_clean
 ) %>%
   dplyr::mutate(
-    factor = factor(factor, levels = selected_factors),
-    treatment = factor(treatment, levels = c("DMSO", "TRI")),
-    type = factor(type, levels = c("tata", "dpr"))
-  ) %>%
-  dplyr::filter(type %in% c("tata", "dpr"))
+    factor = factor(
+      factor,
+      levels = selected_factors
+    ),
+    treatment = factor(
+      treatment,
+      levels = c("DMSO", "TRI")
+    ),
+    type = factor(
+      type,
+      levels = c("tata", "dpr")
+    )
+  )
 
+
+# Source data
+
+output_dir <- "source_data/figs7/figs7b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs7b_source_data <- plot_df %>%
+  dplyr::transmute(
+    fb_t_id,
+    treatment = as.character(treatment),
+    promoter_type = as.character(type),
+    factor = as.character(factor),
+    raw_signal = signal,
+    CAGE_level = cage_levels,
+    expression_normalized_signal = norm_sig,
+    log2_expression_normalized_signal_plus_1 = value
+  ) %>%
+  dplyr::arrange(
+    factor(
+      treatment,
+      levels = c("DMSO", "TRI")
+    ),
+    factor(
+      factor,
+      levels = selected_factors
+    ),
+    factor(
+      promoter_type,
+      levels = c("tata", "dpr")
+    ),
+    fb_t_id
+  )
+
+readr::write_tsv(
+  figs7b_source_data,
+  file.path(
+    output_dir,
+    "figs7b_source_data.tsv"
+  )
+)
+
+```
+
+```{r figure s7b statistics, message=FALSE, warning=FALSE}
+
+input_datasets <- split(
+  plot_df,
+  plot_df$treatment,
+  drop = TRUE
+)
+
+required_columns <- c("factor", "type", "value")
+
+purrr::iwalk(
+  input_datasets,
+  function(data, dataset_name) {
+    missing_columns <- setdiff(required_columns, colnames(data))
+
+    if (length(missing_columns) > 0) {
+      stop(
+        dataset_name,
+        " is missing the following columns: ",
+        paste(missing_columns, collapse = ", ")
+      )
+    }
+  }
+)
+
+summary_df <- purrr::imap_dfr(
+  input_datasets,
+  function(data, treatment_name) {
+    data %>%
+      dplyr::filter(is.finite(value)) %>%
+      dplyr::group_by(factor, type) %>%
+      dplyr::summarise(
+        n = dplyr::n(),
+        min = min(value),
+        q1 = stats::quantile(value, probs = 0.25, names = FALSE),
+        mean = mean(value),
+        median = median(value),
+        q3 = stats::quantile(value, probs = 0.75, names = FALSE),
+        max = max(value),
+        sd = stats::sd(value),
+        iqr = stats::IQR(value),
+        lower_limit = q1 - 1.5 * iqr,
+        upper_limit = q3 + 1.5 * iqr,
+        .groups = "drop"
+      ) %>%
+      dplyr::mutate(
+        treatment = treatment_name,
+        .before = 1
+      )
+  }
+)
+
+dmso_summary_df <- summary_df %>%
+  dplyr::filter(treatment == "DMSO")
+
+tri_summary_df <- summary_df %>%
+  dplyr::filter(treatment == "TRI")
+
+rank_biserial <- function(x, y) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  n1 <- length(x)
+  n2 <- length(y)
+
+  if (n1 == 0 || n2 == 0) {
+    return(NA_real_)
+  }
+
+  combined_ranks <- rank(
+    c(x, y),
+    ties.method = "average"
+  )
+
+  rank_sum_x <- sum(combined_ranks[seq_len(n1)])
+
+  U <- rank_sum_x - n1 * (n1 + 1) / 2
+
+  2 * U / (n1 * n2) - 1
+}
+
+bootstrap_rank_biserial_ci <- function(
+    x,
+    y,
+    iterations = 5000
+) {
+
+  x <- x[is.finite(x)]
+  y <- y[is.finite(y)]
+
+  if (length(x) == 0 || length(y) == 0) {
+    return(c(NA_real_, NA_real_))
+  }
+
+  bootstrap_r <- replicate(
+    iterations,
+    {
+      boot_x <- sample(
+        x,
+        size = length(x),
+        replace = TRUE
+      )
+
+      boot_y <- sample(
+        y,
+        size = length(y),
+        replace = TRUE
+      )
+
+      rank_biserial(boot_x, boot_y)
+    }
+  )
+
+  stats::quantile(
+    bootstrap_r,
+    probs = c(0.025, 0.975),
+    na.rm = TRUE,
+    names = FALSE
+  )
+}
+
+format_p <- function(p) {
+  vapply(
+    p,
+    function(p_i) {
+      if (is.na(p_i)) {
+        return(NA_character_)
+      }
+
+      sprintf("%.5E", p_i)
+    },
+    character(1)
+  )
+}
+
+run_wilcoxon_analysis <- function(
+    data,
+    treatment_name,
+    bootstrap_iterations = 5000
+) {
+
+  factors_to_test <- unique(as.character(data$factor))
+
+  purrr::map_dfr(
+    factors_to_test,
+    function(factor_name) {
+
+      sub_df <- data %>%
+        dplyr::filter(
+          as.character(factor) == factor_name,
+          as.character(type) %in% c("tata", "dpr"),
+          is.finite(value)
+        )
+
+      tata_values <- sub_df$value[
+        as.character(sub_df$type) == "tata"
+      ]
+
+      dpr_values <- sub_df$value[
+        as.character(sub_df$type) == "dpr"
+      ]
+
+      n_tata <- length(tata_values)
+      n_dpr <- length(dpr_values)
+
+      if (n_tata == 0 || n_dpr == 0) {
+        return(
+          tibble::tibble(
+            treatment = treatment_name,
+            factor = factor_name,
+            comparison = "TATA vs DPR",
+            n_tata = n_tata,
+            n_dpr = n_dpr,
+            median_tata = NA_real_,
+            median_dpr = NA_real_,
+            W = NA_real_,
+            p_value = NA_real_,
+            rank_biserial_r = NA_real_,
+            r_ci_low = NA_real_,
+            r_ci_high = NA_real_
+          )
+        )
+      }
+
+      test <- stats::wilcox.test(
+        x = tata_values,
+        y = dpr_values,
+        paired = FALSE,
+        alternative = "two.sided",
+        exact = FALSE,
+        correct = TRUE
+      )
+
+      r_ci <- bootstrap_rank_biserial_ci(
+        x = tata_values,
+        y = dpr_values,
+        iterations = bootstrap_iterations
+      )
+
+      tibble::tibble(
+        treatment = treatment_name,
+        factor = factor_name,
+        comparison = "TATA vs DPR",
+        n_tata = n_tata,
+        n_dpr = n_dpr,
+        median_tata = median(tata_values),
+        median_dpr = median(dpr_values),
+        W = unname(test$statistic),
+        p_value = test$p.value,
+        rank_biserial_r = rank_biserial(tata_values, dpr_values),
+        r_ci_low = r_ci[1],
+        r_ci_high = r_ci[2]
+      )
+    }
+  )
+}
+
+set.seed(123)
+
+wilcox_results <- purrr::imap_dfr(
+  input_datasets,
+  function(data, treatment_name) {
+    run_wilcoxon_analysis(
+      data = data,
+      treatment_name = treatment_name,
+      bootstrap_iterations = 5000
+    )
+  }
+)
+
+wilcox_results <- wilcox_results %>%
+  dplyr::group_by(treatment) %>%
+  dplyr::mutate(
+    p_BH = stats::p.adjust(
+      p_value,
+      method = "BH"
+    )
+  ) %>%
+  dplyr::ungroup() %>%
+  dplyr::mutate(
+    significance_BH = dplyr::case_when(
+      is.na(p_BH) ~ NA_character_,
+      p_BH < 0.0001 ~ "****",
+      p_BH < 0.001 ~ "***",
+      p_BH < 0.01 ~ "**",
+      p_BH < 0.05 ~ "*",
+      TRUE ~ "ns"
+    ),
+
+    report_BH = paste0(
+      "W = ",
+      sprintf("%.0f", W),
+      ", p = ",
+      format_p(p_BH),
+      " (BH-adjusted), rank-biserial r = ",
+      sprintf("%.2f", rank_biserial_r),
+      ", 95% percentile bootstrap CI [",
+      sprintf("%.2f", r_ci_low),
+      ", ",
+      sprintf("%.2f", r_ci_high),
+      "]"
+    )
+  )
+
+format_r_ci <- function(r, lower, upper) {
+  vapply(
+    seq_along(r),
+    function(i) {
+      if (is.na(r[i]) || is.na(lower[i]) || is.na(upper[i])) {
+        return(NA_character_)
+      }
+
+      gsub(
+        "-",
+        "−",
+        sprintf(
+          "%.2f (%.2f, %.2f)",
+          r[i],
+          lower[i],
+          upper[i]
+        ),
+        fixed = TRUE
+      )
+    },
+    character(1)
+  )
+}
+
+wilcox_results_compact <- wilcox_results %>%
+  dplyr::transmute(
+    Treatment = treatment,
+    Factor = factor,
+
+    `TATA median` = sprintf(
+      "%.3f",
+      median_tata
+    ),
+
+    `DPR median` = sprintf(
+      "%.3f",
+      median_dpr
+    ),
+
+    `Rank-biserial r (95% CI)` = format_r_ci(
+      rank_biserial_r,
+      r_ci_low,
+      r_ci_high
+    ),
+
+    `Adj. p` = format_p(p_BH),
+
+    Sig. = significance_BH
+  )
+
+print(
+  wilcox_results_compact,
+  n = Inf,
+  width = Inf
+)
+
+dmso_wilcox_compact <- wilcox_results_compact %>%
+  dplyr::filter(Treatment == "DMSO")
+
+tri_wilcox_compact <- wilcox_results_compact %>%
+  dplyr::filter(Treatment == "TRI")
+
+writexl::write_xlsx(
+  list(
+    `Compact manuscript table` = wilcox_results_compact,
+    `Compact DMSO` = dmso_wilcox_compact,
+    `Compact TRI` = tri_wilcox_compact,
+    `Full Wilcoxon results` = wilcox_results,
+    `Descriptive statistics` = summary_df
+  ),
+  path = "DMSO_TRI_TATA_vs_DPR_statistics.xlsx"
+)
+```
+
+```{r fig s7b1, fig.height=2.5, fig.width=10, message=FALSE, warning=FALSE}
 
 ggplot(
   plot_df,
@@ -338,10 +656,9 @@ ggplot(
   )
 ```
 
-
 ## Generate Metapeak DMSO and TRI
 
-```{r fig s7 metapeak, fig.height=10, fig.width=9, message=FALSE, warning=FALSE}
+```{r fig s7a, fig.height=10, fig.width=9, message=FALSE, warning=FALSE}
 
 divide_by_expression <- function(mat, expr) {
   expr[expr == 0] <- NA_real_
@@ -532,8 +849,44 @@ plot_exo_metapeak_combined <- function(df) {
     guides(x = guide_axis(check.overlap = TRUE))
 }
 
-figure_s7 <- plot_exo_metapeak_combined(combined_exo_df)
-figure_s7
+figure_s7a <- plot_exo_metapeak_combined(combined_exo_df)
+figure_s7a
+
+# Source data
+
+output_dir <- "source_data/figs7/figs7a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs7_metapeak_source_data <- combined_exo_df %>%
+  dplyr::transmute(
+    factor = as.character(factor),
+    condition = as.character(condition),
+    promoter_type = as.character(motif),
+    strand = as.character(strand),
+    tss_distance,
+    expression_normalized_average_signal = reads
+  ) %>%
+  dplyr::arrange(
+    factor(factor, levels = selected_factors),
+    factor(condition, levels = c("DMSO", "TRI")),
+    factor(promoter_type, levels = c("tata", "dpr", "tct", "hk")),
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs7_metapeak_source_data,
+  file.path(
+    output_dir,
+    "figs7a_metapeak_source_data.tsv"
+  )
+)
+
 ```
 
 # Session Info

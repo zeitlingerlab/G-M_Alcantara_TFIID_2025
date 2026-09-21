@@ -111,7 +111,40 @@ colors <- c("tfiia" = "indianred2", "tfiib" = "limegreen",
             "taf12" = "#AA3F70", "taf13" = "#B65933")
 
 
+# Source data
 
+output_dir <- "source_data/figs4/figs4a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs4_source_data <- exo_df %>%
+  dplyr::filter(
+    factor %in% factors
+  ) %>%
+  dplyr::transmute(
+    factor = as.character(factor),
+    condition = as.character(condition),
+    strand = as.character(strand),
+    tss_distance,
+    average_signal = reads
+  ) %>%
+  dplyr::arrange(
+    factor,
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs4_source_data,
+  file.path(
+    output_dir,
+    "figs4a_source_data.tsv"
+  )
+)
 ```
 
 ```{r fig S4a, fig.width=9, fig.height=13, dpi=300, out.width="100%", fig.align="center", warning=F, message=F}
@@ -207,6 +240,108 @@ fviz_pca_ind(tfiid_pca_dmso,
              ellipse.type = "confidence",
              legend.title = "Groups",
              repel = TRUE)
+
+# Source data
+
+output_dir <- "source_data/figs4/figs4b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+# 1. NORMALIZED MATRIX USED DIRECTLY FOR PCA
+
+matrix_dmso_df <- matrix_dmso %>%
+  as.data.frame(check.names = FALSE) %>%
+  tibble::rownames_to_column("factor")
+
+readr::write_tsv(
+  matrix_dmso_df,
+  file.path(
+    output_dir,
+    "figs4b_normalized_matrix.tsv"
+  )
+)
+
+# 2. PCA SCORES USED DIRECTLY FOR THE PLOT
+
+pca_scores_dmso <- tfiid_pca_dmso$x %>%
+  as.data.frame(check.names = FALSE) %>%
+  tibble::rownames_to_column("factor") %>%
+  dplyr::mutate(
+    group = groups,
+    .after = factor
+  )
+
+readr::write_tsv(
+  pca_scores_dmso,
+  file.path(
+    output_dir,
+    "figs4b_pca_scores.tsv"
+  )
+)
+
+# 3. PCA LOADINGS
+
+pca_loadings_dmso <- tfiid_pca_dmso$rotation %>%
+  as.data.frame(check.names = FALSE) %>%
+  tibble::rownames_to_column("matrix_column")
+
+readr::write_tsv(
+  pca_loadings_dmso,
+  file.path(
+    output_dir,
+    "figs4b_pca_loadings.tsv"
+  )
+)
+
+# 4. VARIANCE EXPLAINED
+
+pca_variance_dmso <- tibble::tibble(
+  principal_component = paste0(
+    "PC",
+    seq_along(tfiid_pca_dmso$sdev)
+  ),
+  standard_deviation = tfiid_pca_dmso$sdev,
+  variance = tfiid_pca_dmso$sdev^2,
+  variance_explained =
+    tfiid_pca_dmso$sdev^2 /
+    sum(tfiid_pca_dmso$sdev^2),
+  cumulative_variance_explained = cumsum(
+    tfiid_pca_dmso$sdev^2 /
+      sum(tfiid_pca_dmso$sdev^2)
+  )
+)
+
+readr::write_tsv(
+  pca_variance_dmso,
+  file.path(
+    output_dir,
+    "figs4b_pca_variance_explained.tsv"
+  )
+)
+
+# 5. VALIDATION
+
+stopifnot(
+  identical(
+    rownames(matrix_dmso),
+    rownames(tfiid_pca_dmso$x)
+  ),
+  nrow(matrix_dmso_df) == nrow(pca_scores_dmso),
+  ncol(matrix_dmso) == nrow(pca_loadings_dmso),
+  length(tfiid_pca_dmso$sdev) == nrow(pca_variance_dmso),
+  isTRUE(
+    all.equal(
+      sum(pca_variance_dmso$variance_explained),
+      1,
+      tolerance = 1e-12,
+      check.attributes = FALSE
+    )
+  )
+)
 
 ```
 
@@ -365,7 +500,54 @@ combined_plot_dmso <- p_taf_dmso / p_h3k4me3_dmso +
   plot_layout(heights = c(3, 1))
 combined_plot_dmso
 
+# Source data
 
+output_dir <- "source_data/figs4/figs4c"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs4c_source_data <- dplyr::bind_rows(
+
+  motif_exo_df %>%
+    dplyr::transmute(
+      panel = "TAF3",
+      factor = as.character(factor),
+      h3k4me3_bin = as.character(motif),
+      condition = as.character(condition),
+      strand = as.character(strand),
+      tss_distance,
+      average_signal = reads
+    ),
+
+  hist_dmso %>%
+    dplyr::transmute(
+      panel = "H3K4me3",
+      factor = as.character(factor),
+      h3k4me3_bin = as.character(motif),
+      condition = as.character(condition),
+      strand = as.character(strand),
+      tss_distance,
+      average_signal = reads
+    )
+) %>%
+  dplyr::arrange(
+    panel,
+    h3k4me3_bin,
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs4c_source_data,
+  file.path(
+    output_dir,
+    "figs4c_source_data.tsv"
+  )
+)
 ```
 
 

@@ -1,3 +1,5 @@
+tmp/*
+2_analysis/source_data.tar.gz
 2_analysis/rdata/gene_rpkm_report_fb_2025_02.tsv
 2_analysis/rdata/dmel-all-r6.64.gtf
 0_setup/1a_define_backup_samples.xlsx
@@ -36,3 +38,5 @@ public
 2_analysis/half_life_pol2_bw/
 2_analysis/rdata
 2_analysis/cage_bam
+2_analysis/source_data/*
+2_analysis/source_data.tar.gz

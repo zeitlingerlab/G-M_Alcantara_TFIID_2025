@@ -48,7 +48,7 @@ knitr::opts_chunk$set(
 # Load libraries
 packages <- c("rtracklayer", "GenomicRanges", "magrittr", "Biostrings", "reshape2",
               "BSgenome.Dmelanogaster.UCSC.dm6", "DEGreport", "plyr", "dplyr", "factoextra",
-              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "cowplot",
+              "purrr", "parallel", "ggpubr", "ggseqlogo", "ggplot2", "readr", "cowplot", "tibble",
               "gridExtra", "ggrepel", "RColorBrewer", "colorspace")
 lapply(packages, library, character.only = TRUE)
 
@@ -148,6 +148,36 @@ colors <- c("tfiia" = "indianred2", "tfiib" = "limegreen", "tbp" = "#E12027", "t
             "taf12" = "#AA3F70", "taf13" = "#B65933")
 
 
+# Source data
+
+output_dir <- "source_data/fig2/fig2a"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+exo_df %>%
+  dplyr::group_split(factor) %>%
+  purrr::walk(function(factor_df) {
+
+    factor_name <- unique(factor_df$factor)
+
+    if (length(factor_name) != 1) {
+      stop("Each exported table must contain exactly one factor.")
+    }
+
+    factor_df %>%
+      dplyr::arrange(strand, tss_distance) %>%
+      readr::write_tsv(
+        file.path(
+          output_dir,
+          paste0(factor_name, "_triptolide_metapeak.tsv")
+        )
+      )
+  })
+
 ```
 
 ```{r fig 2a1, fig.width=9, fig.height=13, dpi=300, out.width="100%", fig.align="center", warning=F, message=F}
@@ -238,6 +268,120 @@ fviz_pca_ind(tfiid_pca_tri,
              legend.title = "Groups",
              repel = TRUE
              )
+
+
+# Source data
+
+output_dir <- "source_data/fig2/fig2b"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+
+# 1. METAPEAК SIGNAL FOR EACH FACTOR
+
+names(exo_list_tri) <- names(bigwig_list_tri)
+
+purrr::iwalk(
+  exo_list_tri,
+  function(factor_df, factor_name) {
+
+    clean_factor_name <- sub(
+      "^(dmso_|nt_|triptolide_|dmso_nt_)",
+      "",
+      factor_name
+    )
+
+    factor_df %>%
+      dplyr::mutate(
+        factor = clean_factor_name,
+        .before = 1
+      ) %>%
+      dplyr::arrange(strand, tss_distance) %>%
+      readr::write_tsv(
+        file.path(
+          output_dir,
+          paste0(clean_factor_name, "_metapeak.tsv")
+        )
+      )
+  }
+)
+
+# 2. NORMALIZED MATRIX USED FOR PCA
+
+matrix_tri_df <- matrix_tri %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("factor")
+
+readr::write_tsv(
+  matrix_tri_df,
+  file.path(
+    output_dir,
+    "matrix_tri_normalized.tsv"
+  )
+)
+
+# 3. PCA SCORES
+
+pca_scores_tri <- tfiid_pca_tri$x %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("factor") %>%
+  dplyr::mutate(
+    group = groups,
+    .after = factor
+  )
+
+readr::write_tsv(
+  pca_scores_tri,
+  file.path(
+    output_dir,
+    "pca_scores_tri.tsv"
+  )
+)
+
+# 4. PCA LOADINGS
+
+pca_loadings_tri <- tfiid_pca_tri$rotation %>%
+  as.data.frame() %>%
+  tibble::rownames_to_column("matrix_column")
+
+readr::write_tsv(
+  pca_loadings_tri,
+  file.path(
+    output_dir,
+    "pca_loadings_tri.tsv"
+  )
+)
+
+# 5. VARIANCE EXPLAINED
+
+pca_variance_tri <- tibble::tibble(
+  principal_component = paste0(
+    "PC",
+    seq_along(tfiid_pca_tri$sdev)
+  ),
+  standard_deviation = tfiid_pca_tri$sdev,
+  variance = tfiid_pca_tri$sdev^2,
+  variance_explained = (
+    tfiid_pca_tri$sdev^2 /
+      sum(tfiid_pca_tri$sdev^2)
+  ),
+  cumulative_variance_explained = cumsum(
+    tfiid_pca_tri$sdev^2 /
+      sum(tfiid_pca_tri$sdev^2)
+  )
+)
+
+readr::write_tsv(
+  pca_variance_tri,
+  file.path(
+    output_dir,
+    "pca_variance_explained_tri.tsv"
+  )
+)
 
 ```
 

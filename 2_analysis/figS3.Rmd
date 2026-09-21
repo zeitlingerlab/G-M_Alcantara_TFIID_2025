@@ -242,6 +242,40 @@ combined_exo_plot <- ggplot(exo_df, aes(x = tss_distance, y = reads)) +
   )
 
 print(combined_exo_plot)
+
+# Source data
+
+output_dir <- "source_data/figs3/figs3"
+
+dir.create(
+  output_dir,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+figs3_source_data <- exo_df %>%
+  dplyr::transmute(
+    factor = as.character(factor),
+    promoter_type = as.character(promoter_type),
+    condition = as.character(condition),
+    strand = as.character(strand),
+    tss_distance,
+    average_signal = reads
+  ) %>%
+  dplyr::arrange(
+    factor,
+    promoter_type,
+    strand,
+    tss_distance
+  )
+
+readr::write_tsv(
+  figs3_source_data,
+  file.path(
+    output_dir,
+    "figs3_source_data.tsv"
+  )
+)
 ```
 
 # Session Info
